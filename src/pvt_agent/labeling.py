@@ -446,7 +446,7 @@ How to answer (column correct_value; add anything else in note):
   unit_disagreement       "a" or "b" (whose unit is right), the correct unit text, or "drop".
   condition_disagreement  "a" or "b" (whose test type / pressure / temperature is right), or "drop".
   only_a / only_b         "keep" (the reader's value is right), a corrected number, or "drop".
-                          "merge p.N": the value is the one already labeled on page N;
+  condition or only rows  "merge p.N": the value is the one already labeled on page N;
                           drop it and add its page to that value's also_on_pages.
   rule_flag               leave blank to keep the agreed value; a corrected number to change it;
                           "drop" to remove it. Most rule flags are rule limits, not label errors.
@@ -748,8 +748,10 @@ def finalize(c: Comparison, answers: dict[int, dict[str, Any]], created_by: str)
         elif ans.base in ("a", "b"):
             emit(c.a.values[it.a] if ans.base == "a" else c.b.values[it.b],
                  LabelSource.ADJUDICATED_BY_ITORO, ans, it)
+        elif ans.base == "merge":
+            merges.append((it, c.a.values[it.a], ans.merge_page))
         elif ans.base != "drop":
-            bad.append((it.item_id, f"answer 'a', 'b' or 'drop', not {ans.base!r}"))
+            bad.append((it.item_id, f"answer 'a', 'b', 'merge p.N' or 'drop', not {ans.base!r}"))
 
     # 3. Values only one reader found.
     for it in c.items:

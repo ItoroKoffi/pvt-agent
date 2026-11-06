@@ -26,6 +26,13 @@ Conventions (names as in CONVENTIONS.md):
                                     saturation pressure is merged into it
     rule_flag_keep                  agreed values with a rule flag are kept
                                     unless the flag is about the reading
+    reservoir_conditions_unknown    reservoir temperature and pressure always
+                                    have test_type UNKNOWN; the scorer ignores
+                                    their test_type
+
+Most conventions settle review rows (prefill). reservoir_conditions_unknown
+also applies to agreed values, which have no row: finalize_labels.py runs
+apply_record_conventions() on the final record.
 """
 
 from __future__ import annotations
@@ -34,8 +41,8 @@ import re
 from collections.abc import Iterable
 
 from pvt_agent.labeling import Comparison, Item, Prefill, normalize_unit_text, values_agree
+from pvt_agent.schema import ExtractionRecord, LabelSource, PVTValue, Quantity
 from pvt_agent.schema import PVTProperty as P
-from pvt_agent.schema import PVTValue, Quantity
 from pvt_agent.schema import TestType as TT  # noqa: N814
 from pvt_agent.validation.units import Kind, convert, split_unit_qualifiers
 
@@ -54,7 +61,31 @@ CONVENTIONS: dict[str, str] = {
                              "table's value, footnote page in also_on_pages",
     "rule_flag_keep": "agreed values with a rule flag are kept unless the flag points to a "
                       "reading problem",
+    "reservoir_conditions_unknown": "reservoir_temperature and reservoir_pressure always have "
+                                    "test_type UNKNOWN; the scorer ignores their test_type",
 }
+
+# Reservoir conditions describe the reservoir, not the result of a lab
+# test, so where a report prints them (well data, DST summary, title page)
+# says nothing about what they are.
+RESERVOIR_CONDITIONS = frozenset({P.RESERVOIR_TEMPERATURE, P.RESERVOIR_PRESSURE})
+# The evaluation scorer matches these properties without comparing test_type.
+SCORER_IGNORES_TEST_TYPE = RESERVOIR_CONDITIONS
+
+
+def apply_record_conventions(record: ExtractionRecord) -> tuple[ExtractionRecord, int]:
+    """Conventions that apply to every final value, not only review rows:
+    reservoir conditions get test_type UNKNOWN. Returns the record and the
+    number of values changed; a changed value is adjudicated_by_itoro,
+    since a field differs from what the readers wrote."""
+    values, n = [], 0
+    for v in record.values:
+        if v.property in RESERVOIR_CONDITIONS and v.test_type != TT.UNKNOWN:
+            v = v.model_copy(update={"test_type": TT.UNKNOWN,
+                                     "label_source": LabelSource.ADJUDICATED_BY_ITORO})
+            n += 1
+        values.append(v)
+    return record.model_copy(update={"values": values}), n
 
 # Rule findings that are about physics or the report's own conventions, not
 # about how a number was read: an agreed value with only these is kept.
@@ -217,6 +248,11 @@ def _unit_row(va: PVTValue, vb: PVTValue) -> tuple[str, list[str], str | None] |
 
 def _condition_row(va: PVTValue, vb: PVTValue) -> tuple[str, list[str], str | None] | None:
     if va.test_type != vb.test_type:
+        if va.property in RESERVOIR_CONDITIONS and TT.UNKNOWN in (va.test_type, vb.test_type) \
+                and _same_quantity(va.pressure, vb.pressure) \
+                and _same_quantity(va.temperature, vb.temperature):
+            base = "a" if va.test_type == TT.UNKNOWN else "b"
+            return base, ["reservoir_conditions_unknown"], "reservoir conditions are test_type UNKNOWN"
         return None  # a test-type question, not a printed-condition one
     printed = _printed_text(va, vb)
     picks, why = set(), []

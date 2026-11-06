@@ -148,3 +148,22 @@ def test_rule_flag_kept_only_for_findings_not_about_the_reading(rec) -> None:
     c = L.Comparison(rec.report_id, rec, rec, [(0, 0), (1, 1)], [gauge, digit])
     got = prefill(c)
     assert got[1].answer == "keep" and 2 not in got
+
+
+# -- reservoir_conditions_unknown -------------------------------------------------------------
+
+
+def test_reservoir_condition_row_takes_the_unknown_reading(rec) -> None:
+    i = idx(rec, P.RESERVOIR_TEMPERATURE, TT.UNKNOWN)
+    assert only(L.compare(rec, changed(rec, i, test_type=TT.DST))) == (
+        "a", "reservoir_conditions_unknown")
+
+
+def test_record_convention_sets_reservoir_conditions_unknown(rec) -> None:
+    from pvt_agent.label_conventions import apply_record_conventions
+    from pvt_agent.schema import LabelSource
+
+    i = idx(rec, P.RESERVOIR_PRESSURE, TT.UNKNOWN)
+    out, n = apply_record_conventions(changed(rec, i, test_type=TT.DST))
+    assert n == 1 and out.values[i].test_type == TT.UNKNOWN
+    assert out.values[i].label_source == LabelSource.ADJUDICATED_BY_ITORO

@@ -271,3 +271,19 @@ def test_same_page_reading_beats_cross_page_pair(rec) -> None:
     assert sorted(kinds(c)) == ["condition_disagreement", "only_b"]
     cond = next(it for it in c.items if it.kind == "condition_disagreement")
     assert c.b.values[cond.b].provenance.page == v.provenance.page
+
+
+def test_condition_row_can_merge_into_another_page(rec) -> None:
+    # The same Pb on a summary page, read as CCE by A and UNKNOWN by B, is
+    # the CCE table's value: merge it there.
+    i = idx(rec, P.BUBBLE_POINT_PRESSURE, TT.CCE)
+    pb = rec.values[i]
+    a = rec.model_copy(deep=True)
+    a.values.append(pb.model_copy(update={"provenance": pb.provenance.model_copy(update={"page": 7})}))
+    b = a.model_copy(deep=True)
+    b.values[-1] = b.values[-1].model_copy(update={"test_type": TT.UNKNOWN})
+    c = L.compare(a, b)
+    assert kinds(c) == ["condition_disagreement"]
+    final = L.finalize(c, {1: {"correct_value": f"merge p.{pb.provenance.page}"}}, created_by="t")
+    pbs = [v for v in final.values if v.property == P.BUBBLE_POINT_PRESSURE]
+    assert len(pbs) == 1 and pbs[0].provenance.also_on_pages == [7]

@@ -46,6 +46,14 @@ pressure. Use the main table page as `page` and put the footnote page in
 For a rule flag on a value both readers agree on, keep the value (leave the
 row blank) unless the flag points to a real reading problem.
 
+### `reservoir_conditions_unknown`
+Reservoir conditions (`reservoir_temperature`, `reservoir_pressure`) always
+use `test_type: UNKNOWN`. They describe the reservoir, not a lab test
+result, so where they are printed (DST summary, well data) doesn't make
+them DST values. The evaluation scorer ignores `test_type` when matching
+these two properties (`label_conventions.SCORER_IGNORES_TEST_TYPE`).
+Added 2026-11-06.
+
 ## How the code applies them
 
 The code looks only at what the readers recorded: unit, conditions, basis,
@@ -89,6 +97,12 @@ where the rule above doesn't say. Change them if they're wrong.
   `merge p.N` adds the footnote page to `also_on_pages` of the bubble point
   on page N. N is the CCE table where both readers label the same Pb (p.8,
   "Pressure-Volume Relations"), not the p.7 summary.
+- **reservoir_conditions_unknown.** This applies to every final value, not
+  only to review rows: `finalize_labels.py` sets the test type of reservoir
+  conditions to UNKNOWN. A value changed this way gets
+  `label_source: adjudicated_by_itoro`. In the review sheet, a condition row
+  whose readers differ only in the test type of a reservoir condition is
+  answered with the UNKNOWN reading.
 - **rule_flag_keep.** This applies when every finding on the row is about
   physics or the report's own units: R1 "does not say gauge or absolute"
   (the report prints bare "PSI" or "bar"), R5, R6 or R8. Findings that say
