@@ -4,8 +4,8 @@ Sources:
 - AHMED_OILS: the six-oil example data set used throughout Ahmed,
   "Reservoir Engineering Handbook" (chapter on PVT correlations), to compare
   Standing, Vasquez-Beggs and others with measured values.
-  VERIFY: these numbers were recalled, not copied from the book. Check the
-  six rows (T, Pb, Rs, Bo, API, gas gravity) against your copy.
+  Verified by Itoro against Ahmed: all six rows (T, Pb, Rs, Bo, API,
+  gas gravity) match the book.
 - Hand calculations: worked by hand from the formulas in the
   correlations.py docstrings (shown in the comments), independently of the
   code, to catch transcription errors in exponents and coefficients.
@@ -36,7 +36,7 @@ from pvt_agent.validation.correlations import (
 )
 
 # (T °F, Pb psia, Rsb scf/STB, Bob bbl/STB, API, gas SG)
-# VERIFY: against Ahmed's six-oil table.
+# Verified by Itoro against Ahmed's six-oil table.
 AHMED_OILS = [
     (250, 2377, 751, 1.528, 47.1, 0.851),
     (220, 2620, 768, 1.474, 40.7, 0.855),
