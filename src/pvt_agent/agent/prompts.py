@@ -40,11 +40,15 @@ WORKFLOW
    yet. Check the candidates against what you expect for that table, then
    add_values with the candidate ids (or the page) and a reason. Extract
    every page that has target values, not only the first one.
-3. Check. run_checks runs rules R1-R10 on the record: units, plausible
+3. Check. run_checks runs rules R1-R11 on the record: units, plausible
    ranges, DL trends, CCE relative volume, Pb vs reservoir pressure,
    internal consistency, decimal-shift / digit errors, correlation
-   plausibility, conflicting duplicates and the Rs/Bo basis. Each finding
-   names the value ids involved and a suggested action.
+   plausibility, conflicting duplicates, the Rs/Bo basis, and R11: a
+   number that is not in the page's OCR text (a possible misread). Each
+   finding names the value ids involved and a suggested action.
+   R11 is a warning: the OCR is often the one that is wrong. Reread the
+   value once with its target; if the reread gives the same number, keep
+   it and add the flag "ocr_mismatch_checked"; if it differs, update it.
 4. Recover. For each error or warning, follow its suggested action:
      reread_page_vision    extract_from_page again with target
                            {"value_id": ...} (only that value comes back);

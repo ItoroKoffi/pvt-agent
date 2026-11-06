@@ -31,6 +31,8 @@ Rules:
         (cells of one separator table are never duplicates of each other)
     R10 Rs/Bo reference basis: residual-oil (DL) vs stock-tank
         (separator/corrected) must match the test type
+    R11 OCR cross-check (warn): a value read by vision whose number is not in
+        its page's OCR text; needs the OCR text (run_checks(..., ocr=...))
 
 All values are compared in field units (units.FIELD_UNIT). Values whose
 unit can't be converted are reported by R1 and skipped by the numeric
@@ -53,6 +55,7 @@ from pvt_agent.schema import PVTProperty as P
 from pvt_agent.schema import TestType as TT  # noqa: N814
 from pvt_agent.validation import correlations as corr
 from pvt_agent.validation.config import DEFAULT_THRESHOLDS, Thresholds
+from pvt_agent.validation.ocr_match import appears_in
 from pvt_agent.validation.units import (
     ATM_PSI,
     FIELD_UNIT,
@@ -88,13 +91,16 @@ class Action(StrEnum):
 
 @dataclass(frozen=True)
 class CheckResult:
-    """One finding. `values` are indices into record.values."""
+    """One finding. `values` are indices into record.values. `target` is set
+    when the finding is about one value that a targeted reread can settle:
+    {"property": ..., "pressure": <row pressure as printed> | None}."""
 
     rule_id: str
     severity: Severity
     message: str
     values: tuple[int, ...]
     suggested_action: Action
+    target: dict | None = None
 
 
 @dataclass
@@ -159,8 +165,9 @@ def _same_sample(a: str | None, b: str | None) -> bool:
 class _Ctx:
     """The record plus converted values and lookups shared by the rules."""
 
-    def __init__(self, record: ExtractionRecord, cfg: Thresholds) -> None:
-        self.rec, self.cfg = record, cfg
+    def __init__(self, record: ExtractionRecord, cfg: Thresholds,
+                 ocr: Callable[[int], str | None] | None = None) -> None:
+        self.rec, self.cfg, self.ocr = record, cfg, ocr
         self.v: list[PVTValue] = record.values
         self.conv: list[Conversion] = [
             convert(v.value, v.unit_as_printed, PROPERTY_KINDS[v.property], description=v.basis)
@@ -793,27 +800,89 @@ def r10_basis(ctx: _Ctx) -> list[CheckResult]:
 
 
 # --------------------------------------------------------------------------
+# R11 OCR cross-check
+# --------------------------------------------------------------------------
+
+
+def r11_ocr_cross_check(ctx: _Ctx) -> list[CheckResult]:
+    """Warn about a vision reading whose number is not in the page's OCR text.
+
+    The OCR text is a second, independent reading of the same print, so a
+    number missing from it may be a vision misread (or an OCR misread: hence
+    a warning, and a targeted reread rather than a correction). Pages where
+    most values are missing from the OCR are skipped with one info note:
+    there the OCR layer is what failed (cfg.r11_min_page_coverage).
+    Matching: validation.ocr_match.
+    """
+    if ctx.ocr is None:
+        return []
+    texts: dict[int, str] = {}
+
+    def text(page: int) -> str:
+        if page not in texts:
+            try:
+                texts[page] = ctx.ocr(page) or ""
+            except (IndexError, KeyError, FileNotFoundError):
+                texts[page] = ""
+        return texts[page]
+
+    by_page: dict[int, list[int]] = defaultdict(list)
+    for i, v in enumerate(ctx.v):
+        if v.provenance.extraction_method.value in ctx.cfg.r11_methods:
+            by_page[v.provenance.page].append(i)
+    out = []
+    for page, idxs in sorted(by_page.items()):
+        missing = [i for i in idxs if not any(
+            appears_in(ctx.v[i].value, text(pg))
+            for pg in [page, *ctx.v[i].provenance.also_on_pages])]
+        if not missing:
+            continue
+        share = 1 - len(missing) / len(idxs)
+        if len(idxs) >= ctx.cfg.r11_min_page_values and share < ctx.cfg.r11_min_page_coverage:
+            out.append(_r("R11", Severity.INFO,
+                          f"p.{page}: only {share:.0%} of its {len(idxs)} values appear in the OCR "
+                          f"text, so the OCR layer can't confirm them; R11 skipped this page",
+                          idxs, Action.NONE))
+            continue
+        for i in missing:
+            v = ctx.v[i]
+            out.append(CheckResult(
+                "R11", Severity.WARN,
+                f"{_desc(ctx, i)}: the number {v.value:g} is not in the OCR text of p.{page}; "
+                f"reread that value (the vision reading or the OCR may be wrong)",
+                (i,), Action.REREAD_PAGE_VISION,
+                target={"property": v.property.value,
+                        "pressure": v.pressure.value if v.pressure else None}))
+    return out
+
+
+# --------------------------------------------------------------------------
 # Entry point
 # --------------------------------------------------------------------------
 
 ALL_RULES: list[Rule] = [
     r1_units, r2_ranges, r3_dl_trends, r4_cce, r5_pb_vs_reservoir,
     r6_consistency, r7_decimal_shift, r8_correlations, r9_duplicates, r10_basis,
+    r11_ocr_cross_check,
 ]
 
 
 def run_checks(
-    record: ExtractionRecord, cfg: Thresholds = DEFAULT_THRESHOLDS, rules: list[Rule] | None = None
+    record: ExtractionRecord, cfg: Thresholds = DEFAULT_THRESHOLDS, rules: list[Rule] | None = None,
+    ocr: Callable[[int], str | None] | None = None,
 ) -> ValidationReport:
     """Run the validation rules on one record.
 
     Values with value=None (illegible) are left out of every check; result
     indices still refer to record.values.
+
+    ocr: page (1-based) -> that page's OCR text, for R11. Without it R11 is
+    skipped, so the rules still run on a record alone.
     """
     present = [i for i, v in enumerate(record.values) if v.value is not None]
     checked = record if len(present) == len(record.values) else record.model_copy(
         update={"values": [record.values[i] for i in present]})
-    ctx = _Ctx(checked, cfg)
+    ctx = _Ctx(checked, cfg, ocr)
     report = ValidationReport(record.report_id)
     for rule in rules or ALL_RULES:
         report.results += rule(ctx)

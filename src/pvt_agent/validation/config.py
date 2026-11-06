@@ -35,6 +35,12 @@ labels of the two dev oil reports, 34/10-7 and 6407/9-1):
      (not sent to review). Separator tests stay a warning. [rules.py]
   6. R2 DL gas gravity: dl_gas_gravity_range below. The last DL steps
      liberate heavy gas (6407/9-1 prints 2.13 at 0 psig).
+
+2026-11-06, agent tuning round 1
+  7. New rule R11, OCR cross-check (rules.r11_ocr_cross_check,
+     validation/ocr_match.py). The matching repairs and
+     r11_min_page_coverage below were set on the dev labels; see the
+     comment there for the numbers.
 """
 
 from __future__ import annotations
@@ -108,6 +114,22 @@ class Thresholds:
 
     # R9: same property, same conditions, values differing by more than this.
     duplicate_rel_tol: float = 0.005
+
+    # R11: which values are cross-checked against the page's OCR text. Only
+    # vision readings: a value read from the OCR text can't be checked
+    # against itself, and hand labels are the reference.
+    r11_methods: tuple[str, ...] = ("vision",)
+    # R11: skip a page when fewer than this share of its values appear in
+    # its OCR text. Then the OCR layer, not the reading, is what's missing.
+    # Dev labels (all correct values), share found per page:
+    # 6407/9-1 every page 1.0; 34/10-7 p.4 0.0 (no numbers OCR'd),
+    # p.20 0.64, p.12 0.71, p.10 0.79, p.8 0.80, p.22 0.93. A single-digit
+    # vision misread barely moves the share, so 0.8 keeps R11 on clean pages
+    # and silences it where the OCR misreads every fifth number.
+    r11_min_page_coverage: float = 0.8
+    # R11: pages with fewer values than this are always checked (a share
+    # of 1 or 2 values says nothing about the OCR layer).
+    r11_min_page_values: int = 4
 
     def range_for(self, prop: P, test_type: TT) -> tuple[float, float] | None:
         """R2 plausible range for a property measured in a given test."""

@@ -20,7 +20,7 @@ Tools:
   add_values(candidate_ids | page)  candidates -> working record
   update_value / remove_value       change the record by value id
   list_values(page, property)       look at the record
-  run_checks()                      R1-R10, findings by value id
+  run_checks()                      R1-R11, findings by value id
   convert_units, correlation_estimate, correct_dl_to_separator
   ask_user(question)                a person (interactive) or an escalation (eval)
   submit(notes)                     end the run, after checks on the final record
@@ -268,10 +268,11 @@ class Toolbox:
 
     def tool_run_checks(self) -> dict[str, Any]:
         ids = self.record.ids()
-        report = run_checks(self.record.to_record(created_by="pvt-agent (working)"))
+        report = run_checks(self.record.to_record(created_by="pvt-agent (working)"), ocr=self._ocr)
         self.checked_version = self.record.version
         findings = [{"rule": r.rule_id, "severity": r.severity.value, "message": r.message,
                      "values": [ids[i] for i in r.values], "action": r.suggested_action.value}
+                    | ({"target": {"value_id": ids[r.values[0]]}} if r.target else {})
                     for r in report.results if r.severity != Severity.INFO]
         self.flagged = {vid for f in findings for vid in f["values"]}
         findings.sort(key=lambda f: f["severity"] != "error")  # errors first
@@ -336,7 +337,7 @@ class Toolbox:
         if self.checked_version != self.record.version:
             return {"error": "run_checks on the final record first (the record changed since)"}
         ids = self.record.ids()
-        report = run_checks(self.record.to_record(created_by="pvt-agent (working)"))
+        report = run_checks(self.record.to_record(created_by="pvt-agent (working)"), ocr=self._ocr)
         unflagged = []
         for r in report.errors:
             vals = [self.record.get(ids[i]) for i in r.values]
@@ -349,6 +350,10 @@ class Toolbox:
         self.notes = notes
         return {"submitted": True, "values": len(self.record)}
 
+
+    def _ocr(self, page: int) -> str:
+        """OCR text of a page, for rule R11."""
+        return self.store.text(self.report_id, page)
 
     # -- compaction -------------------------------------------------------------------
 
@@ -465,8 +470,8 @@ TOOL_SPECS: list[dict[str, Any]] = [
         {"value_id": {"type": "string"}, "reason": _REASON}, ["value_id", "reason"]),
     _fn("list_values", "List record values (optionally one page or one property).",
         {"page": {"type": "integer"}, "property": {"type": "string"}}),
-    _fn("run_checks", "Run validation rules R1-R10 on the record. Returns errors and warnings "
-        "with value ids and a suggested action.", {}),
+    _fn("run_checks", "Run validation rules R1-R11 on the record. Returns errors and warnings "
+        "with value ids, a suggested action and, for a single value, a reread target.", {}),
     _fn("convert_units", "Convert a value to field units (psia, °F, scf/bbl, bbl/bbl, ft3/scf, "
         "g/cm3, °API, cP, 1/psi).",
         {"value": {"type": "number"}, "unit": {"type": "string"},
