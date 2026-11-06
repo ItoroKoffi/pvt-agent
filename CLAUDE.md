@@ -21,8 +21,8 @@ completeness, provenance accuracy, anomaly detection and recovery success.
 The approved proposal is `Itoro_Koffi_Proposal_CSC_7700.pdf`. It planned to
 use Volve and NLOG reports; the data source is now Sodir FactPages.
 
-Status: the data pipeline and the core package scaffold are done. The agent
-and the validation are not built yet.
+Status: the data pipeline, the core package scaffold and the validation
+layer are done. The agent is not built yet.
 
 ## THE SPLIT RULE (read this first)
 
@@ -52,6 +52,13 @@ src/pvt_agent/
   pages.py                PageStore: per-page OCR text + rendered PNG (on demand)
   retrieval.py            page-level BM25 over OCR text (+ optional embeddings)
   llm.py                  OpenRouter client (openai SDK): chat, image messages, logging, retries
+  validation/
+    units.py              printed units -> field units; gauge/absolute; Rs/Bo basis
+    correlations.py       Standing, Vasquez-Beggs, Beggs-Robinson; DL->separator correction
+    config.py             ALL validation thresholds (tune on dev only)
+    rules.py              R1-R10 -> ValidationReport with suggested recovery actions
+    synthetic.py          clean, physically consistent synthetic black-oil record
+    perturb.py            error injectors (each names the rule that should catch it)
 scripts/                  command-line data pipeline (see data/README.md)
   fetch_sodir_pvt.py      FactPages index + downloads -> data/index, data/raw
   pick_batch.py           rule-based report selection
