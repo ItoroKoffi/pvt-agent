@@ -1,0 +1,78 @@
+{
+  "description": "Evaluation splits for pvt-agent. Prompts and rules are tuned on dev only; test reports must not be inspected while developing. Files are in data/raw/ (originals) and data/ocr/ (searchable copies, same names).",
+  "dev": [
+    {
+      "wellbore": "34/10-7",
+      "document_name": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample",
+      "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+      "sha256": "4a43632516bb64a261678244518a11645d982775b9c804d000ee885832469618"
+    },
+    {
+      "wellbore": "6407/9-1",
+      "document_name": "133_07_Reservoir_fluid_study_1",
+      "file": "133_07_Reservoir_fluid_study_1.pdf",
+      "sha256": "ec50354096525677d12f26fca1e5bb347b5180639b1809ecc863ee20b3812962"
+    },
+    {
+      "wellbore": "1/9-6 S",
+      "document_name": "44_1_9_6_PVT_Study_on_Recombined_sample_DST3A",
+      "file": "44_1_9_6_PVT_Study_on_Recombined_sample_DST3A.pdf",
+      "sha256": "ad61d5819549bcb0185255625f494ffe29464d25a41c77aa4f7a7de61bf15bef",
+      "note": "gas/condensate: out-of-scope test case"
+    }
+  ],
+  "test": [
+    {
+      "wellbore": "15/9-19 A",
+      "document_name": "3145_15_9_19_A_COMPLETION_REPORT",
+      "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+      "sha256": "9f0a6d75e1b1892b9955609295321961d8d7968f2521383bc4f44d15f0962978",
+      "note": "completion report (batch 2), 180 pages; fluid-property values only on pvt_pages, from DST 2A/2B; the full PVT report is not included",
+      "pvt_pages": [
+        39
+      ]
+    },
+    {
+      "wellbore": "2/11-6 S",
+      "document_name": "289_2_11_6_S_PVT_study_DST1_3875-3900m",
+      "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+      "sha256": "4ab9c0ca5e464b7b4da125427e9e69496b50999fe030a730b41834b4183c377c"
+    },
+    {
+      "wellbore": "2/4-3",
+      "document_name": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6",
+      "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+      "sha256": "42b18435a15a3ce4d2efa69e768d250e2e2099f3278989a4bd0b07e455a719ef"
+    },
+    {
+      "wellbore": "2/4-5",
+      "document_name": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4",
+      "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+      "sha256": "f681f0107f64113cdb4c7b41284d9802a7e6382661042b071bd41fdfcf655461"
+    },
+    {
+      "wellbore": "34/10-1",
+      "document_name": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample",
+      "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+      "sha256": "c210435c45a4befd062148f58001708150085b8a79a0d8885a53c904dded7580"
+    },
+    {
+      "wellbore": "34/10-3",
+      "document_name": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE",
+      "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+      "sha256": "1d24bc672e72717ec82fc5d09822b88cc08add13e21b51c37642ccf9209c1712"
+    },
+    {
+      "wellbore": "7/12-6",
+      "document_name": "281_7_12_6_Reservoir_fluid_study_DST_NO_1",
+      "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+      "sha256": "b75ed51ef2104428452093d64f6c46f3e9cda5b053f67dd6da05efc71431a1df"
+    },
+    {
+      "wellbore": "7/8-3",
+      "document_name": "28_04_7_8_3_Reservoir_Fluid_Study_DST1",
+      "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+      "sha256": "1253383fc82d33866417090a9370303bc802653ed74af8b20376778007381351"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Secrets
+.env
+
+# Large, re-creatable data (see data/README.md)
+# downloaded PDFs: scripts/fetch_sodir_pvt.py --download
+data/raw/
+# searchable copies: scripts/ocr_pdfs.py
+data/ocr/
+# page PNGs: scripts/render_pages.py
+data/pages/
+
+# Python
+__pycache__/
+*.pyc

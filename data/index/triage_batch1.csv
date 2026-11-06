@@ -1,0 +1,11 @@
+wellbore,file,pages,avg_chars_per_page,low_text_pages,looks_scanned,kw_differential,kw_bubble_or_saturation,kw_separator,kw_fvf,kw_solution_gas,kw_viscosity,kw_cme_or_cce,kw_pv_relations,kw_relative_volume,kw_flash,kw_gas_oil_ratio,kw_gor,kw_api
+1/9-6 S,44_1_9_6_PVT_Study_on_Recombined_sample_DST3A.pdf,30,446,4,False,1,6,22,0,0,3,2,1,0,9,0,11,0
+2/11-6 S,289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf,30,0,30,True,0,0,0,0,0,0,0,0,0,0,0,0,0
+2/4-3,97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf,15,0,15,True,0,0,0,0,0,0,0,0,0,0,0,0,0
+2/4-5,177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf,14,0,14,True,0,0,0,0,0,0,0,0,0,0,0,0,0
+34/10-1,424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf,13,0,13,True,0,0,0,0,0,0,0,0,0,0,0,0,0
+34/10-3,426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf,22,0,22,True,0,0,0,0,0,0,0,0,0,0,0,0,0
+34/10-7,222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf,22,147,17,True,4,11,5,4,1,4,1,0,1,5,0,0,0
+6407/9-1,133_07_Reservoir_fluid_study_1.pdf,16,0,16,True,0,0,0,0,0,0,0,0,0,0,0,0,0
+7/12-6,281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf,23,0,23,True,0,0,0,0,0,0,0,0,0,0,0,0,0
+7/8-3,28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf,13,0,13,True,0,0,0,0,0,0,0,0,0,0,0,0,0
