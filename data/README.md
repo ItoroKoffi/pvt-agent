@@ -111,27 +111,38 @@ their pages are never seen during development.
    so the labels don't favour the system under test. Neither reader sees the
    other's values.
 3. **Compare.** `scripts/compare_labels.py` matches values by property, test
-   type and pressure (pairing by page, then by nearest value). Two readings
+   type and pressure (on the same page first, by nearest value; then the
+   same number on the same page with other conditions; only then across
+   pages). Two readings
    agree if they're equal after rounding to the coarser printed precision and
    their units match apart from case, spaces and dots. Each of these becomes
    one row of `<report_id>.review.xlsx`:
    - value or unit disagreements;
    - values only one reader found;
    - agreed values that fail a validation rule (R1-R10 errors and warnings).
-   Each row shows both readings, the page, a link to the PNG and a blank
+   Each row shows both readings, the page, a link to the PNG and a
    `correct_value` column.
-4. **Adjudicate.** Itoro answers only those rows: the printed value or
-   unit, `keep`, or `drop`. A rule-flag row left blank keeps the agreed
+4. **Conventions.** Rows that one of Itoro's labeling conventions settles
+   ([labels/CONVENTIONS.md](labels/CONVENTIONS.md)) are pre-filled in green
+   and name the convention in `resolved_by`. Most rows are of this kind:
+   unit descriptors, conditions attached from elsewhere on the page,
+   table-title temperatures.
+5. **Adjudicate.** Itoro answers the remaining (yellow) rows and can
+   overrule any pre-filled one: the printed value or unit, `a`/`b`, `keep`,
+   `drop` or `merge p.N`, optionally followed by field changes such as
+   `; temperature=60 °F`. A rule-flag row left blank keeps the agreed
    value.
-5. **Finalize.** `scripts/finalize_labels.py` merges the agreed values with
+6. **Finalize.** `scripts/finalize_labels.py` merges the agreed values with
    the answers into `<report_id>.json` and runs `scripts/check_labels.py`.
    Each value's `label_source` records how it was settled:
    - `double_read_agreed`: both readers agreed;
-   - `adjudicated_by_itoro`: Itoro decided.
+   - `adjudicated_by_itoro`: Itoro decided, in the sheet or through a
+     convention.
    Finalize refuses to run if any row still needs an answer, or if either
    reader file changed after the sheet was written.
 
-Labeling conventions shared by both readers:
+Itoro's labeling conventions are in [labels/CONVENTIONS.md](labels/CONVENTIONS.md).
+Both readers also follow these:
 - Narrative text that only repeats a tabulated number is not labeled.
 - A "Pb" marker on a row of a viscosity or DL table is not a separate
   bubble-point label.

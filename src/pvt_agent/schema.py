@@ -125,6 +125,17 @@ class Provenance(_Strict):
     table_label: str | None = Field(default=None, description="table title or number as printed")
     raw_snippet: str = Field(min_length=1, description="text the value was read from, as printed/OCR'd")
     extraction_method: ExtractionMethod
+    also_on_pages: list[int] = Field(
+        default_factory=list,
+        description="other 1-based pages that print the same value, e.g. a footnote restating it",
+    )
+
+    @field_validator("also_on_pages")
+    @classmethod
+    def _pages_are_1_based(cls, pages: list[int]) -> list[int]:
+        if any(n < 1 for n in pages):
+            raise ValueError("page numbers are 1-based")
+        return pages
 
 
 class PVTValue(_Strict):

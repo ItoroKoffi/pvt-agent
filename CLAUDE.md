@@ -52,6 +52,8 @@ src/pvt_agent/
   pages.py                PageStore: per-page OCR text + rendered PNG (on demand)
   retrieval.py            page-level BM25 over OCR text (+ optional embeddings)
   llm.py                  OpenRouter client (openai SDK): chat, image messages, logging, retries
+  labeling.py             double-read labels: Reader B prompt, compare, review sheet, finalize
+  label_conventions.py    Itoro's labeling conventions -> pre-filled review answers
   validation/
     units.py              printed units -> field units; gauge/absolute; Rs/Bo basis
     correlations.py       Standing, Vasquez-Beggs, Beggs-Robinson; DL->separator correction
@@ -67,11 +69,15 @@ scripts/                  command-line data pipeline (see data/README.md)
   render_pages.py         page PNGs -> data/pages
   check_labels.py         validates data/labels/*.json, exports the JSON Schema
   llm_smoke_test.py       one text call + one image call
+  label_reader_b.py       Reader B (LABEL_CHECK_MODEL) on the dev label pages
+  compare_labels.py       Reader A vs B -> data/labels/<id>.review.xlsx (conventions pre-filled)
+  finalize_labels.py      agreed values + review answers -> data/labels/<id>.json
 tests/                    pytest; data-dependent tests skip if data/ocr is missing
 data/
   splits.json             dev/test split (in git)
   index/                  FactPages tables, picks, triage results (in git)
-  labels/                 hand labels, one ExtractionRecord JSON per report (in git)
+  labels/                 labels, one ExtractionRecord JSON per report (in git);
+                          CONVENTIONS.md = how units/conditions are recorded
   raw/ ocr/ pages/        PDFs, OCR'd PDFs, PNGs (gitignored, rebuildable)
 runs/                     LLM call logs (llm_calls.jsonl), gitignored
 ```

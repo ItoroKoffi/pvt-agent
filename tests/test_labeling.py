@@ -210,3 +210,64 @@ def test_unit_answer_a_or_b_picks_that_readers_unit(rec) -> None:
     final = L.finalize(c, {1: {"correct_value": "b"}}, created_by="t")
     assert next(v.unit_as_printed for v in final.values
                 if v.property == P.OIL_FVF and v.test_type == TT.SEPARATOR) == "bbl/STB"
+
+
+# -- answer syntax: field changes and merge ------------------------------------------
+
+
+@pytest.mark.parametrize("raw, base, changes, page", [
+    ("air=1", "air=1", {}, None),                    # a unit, not a field change
+    ("b; temperature=60 °F", "b", {"temperature": "60 °F"}, None),
+    ("a; unit=m3/Sm3 STO", "a", {"unit": "m3/Sm3 STO"}, None),
+    ("merge p.8", "merge", {}, 8),
+    ("keep; pressure=none", "keep", {"pressure": ""}, None),
+    (330, 330.0, {}, None),
+])
+def test_parse_answer(raw, base, changes, page) -> None:
+    ans = L.parse_answer(raw)
+    assert (ans.base, ans.changes, ans.merge_page) == (base, changes, page)
+
+
+def test_parse_answer_rejects_unknown_change() -> None:
+    with pytest.raises(ValueError):
+        L.parse_answer("a; colour=red")
+
+
+def test_finalize_applies_field_changes(rec) -> None:
+    i = idx(rec, P.STOCK_TANK_API_OR_DENSITY, TT.SEPARATOR)
+    c = L.compare(rec, changed(rec, i, unit_as_printed="°API @ 60°F."))
+    final = L.finalize(c, {1: {"correct_value": "a; temperature=60 °F"}}, created_by="t")
+    v = next(v for v in final.values if v.property == P.STOCK_TANK_API_OR_DENSITY)
+    assert (v.unit_as_printed, v.temperature.value, v.temperature.unit) == ("°API", 60.0, "°F")
+    assert v.label_source == LabelSource.ADJUDICATED_BY_ITORO
+
+
+def test_finalize_merge_adds_page_to_labeled_value(rec) -> None:
+    i = idx(rec, P.BUBBLE_POINT_PRESSURE, TT.CCE)
+    b = rec.model_copy(deep=True)
+    pb = b.values[i]
+    b.values.append(pb.model_copy(update={
+        "test_type": TT.SEPARATOR,
+        "provenance": pb.provenance.model_copy(update={"page": 4, "raw_snippet": "(3) ... at 2500 psig"})}))
+    c = L.compare(rec, b)
+    assert kinds(c) == ["only_b"]
+    final = L.finalize(c, {1: {"correct_value": f"merge p.{pb.provenance.page}"}}, created_by="t")
+    pbs = [v for v in final.values if v.property == P.BUBBLE_POINT_PRESSURE]
+    assert len(pbs) == 1 and pbs[0].provenance.also_on_pages == [4]
+    with pytest.raises(L.UnresolvedError, match="merge p.9"):
+        L.finalize(c, {1: {"correct_value": "merge p.9"}}, created_by="t")
+
+
+def test_same_page_reading_beats_cross_page_pair(rec) -> None:
+    # A labels a value on page 1 as UNKNOWN. B labels it on page 1 as DST and
+    # also takes the same number, as UNKNOWN, from page 3. A's value must
+    # pair with B's page-1 reading (as a condition row), not the page-3 one.
+    i = idx(rec, P.RESERVOIR_TEMPERATURE, TT.UNKNOWN)
+    b = changed(rec, i, test_type=TT.DST)
+    v = rec.values[i]
+    b.values.append(v.model_copy(update={
+        "provenance": v.provenance.model_copy(update={"page": 3})}))
+    c = L.compare(rec, b)
+    assert sorted(kinds(c)) == ["condition_disagreement", "only_b"]
+    cond = next(it for it in c.items if it.kind == "condition_disagreement")
+    assert c.b.values[cond.b].provenance.page == v.provenance.page

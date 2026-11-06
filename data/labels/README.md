@@ -90,11 +90,14 @@ several separator stages. Label them all, and use `test_type`, `basis` and
   `page_<n>.png`), not the page number printed on the paper.
 - `provenance.raw_snippet`: the printed text the value came from (a table
   row or line), copied by eye.
+- `provenance.also_on_pages`: other pages that print the same value, e.g.
+  a footnote restating the bubble point (optional, 1-based).
 - `provenance.extraction_method`: `"manual"` when a person types the value,
   `"vision"` when a reader reads it from the page image (both double-read
   readers).
 - `label_source`: final label files only, set by `scripts/finalize_labels.py`
-  (`double_read_agreed` or `adjudicated_by_itoro`).
+  (`double_read_agreed` or `adjudicated_by_itoro`). Conventions for how to
+  record units and conditions: [CONVENTIONS.md](CONVENTIONS.md).
 - `created_by`: `"human:<your initials>"` or the reader model id.
 
 ### Flags

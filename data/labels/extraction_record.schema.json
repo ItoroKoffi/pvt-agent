@@ -193,6 +193,14 @@
         },
         "extraction_method": {
           "$ref": "#/$defs/ExtractionMethod"
+        },
+        "also_on_pages": {
+          "description": "other 1-based pages that print the same value, e.g. a footnote restating it",
+          "items": {
+            "type": "integer"
+          },
+          "title": "Also On Pages",
+          "type": "array"
         }
       },
       "required": [

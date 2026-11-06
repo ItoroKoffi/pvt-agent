@@ -13,8 +13,8 @@ reply parsing, the comparison (`compare`), and the review sheet format.
 
 Matching. Two readings are the same label if they have the same property
 and test type and the same pressure (both None, or equal within print
-precision). Inside such a group, pairs are formed greedily by closeness:
-same page first, then the nearest value. Two paired values agree if they
+precision). Inside such a group, pairs are formed greedily by the nearest
+value, on the same page only. Two paired values agree if they
 are equal after rounding to the coarser of their printed precisions
 (1.45 and 1.452 agree; 1.45 and 1.46 don't) and their units are the same
 text up to case, spaces and dots.
@@ -22,7 +22,13 @@ text up to case, spaces and dots.
 Values left unpaired get a second chance: the same property and number on
 the same page, but a different test type or pressure, is one reading with
 two conventions (e.g. "density at bubble point" with or without the
-bubble-point pressure attached), not two values.
+bubble-point pressure attached), not two values. Only then are values of
+the first kind paired across pages (a value one reader took from another
+page that prints it too).
+
+Itoro's labeling conventions (data/labels/CONVENTIONS.md) pre-fill the
+answer of every row they settle (pvt_agent.label_conventions); the sheet
+names the convention in column resolved_by, and Itoro can overrule it.
 
 Review items (one spreadsheet row each):
   value_disagreement      paired, values differ
@@ -46,7 +52,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from pvt_agent.paths import LABELS_DIR, PAGES_DIR, PROJECT_ROOT
-from pvt_agent.schema import ExtractionRecord, LabelSource, PVTValue
+from pvt_agent.schema import ExtractionRecord, LabelSource, PVTValue, Quantity
 from pvt_agent.splits import SplitViolationError, load_splits
 from pvt_agent.validation.rules import Severity, run_checks
 
@@ -310,8 +316,8 @@ def compare(a: ExtractionRecord, b: ExtractionRecord) -> Comparison:
     if a.report_id != b.report_id:
         raise ValueError(f"different reports: {a.report_id} vs {b.report_id}")
 
-    # Candidate pairs: same property, test type and pressure. Cost: a page
-    # mismatch outweighs any value difference, then the relative value gap.
+    # Candidate pairs: same property, test type and pressure, ranked by the
+    # relative value gap.
     cands = []
     for i, va in enumerate(a.values):
         for j, vb in enumerate(b.values):
@@ -319,31 +325,39 @@ def compare(a: ExtractionRecord, b: ExtractionRecord) -> Comparison:
                 continue
             if not _same_pressure(va, vb):
                 continue
-            page_cost = 0 if va.provenance.page == vb.provenance.page else 1
+            same_page = va.provenance.page == vb.provenance.page
             if va.value is None or vb.value is None:
                 gap = 0.0 if va.value is vb.value else 0.5
             else:
                 gap = abs(va.value - vb.value) / max(abs(va.value), abs(vb.value), 1e-12)
-            cands.append((page_cost, gap, i, j))
+            cands.append((not same_page, gap, i, j))
     cands.sort()
-    used_a, used_b, pairs = set(), set(), []
-    for _, _, i, j in cands:
-        if i not in used_a and j not in used_b:
-            used_a.add(i)
-            used_b.add(j)
-            pairs.append((i, j))
-    pairs.sort()
-
+    used_a: set[int] = set()
+    used_b: set[int] = set()
+    pairs: list[tuple[int, int]] = []
     items: list[Item] = []
-    for i, j in pairs:
-        va, vb = a.values[i], b.values[j]
-        if not values_agree(va.value, vb.value):
-            items.append(Item(0, "value_disagreement", i, j))
-        elif normalize_unit_text(va.unit_as_printed) != normalize_unit_text(vb.unit_as_printed):
-            items.append(Item(0, "unit_disagreement", i, j))
 
-    # Second pass over the leftovers: same property, page and number, but
-    # the readers attached different conditions.
+    def pair_up(cross_page: bool) -> None:
+        """Greedy pairing of same-page (or, after that, cross-page) candidates."""
+        for other_page, _, i, j in cands:
+            if other_page == cross_page and i not in used_a and j not in used_b:
+                used_a.add(i)
+                used_b.add(j)
+                pairs.append((i, j))
+                va, vb = a.values[i], b.values[j]
+                if not values_agree(va.value, vb.value):
+                    items.append(Item(0, "value_disagreement", i, j))
+                elif normalize_unit_text(va.unit_as_printed) != normalize_unit_text(vb.unit_as_printed):
+                    items.append(Item(0, "unit_disagreement", i, j))
+
+    # Order matters: a same-page match, even one with different conditions,
+    # beats a match across pages. (6407/9-1: A's p.4 reservoir temperature
+    # once paired with a 149 °F that B took from p.7, leaving B's own p.4
+    # reading unmatched.)
+    pair_up(cross_page=False)
+
+    # Same property, page and number, but the readers attached different
+    # conditions (test type, pressure, temperature).
     for i, va in enumerate(a.values):
         if i in used_a:
             continue
@@ -355,6 +369,10 @@ def compare(a: ExtractionRecord, b: ExtractionRecord) -> Comparison:
                 used_b.add(j)
                 items.append(Item(0, "condition_disagreement", i, j))
                 break
+
+    # Last, the same value attributed to different pages.
+    pair_up(cross_page=True)
+    pairs.sort()
     items += [Item(0, "only_a", i, None) for i in range(len(a.values)) if i not in used_a]
     items += [Item(0, "only_b", None, j) for j in range(len(b.values)) if j not in used_b]
 
@@ -415,11 +433,12 @@ COLUMNS = [
     ("item_id", 8), ("kind", 18), ("page", 6), ("property", 22), ("test_type", 12),
     ("pressure", 14), ("reader_a", 12), ("unit_a", 14), ("reader_b", 12), ("unit_b", 14),
     ("conditions_a", 26), ("conditions_b", 26),
-    ("page_a", 7), ("page_b", 7), ("png", 48), ("table", 30), ("basis_a", 40),
+    ("page_a", 7), ("page_b", 7), ("png", 48), ("table", 30), ("basis_a", 40), ("basis_b", 40),
     ("raw_a", 30), ("raw_b", 30), ("rule_findings", 60),
-    ("correct_value", 14), ("note", 30),
+    ("correct_value", 18), ("resolved_by", 34), ("note", 40),
 ]
 ANSWER_COL = "correct_value"
+RESOLVED_COL = "resolved_by"
 
 HOW_TO = """\
 How to answer (column correct_value; add anything else in note):
@@ -427,9 +446,16 @@ How to answer (column correct_value; add anything else in note):
   unit_disagreement       "a" or "b" (whose unit is right), the correct unit text, or "drop".
   condition_disagreement  "a" or "b" (whose test type / pressure / temperature is right), or "drop".
   only_a / only_b         "keep" (the reader's value is right), a corrected number, or "drop".
-  rule_flag           leave blank to keep the agreed value; a corrected number to change it;
-                      "drop" to remove it. Most rule flags are rule limits, not label errors.
+                          "merge p.N": the value is the one already labeled on page N;
+                          drop it and add its page to that value's also_on_pages.
+  rule_flag               leave blank to keep the agreed value; a corrected number to change it;
+                          "drop" to remove it. Most rule flags are rule limits, not label errors.
+Any answer can end with field changes, separated by ";":
+  unit=<text>   pressure=<number> <unit>   temperature=<number> <unit>   basis=<text>
+  ("none" clears a field), e.g.  b; temperature=60 °F   or   a; unit=m3/Sm3 STO
 Blank rows of the first four kinds stop finalize_labels.py until answered.
+Green rows were pre-filled by one of Itoro's conventions (data/labels/CONVENTIONS.md),
+named in resolved_by. To overrule one, change correct_value and clear resolved_by.
 Open the PNG path (relative to the project folder) to see the page.
 """
 
@@ -462,18 +488,35 @@ def item_row(c: Comparison, it: Item) -> dict[str, Any]:
         "conditions_a": _fmt_conditions(va), "conditions_b": _fmt_conditions(vb),
         "page_a": va.provenance.page if va else None, "page_b": vb.provenance.page if vb else None,
         "png": png_relpath(c.report_id, page),
-        "table": v.provenance.table_label, "basis_a": (va or vb).basis,
+        "table": v.provenance.table_label,
+        "basis_a": va.basis if va else None, "basis_b": vb.basis if vb else None,
         "raw_a": va.provenance.raw_snippet if va else None,
         "raw_b": vb.provenance.raw_snippet if vb else None,
-        "rule_findings": "\n".join(it.rules), ANSWER_COL: None, "note": None,
+        "rule_findings": "\n".join(it.rules), ANSWER_COL: None, RESOLVED_COL: None, "note": None,
     }
 
 
-def write_review(c: Comparison, path: Path, reader_files: dict[str, Path]) -> None:
+@dataclass(frozen=True)
+class Prefill:
+    """A pre-filled answer for one review row (see pvt_agent.label_conventions)."""
+
+    answer: str
+    resolved_by: str  # e.g. "resolved by convention: units_as_printed"
+    note: str | None = None
+
+
+def write_review(c: Comparison, path: Path, reader_files: dict[str, Path],
+                 prefills: dict[int, Prefill] | None = None) -> None:
     """Write the review workbook: sheet "review" (one row per item, PNG
-    paths as links) and sheet "meta" (reader file hashes, counts, how to answer)."""
+    paths as links) and sheet "meta" (reader file hashes, counts, how to answer).
+
+    Rows in `prefills` get that answer, resolved_by and note, in green; the
+    answer cells left for Itoro are yellow.
+    """
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
+
+    prefills = prefills or {}
 
     wb = Workbook()
     ws = wb.active
@@ -482,17 +525,23 @@ def write_review(c: Comparison, path: Path, reader_files: dict[str, Path]) -> No
     for n, (_, width) in enumerate(COLUMNS, 1):
         ws.cell(1, n).font = Font(bold=True)
         ws.column_dimensions[ws.cell(1, n).column_letter].width = width
-    answer_n = [name for name, _ in COLUMNS].index(ANSWER_COL) + 1
-    png_n = [name for name, _ in COLUMNS].index("png") + 1
+    names = [name for name, _ in COLUMNS]
+    answer_n, resolved_n, png_n = (names.index(n) + 1 for n in (ANSWER_COL, RESOLVED_COL, "png"))
     yellow = PatternFill("solid", fgColor="FFF2CC")
+    green = PatternFill("solid", fgColor="E2EFDA")
     for it in c.items:
         row = item_row(c, it)
+        pre = prefills.get(it.item_id)
+        if pre is not None:
+            row.update({ANSWER_COL: pre.answer, RESOLVED_COL: pre.resolved_by, "note": pre.note})
         ws.append([row[name] for name, _ in COLUMNS])
         r = ws.max_row
         link = ws.cell(r, png_n)
         link.hyperlink = str(PROJECT_ROOT / row["png"])
         link.font = Font(color="0563C1", underline="single")
-        ws.cell(r, answer_n).fill = yellow
+        ws.cell(r, answer_n).fill = green if pre is not None else yellow
+        if pre is not None:
+            ws.cell(r, resolved_n).fill = green
         for n in range(1, len(COLUMNS) + 1):
             ws.cell(r, n).alignment = Alignment(vertical="top", wrap_text=True)
     ws.freeze_panes = "B2"
@@ -512,7 +561,8 @@ def write_review(c: Comparison, path: Path, reader_files: dict[str, Path]) -> No
 
 
 def read_review(path: Path) -> tuple[dict[int, dict[str, Any]], dict[str, str]]:
-    """Answers by item_id ({"correct_value", "note", "kind"}) and the meta sheet."""
+    """Answers by item_id ({"correct_value", "resolved_by", "note", "kind"})
+    and the meta sheet."""
     from openpyxl import load_workbook
 
     wb = load_workbook(path, data_only=True)
@@ -523,7 +573,8 @@ def read_review(path: Path) -> tuple[dict[int, dict[str, Any]], dict[str, str]]:
         rec = dict(zip(header, row))
         if rec.get("item_id") is None:
             continue
-        answers[int(rec["item_id"])] = {"correct_value": rec.get(ANSWER_COL),
+        answers[int(rec["item_id"])] = {ANSWER_COL: rec.get(ANSWER_COL),
+                                        RESOLVED_COL: rec.get(RESOLVED_COL),
                                         "note": rec.get("note"), "kind": rec.get("kind")}
     meta = {str(r[0]): str(r[1]) for r in wb["meta"].iter_rows(values_only=True)
             if r and r[0] and len(r) > 1 and r[1] is not None}
@@ -539,19 +590,76 @@ class UnresolvedError(ValueError):
     """Review items that still need an answer."""
 
 
-def _parse_answer(raw: Any) -> str | float | None:
-    """None (blank), "keep", "drop", "a", "b", or a number (commas allowed)."""
+@dataclass(frozen=True)
+class Answer:
+    """One parsed correct_value cell.
+
+    base: None (blank), "keep", "drop", "a", "b", a number, or unit text
+          (unit rows); "merge" with merge_page set.
+    changes: field -> text from "; field=value" parts (unit, pressure,
+          temperature, basis); "" means clear the field.
+    """
+
+    base: str | float | None
+    changes: dict[str, str] = field(default_factory=dict)
+    merge_page: int | None = None
+
+
+_CHANGE = re.compile(r"^\s*(unit|pressure|temperature|basis)\s*=\s*(.*?)\s*$", re.I)
+_MERGE = re.compile(r"^merge\s+(?:into\s+)?p(?:age)?\.?\s*(\d+)$", re.I)
+
+
+def parse_answer(raw: Any) -> Answer:
+    """Parse a correct_value cell (see HOW_TO). Raises ValueError if a
+    field change is malformed."""
     if raw is None or (isinstance(raw, str) and not raw.strip()):
-        return None
+        return Answer(None)
     if isinstance(raw, (int, float)):
-        return float(raw)
-    s = str(raw).strip()
-    if s.lower() in ("keep", "drop", "a", "b"):
-        return s.lower()
+        return Answer(float(raw))
+    parts = [p for p in str(raw).split(";")]
+    # "air=1" is a unit, not a field change: only known field names count.
+    base_text = "" if _CHANGE.match(parts[0]) else parts.pop(0).strip()
+    changes = {}
+    for part in parts:
+        if not part.strip():
+            continue
+        m = _CHANGE.match(part)
+        if not m:
+            raise ValueError(f"can't read {part.strip()!r}; use field=value with unit, "
+                             "pressure, temperature or basis")
+        text = m.group(2)
+        changes[m.group(1).lower()] = "" if text.lower() in ("none", "null") else text
+    if not base_text:
+        return Answer(None, changes)
+    if m := _MERGE.match(base_text):
+        return Answer("merge", changes, int(m.group(1)))
+    if base_text.lower() in ("keep", "drop", "a", "b"):
+        return Answer(base_text.lower(), changes)
     try:
-        return float(s.replace(",", ""))
+        return Answer(float(base_text.replace(",", "")), changes)
     except ValueError:
-        return s  # unit text, for unit_disagreement rows
+        return Answer(base_text, changes)  # unit text, for unit_disagreement rows
+
+
+def _quantity(text: str) -> Quantity:
+    """ "60 °F" -> Quantity(60, "°F")."""
+    m = re.match(r"^\s*(-?[\d.,]+)\s*(\S.*?)\s*$", text)
+    if not m:
+        raise ValueError(f"expected '<number> <unit>', got {text!r}")
+    return Quantity(value=float(m.group(1).replace(",", "")), unit=m.group(2))
+
+
+def apply_changes(v: PVTValue, changes: dict[str, str]) -> PVTValue:
+    """Apply "; field=value" changes from an answer to a value."""
+    update: dict[str, Any] = {}
+    for name, text in changes.items():
+        if name == "unit":
+            update["unit_as_printed"] = text or None
+        elif name == "basis":
+            update["basis"] = text or None
+        else:
+            update[name] = _quantity(text) if text else None
+    return v.model_copy(update=update)
 
 
 def finalize(c: Comparison, answers: dict[int, dict[str, Any]], created_by: str) -> ExtractionRecord:
@@ -559,73 +667,122 @@ def finalize(c: Comparison, answers: dict[int, dict[str, Any]], created_by: str)
 
     Agreed values take Reader A's fields, with the more precisely printed
     of the two numbers, and label_source=double_read_agreed. Any value
-    Itoro answered gets label_source=adjudicated_by_itoro.
+    whose row has an answer gets label_source=adjudicated_by_itoro: the
+    answer is Itoro's, typed or pre-filled by one of Itoro's conventions.
+    Field changes in an answer ("; unit=...") are applied last; "merge p.N"
+    adds the row's page to also_on_pages of the value labeled on page N.
 
     Raises UnresolvedError listing item_ids that need an answer.
     """
     by_a = {it.a: it for it in c.items if it.a is not None}
-    unresolved, bad, out = [], [], []
+    unresolved: list[int] = []
+    bad: list[tuple[int, str]] = []
+    out: list[PVTValue] = []
+    merges: list[tuple[Item, PVTValue, int]] = []
 
-    def tag(v: PVTValue, source: LabelSource, **update: Any) -> PVTValue:
-        return v.model_copy(update={"label_source": source, **update})
+    def answer_for(it: Item) -> Answer | None:
+        try:
+            return parse_answer(answers.get(it.item_id, {}).get(ANSWER_COL))
+        except ValueError as exc:
+            bad.append((it.item_id, str(exc)))
+            return None
+
+    def emit(v: PVTValue, source: LabelSource, ans: Answer | None, it: Item | None = None,
+             **update: Any) -> None:
+        v = v.model_copy(update={"label_source": source, **update})
+        if ans is not None and ans.changes:
+            try:
+                v = apply_changes(v, ans.changes)
+            except ValueError as exc:
+                bad.append((it.item_id if it else -1, str(exc)))
+                return
+            v = v.model_copy(update={"label_source": LabelSource.ADJUDICATED_BY_ITORO})
+        out.append(v)
 
     # 1. Matched pairs (agreed, or with a review row).
     for i, j in c.pairs:
         va, vb = c.a.values[i], c.b.values[j]
         it = by_a.get(i)
-        ans = _parse_answer(answers.get(it.item_id, {}).get(ANSWER_COL)) if it else None
         agreed_value = va.value
         if va.value is not None and vb.value is not None and _decimals(vb.value) > _decimals(va.value):
             agreed_value = vb.value
-        if it is None or (it.kind == "rule_flag" and ans in (None, "keep")):
-            out.append(tag(va, LabelSource.DOUBLE_READ_AGREED, value=agreed_value))
-        elif ans == "drop":
+        if it is None:
+            emit(va, LabelSource.DOUBLE_READ_AGREED, None, value=agreed_value)
             continue
-        elif ans is None:
+        ans = answer_for(it)
+        if ans is None:
+            continue
+        a = ans.base
+        if it.kind == "rule_flag" and a in (None, "keep"):
+            emit(va, LabelSource.DOUBLE_READ_AGREED, ans, it, value=agreed_value)
+        elif a == "drop":
+            continue
+        elif a is None and not ans.changes:
             unresolved.append(it.item_id)
-        elif it.kind == "unit_disagreement":
-            if ans in ("a", "b"):
-                unit = (va if ans == "a" else vb).unit_as_printed
+        elif it.kind == "unit_disagreement" and not isinstance(a, float):
+            if a in ("a", "b"):
+                unit = (va if a == "a" else vb).unit_as_printed
+            elif a is None:
+                unit = va.unit_as_printed
             else:
-                unit = None if str(ans).lower() in ("none", "null") else str(ans)
-            out.append(tag(va, LabelSource.ADJUDICATED_BY_ITORO, value=agreed_value,
-                           unit_as_printed=unit))
-        elif isinstance(ans, float):
-            out.append(tag(va, LabelSource.ADJUDICATED_BY_ITORO, value=ans,
-                           flags=[f for f in va.flags if f != "illegible"]))
-        elif ans == "keep" and it.kind == "value_disagreement":
+                unit = None if str(a).lower() in ("none", "null") else str(a)
+            emit(va, LabelSource.ADJUDICATED_BY_ITORO, ans, it, value=agreed_value,
+                 unit_as_printed=unit)
+        elif isinstance(a, float):
+            emit(va, LabelSource.ADJUDICATED_BY_ITORO, ans, it, value=a,
+                 flags=[f for f in va.flags if f != "illegible"])
+        elif a == "keep" and it.kind == "value_disagreement":
             bad.append((it.item_id, "say which number is right, not 'keep'"))
         else:
-            bad.append((it.item_id, f"can't use answer {ans!r}"))
+            bad.append((it.item_id, f"can't use answer {a!r}"))
 
     # 2. Same number, different conditions: the chosen reader's value as a whole.
     for it in c.items:
         if it.kind != "condition_disagreement":
             continue
-        ans = _parse_answer(answers.get(it.item_id, {}).get(ANSWER_COL))
+        ans = answer_for(it)
         if ans is None:
+            continue
+        if ans.base is None:
             unresolved.append(it.item_id)
-        elif ans in ("a", "b"):
-            out.append(tag(c.a.values[it.a] if ans == "a" else c.b.values[it.b],
-                           LabelSource.ADJUDICATED_BY_ITORO))
-        elif ans != "drop":
-            bad.append((it.item_id, f"answer 'a', 'b' or 'drop', not {ans!r}"))
+        elif ans.base in ("a", "b"):
+            emit(c.a.values[it.a] if ans.base == "a" else c.b.values[it.b],
+                 LabelSource.ADJUDICATED_BY_ITORO, ans, it)
+        elif ans.base != "drop":
+            bad.append((it.item_id, f"answer 'a', 'b' or 'drop', not {ans.base!r}"))
 
     # 3. Values only one reader found.
     for it in c.items:
         if it.kind not in ("only_a", "only_b"):
             continue
         v = c.a.values[it.a] if it.kind == "only_a" else c.b.values[it.b]
-        ans = _parse_answer(answers.get(it.item_id, {}).get(ANSWER_COL))
+        ans = answer_for(it)
         if ans is None:
+            continue
+        if ans.base is None:
             unresolved.append(it.item_id)
-        elif ans == "keep":
-            out.append(tag(v, LabelSource.ADJUDICATED_BY_ITORO))
-        elif isinstance(ans, float):
-            out.append(tag(v, LabelSource.ADJUDICATED_BY_ITORO, value=ans,
-                           flags=[f for f in v.flags if f != "illegible"]))
-        elif ans != "drop":
-            bad.append((it.item_id, f"can't use answer {ans!r}"))
+        elif ans.base == "keep":
+            emit(v, LabelSource.ADJUDICATED_BY_ITORO, ans, it)
+        elif ans.base == "merge":
+            merges.append((it, v, ans.merge_page))
+        elif isinstance(ans.base, float):
+            emit(v, LabelSource.ADJUDICATED_BY_ITORO, ans, it, value=ans.base,
+                 flags=[f for f in v.flags if f != "illegible"])
+        elif ans.base != "drop":
+            bad.append((it.item_id, f"can't use answer {ans.base!r}"))
+
+    # 4. "merge p.N": the value is already labeled on page N.
+    for it, v, page in merges:
+        targets = [n for n, t in enumerate(out) if t.property == v.property
+                   and t.provenance.page == page and values_agree(t.value, v.value)]
+        if len(targets) != 1:
+            bad.append((it.item_id, f"merge p.{page}: {len(targets)} labeled {v.property.value} "
+                                    f"values of {v.value:g} on page {page}, need exactly 1"))
+            continue
+        t = out[targets[0]]
+        pages = sorted(set(t.provenance.also_on_pages) | {v.provenance.page})
+        out[targets[0]] = t.model_copy(update={
+            "provenance": t.provenance.model_copy(update={"also_on_pages": pages})})
 
     if unresolved or bad:
         msg = []
@@ -639,4 +796,5 @@ def finalize(c: Comparison, answers: dict[int, dict[str, Any]], created_by: str)
         "created_by": created_by, "created_at": datetime.now(timezone.utc),
         "values": sorted(out, key=lambda v: v.provenance.page),
         "notes": (c.a.notes or "") + " Final labels: double read (Reader A + Reader B), "
-                 "disagreements adjudicated by Itoro; see label_source."})
+                 "disagreements adjudicated by Itoro (typed, or by Itoro's conventions in "
+                 "data/labels/CONVENTIONS.md); see label_source and the review sheet."})

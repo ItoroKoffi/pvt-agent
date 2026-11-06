@@ -9,9 +9,12 @@ item for Itoro:
   - value or unit disagreements,
   - values only one reader found,
   - agreed values that fail an R1-R10 check (errors and warnings).
-Each row shows both readings, the page, the PNG path (a link) and a blank
-"correct_value" column. The "meta" sheet stores hashes of the reader
-files, so finalize_labels.py can refuse a sheet made from other files.
+Each row shows both readings, the page, the PNG path (a link) and a
+"correct_value" column. Rows that one of Itoro's labeling conventions
+settles (data/labels/CONVENTIONS.md, pvt_agent.label_conventions) are
+pre-filled, in green, with the convention named in "resolved_by"; the
+rest are blank (yellow) for Itoro. The "meta" sheet stores hashes of the
+reader files, so finalize_labels.py can refuse a sheet made from other files.
 
 No model calls.
 
@@ -26,8 +29,12 @@ from __future__ import annotations
 import argparse
 import sys
 
+from collections import Counter
+
+from pvt_agent.label_conventions import prefill
 from pvt_agent.labeling import (
     ANSWER_COL,
+    Prefill,
     compare,
     read_review,
     reader_path,
@@ -36,6 +43,17 @@ from pvt_agent.labeling import (
     write_review,
 )
 from pvt_agent.schema import ExtractionRecord
+
+
+def itoro_answers(answers: dict[int, dict], prefills: dict[int, Prefill]) -> list[int]:
+    """Rows whose answer is not the one a convention would pre-fill:
+    Itoro typed or changed it, so it must not be overwritten."""
+    out = []
+    for n, a in answers.items():
+        text = "" if a[ANSWER_COL] is None else str(a[ANSWER_COL]).strip()
+        if text and (n not in prefills or text != prefills[n].answer):
+            out.append(n)
+    return out
 
 DEFAULT_REPORTS = ["34/10-7", "6407/9-1"]
 
@@ -56,21 +74,27 @@ def main() -> int:
             print(f"{rid}: missing {missing}; skipped")
             status = 1
             continue
+        c = compare(ExtractionRecord.load(files["reader_a"]),
+                    ExtractionRecord.load(files["reader_b"]))
+        prefills = prefill(c)
         out = review_path(rid)
         if out.exists() and not args.force:
             answers, _ = read_review(out)
-            if any(a[ANSWER_COL] not in (None, "") for a in answers.values()):
-                print(f"{out.name} already has answers; not overwritten (use --force)")
+            typed = itoro_answers(answers, prefills)
+            if typed:
+                print(f"{out.name} has {len(typed)} answers of yours (rows {typed[:10]}...); "
+                      "not overwritten (use --force)")
                 status = 1
                 continue
 
-        c = compare(ExtractionRecord.load(files["reader_a"]),
-                    ExtractionRecord.load(files["reader_b"]))
-        write_review(c, out, files)
+        write_review(c, out, files, prefills)
         n = c.counts()
         print(f"{rid}: A {len(c.a.values)} values, B {len(c.b.values)} values, "
               f"{n['agreed_pairs']} agreed pairs")
         print("  review items: " + ", ".join(f"{k} {v}" for k, v in n.items() if k != "agreed_pairs"))
+        left = Counter(it.kind for it in c.items if it.item_id not in prefills)
+        print(f"  pre-filled by convention: {len(prefills)}; left for Itoro: {sum(left.values())} "
+              f"({', '.join(f'{k} {v}' for k, v in left.items()) or 'none'})")
         print(f"  -> {out}")
     return status
 
