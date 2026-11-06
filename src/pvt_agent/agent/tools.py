@@ -33,10 +33,15 @@ After that a reread is refused unless its target is a value that the last
 run_checks named (dev run 34/10-7: four rereads of one page to settle
 single digits used a fifth of the step budget).
 
-Compaction. Once the model has acted on a tool result, the harness swaps
-it for summarize(...), a one-line summary that keeps what is still
-needed (pages found, candidate ids not added yet), so long runs don't
-carry every page transcription in the context.
+Compaction. Once the model has acted on a tool result (is_used), the
+harness swaps it for summarize(...), a one-line summary that keeps what
+is still needed (pages found and their headings, candidate ids not added
+yet), so long runs don't carry every page transcription in the context.
+"Acted on" is per tool: a page's OCR text once that page was extracted,
+an extraction once all its candidates were added, a check once a newer
+check ran; anything else after OLD_AFTER_STEPS steps. (Dev tuning round
+1: compacting every result right after the model's next reply made it
+reread the same pages in a loop, 69 read_page_text calls on 6407/9-1.)
 """
 
 from __future__ import annotations
@@ -70,6 +75,8 @@ OCR_HINT_CHARS = 4000  # extract_from_page: OCR hint sent with the image
 MAX_FINDINGS = 40  # run_checks: errors/warnings returned to the model
 MAX_REREADS = 2  # extract_from_page: rereads per page without a check naming the value
 PENDING_LINES = 8  # summarize: candidates not yet added, shown in full up to this many
+OLD_AFTER_STEPS = 4  # is_used: any result this many steps old counts as used
+HEADING_CHARS = 120  # summarize: start of a page's OCR text kept as its heading
 USER_UNAVAILABLE = "user unavailable, record the ambiguity in flags"
 
 # Correlations the agent may call, by name (all from validation.correlations).
@@ -110,6 +117,10 @@ class Toolbox:
         self.extractions: dict[int, int] = {}  # page -> extract_from_page calls
         self.checked_version: int | None = None  # record version of the last run_checks
         self.flagged: set[str] = set()  # value ids named by the last run_checks
+        # For is_used: the harness sets `step` before each agent call.
+        self.step = 0
+        self.extracted_at: dict[int, int] = {}  # page -> step of its last extraction
+        self.checked_at = 0  # step of the last run_checks
         self.submitted = False
         self.escalations: list[str] = []
         self.notes: str | None = None  # from submit
@@ -173,6 +184,7 @@ class Toolbox:
                               response_format={"type": "json_object"})
         self.cost += result.cost or 0.0
         self.extractions[page] = rereads + 1
+        self.extracted_at[page] = self.step
         self.on_event("extractor_call", {
             "page": page, "focus": focus, "target": target, "model": result.model,
             "prompt_tokens": result.prompt_tokens, "completion_tokens": result.completion_tokens,
@@ -270,6 +282,7 @@ class Toolbox:
         ids = self.record.ids()
         report = run_checks(self.record.to_record(created_by="pvt-agent (working)"), ocr=self._ocr)
         self.checked_version = self.record.version
+        self.checked_at = self.step
         findings = [{"rule": r.rule_id, "severity": r.severity.value, "message": r.message,
                      "values": [ids[i] for i in r.values], "action": r.suggested_action.value}
                     | ({"target": {"value_id": ids[r.values[0]]}} if r.target else {})
@@ -334,7 +347,7 @@ class Toolbox:
     def tool_submit(self, notes: str | None = None) -> dict[str, Any]:
         if len(self.record) == 0:
             return {"error": "the record is empty"}
-        if self.checked_version != self.record.version:
+        if self.checked_version is None or not self._only_flags_changed_since(self.checked_version):
             return {"error": "run_checks on the final record first (the record changed since)"}
         ids = self.record.ids()
         report = run_checks(self.record.to_record(created_by="pvt-agent (working)"), ocr=self._ocr)
@@ -351,11 +364,41 @@ class Toolbox:
         return {"submitted": True, "values": len(self.record)}
 
 
+    def _only_flags_changed_since(self, version: int) -> bool:
+        """True if every change after `version` only edited flags. No rule
+        reads a value's flags, so such edits leave the checks unchanged and
+        the model can flag and submit in one reply (submit re-runs the
+        checks anyway)."""
+        def without_flags(d: dict[str, Any] | None) -> dict[str, Any] | None:
+            return None if d is None else {k: v for k, v in d.items() if k != "flags"}
+        return all(c.action == "update" and without_flags(c.before) == without_flags(c.after)
+                   for c in self.record.log[version:])
+
     def _ocr(self, page: int) -> str:
         """OCR text of a page, for rule R11."""
         return self.store.text(self.report_id, page)
 
     # -- compaction -------------------------------------------------------------------
+
+    def is_used(self, name: str, args: dict[str, Any] | None, result: dict[str, Any],
+                at_step: int) -> bool:
+        """Has the model acted on this result (from step `at_step`) by now
+        (self.step)? Only then does the harness summarise it."""
+        age = self.step - at_step
+        if age < 1:
+            return False  # the model hasn't seen it yet
+        if age >= OLD_AFTER_STEPS or "error" in result:
+            return True
+        if name == "read_page_text":
+            return self.extracted_at.get(int(result["page"]), -1) >= at_step
+        if name == "extract_from_page":
+            return not any(line.split(" ", 1)[0] in self.candidates
+                           for line in result["candidates"])
+        if name == "run_checks":
+            return self.checked_at > at_step
+        if name == "list_values":
+            return age >= 2
+        return False
 
     def summarize(self, name: str, args: dict[str, Any] | None,
                   result: dict[str, Any]) -> str:
@@ -370,11 +413,16 @@ class Toolbox:
         if "error" in result:
             return f"[used] {name} error: {result['error'][:200]}"
         if name == "search_report":
-            pages = ", ".join(f"p.{h['page']} ({h['score']})" for h in result["hits"])
+            pages = " | ".join(f"p.{h['page']} ({h['score']}): {h['snippet'][:60]}"
+                               for h in result["hits"])
             return f'[used] search_report "{args.get("query", "")}": {pages or "no hits"}'
         if name == "read_page_text":
-            return (f"[used] OCR text of p.{result['page']} ({len(result['text'])} chars) was "
-                    "shown; call read_page_text again if you need it")
+            # The heading tells the model later what the page holds, so it
+            # doesn't read the page again just to find out.
+            heading = " ".join(result["text"].split())[:HEADING_CHARS]
+            extracted = (" (extracted since)" if result["page"] in self.extracted_at else "")
+            return (f"[used] OCR text of p.{result['page']}{extracted} began: \"{heading}\"; "
+                    "call read_page_text again for the rest")
         if name == "extract_from_page":
             cids = [line.split(" ", 1)[0] for line in result["candidates"]]
             added = [f"{c}->{self.added_as[c]}" for c in cids if c in self.added_as]
@@ -488,7 +536,8 @@ TOOL_SPECS: list[dict[str, Any]] = [
          "pb_psia": {"type": "number"}}, ["bofb", "rsfb"]),
     _fn("ask_user", "Ask the engineer a short, specific question about a real ambiguity.",
         {"question": {"type": "string"}}, ["question"]),
-    _fn("submit", "Finish. Only right after run_checks on the final record; every remaining "
-        "error needs an 'unresolved: <why>' flag on one of its values.",
+    _fn("submit", "Finish. Only after run_checks on the final record (flag-only edits may "
+        "follow it); every remaining error needs an 'unresolved: <why>' flag on one of its "
+        "values.",
         {"notes": {"type": "string"}}),
 ]

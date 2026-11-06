@@ -20,8 +20,8 @@ WARN_STEPS_LEFT steps to go, the model is told to stop extracting, check,
 flag and submit, batching the calls (dev run 34/10-7: check, flag, check,
 submit took four steps and the run ended before submit).
 
-Compaction. A tool result the model has seen and replied to has been used:
-before the next call it is replaced by Toolbox.summarize(...), a one-line
+Compaction. Once the model has acted on a tool result (Toolbox.is_used),
+it is replaced before the next call by Toolbox.summarize(...), a one-line
 summary. Short results (under COMPACT_MIN_CHARS) are kept. The full result
 stays in the trace. Dev run 34/10-7 without this: 753k prompt tokens over
 30 steps, most of them old page transcriptions.
@@ -50,8 +50,9 @@ WARN_STEPS_LEFT = 3
 COMPACT_MIN_CHARS = 400  # tool results shorter than this are never summarised
 FINAL_STEPS_MESSAGE = (
     "{left} steps left. Stop extracting. In your next reply: run_checks. In the reply after "
-    "it: update_value to add 'unresolved: <why>' flags to any remaining errors, then "
-    "run_checks, then submit, all in that one reply (tool calls in one reply run in order).")
+    "it: update_value to add 'unresolved: <why>' flags to any remaining errors, then submit, "
+    "in that one reply (tool calls in one reply run in order; edits that only change flags "
+    "need no new run_checks).")
 TRACE_TEXT_LIMIT = 20000  # characters of one tool result kept in the trace
 
 
@@ -148,9 +149,9 @@ def run_agent(
             status = "cost_cap"
             break
         steps += 1
-        # Results from before the previous step have been answered by the
-        # model at least once: summarise them before this call.
-        for item in [u for u in unused if u[0] < steps - 1]:
+        tools.step = steps
+        # Summarise the results the model has acted on (see Toolbox.is_used).
+        for item in [u for u in unused if tools.is_used(u[2], u[3], u[4], u[0])]:
             unused.remove(item)
             at, tool_msg, name, args, result = item
             summary = tools.summarize(name, args, result)

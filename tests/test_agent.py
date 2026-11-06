@@ -220,16 +220,35 @@ def test_used_tool_results_are_compacted(store, tmp_path) -> None:
         [("extract_from_page", {"page": 2})],                 # step 1: 10 candidates
         [("add_values", {"candidate_ids": ["c1"], "reason": "first row"})],
         [("search_report", {"query": "bubble point"})],       # step 3
-        [("run_checks", {})],
+        [("add_values", {"page": 2, "reason": "the rest"})],  # step 4
+        [("list_values", {})],
     ], pages=[dl_page()])
-    run(store, fake, tmp_path, max_steps=4)
-    full = fake.seen[1][0]                     # step 2 sees the extraction in full
+    run(store, fake, tmp_path, max_steps=5)
+    full = fake.seen[1][0]
     assert full.startswith('{"page": 2') and "c10" in full
-    used = fake.seen[2][0]                     # step 3 sees the one-line summary
-    # More than PENDING_LINES candidates left: ids only (add_values still takes them).
-    assert used == ("[used] extract_from_page p.2: 10 candidates; 1 added (c1->v1); "
-                    "9 not added: c2, c3, c4, c5, c6, c7, c8, c9, c10")
-    assert fake.seen[3][0] == used and fake.seen[3][2].startswith('{"hits"')
+    # Step 3: 9 candidates still pending, so the extraction is not used yet.
+    assert fake.seen[2][0] == full
+    # Step 5: all candidates added -> the one-line summary.
+    used = fake.seen[4][0]
+    assert used == ("[used] extract_from_page p.2: 10 candidates; 10 added (c1->v1, c2->v2, "
+                    "c3->v3, c4->v4, c5->v5, c6->v6, c7->v7, c8->v8, c9->v9, c10->v10)")
+
+
+def test_flag_only_edits_may_come_between_checks_and_submit(store, tmp_path) -> None:
+    flag = ("update_value", {"value_id": "v7", "changes": {"flags": ["unresolved: printed so"]},
+                             "reason": "page prints 3000"})
+    fake = FakeLLM([
+        [("extract_from_page", {"page": 2}), ("add_values", {"page": 2, "reason": "DL"})],
+        [("run_checks", {})],
+        [("update_value", {"value_id": "v1", "changes": {"value": 601}, "reason": "x"}),
+         ("submit", {})],                               # refused: a value changed
+        [("run_checks", {})],
+        [flag, ("submit", {})],                         # accepted: only flags changed
+    ], pages=[dl_page(shift_at=1000)])
+    r = run(store, fake, tmp_path)
+    submits = [json.loads(e["result"]) for e in trace(r)
+               if e["type"] == "tool_call" and e["name"] == "submit"]
+    assert "run_checks" in submits[0]["error"] and submits[1]["submitted"] is True
 
 
 def test_rereads_are_capped_unless_a_check_names_the_value(store, tmp_path) -> None:

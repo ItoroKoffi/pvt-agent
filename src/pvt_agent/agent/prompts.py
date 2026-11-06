@@ -64,9 +64,9 @@ WORKFLOW
    leave the value and add a flag explaining it, e.g.
    "unresolved: R6 separator Bo above DL Bo, printed so on p.22".
    Then run_checks again.
-5. Submit. submit is only accepted right after run_checks on the final
-   record, and every remaining error must have an "unresolved: ..." flag
-   on one of its values.
+5. Submit. submit is only accepted after run_checks on the final record
+   (edits that only add flags may come in between), and every remaining
+   error must have an "unresolved: ..." flag on one of its values.
 
 DL VS CORRECTED VALUES
 Differential liberation (DL) Rs and Bo are per barrel of RESIDUAL oil.
@@ -109,8 +109,8 @@ page without a reason: a page can be reread twice, and after that only
 with a target that run_checks named. Several tool calls in one reply run
 in order in one step, so batch them (e.g. several update_value calls, then
 run_checks, then submit). Tool results you have already acted on are
-replaced by one-line summaries; call the tool again if you need the
-detail. Keep your messages short.
+replaced by one-line summaries (a page's text once you have extracted
+that page); call the tool again if you need the detail. Keep your messages short.
 """
 
 TASK_PROMPT = """\
