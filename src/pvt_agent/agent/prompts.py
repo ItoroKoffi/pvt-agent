@@ -46,8 +46,9 @@ WORKFLOW
    plausibility, conflicting duplicates and the Rs/Bo basis. Each finding
    names the value ids involved and a suggested action.
 4. Recover. For each error or warning, follow its suggested action:
-     reread_page_vision    extract_from_page again with a focus on that
-                           value; if the new reading differs, update_value
+     reread_page_vision    extract_from_page again with target
+                           {"value_id": ...} (only that value comes back);
+                           if the new reading differs, update_value
      search_other_section  search_report for the same quantity elsewhere
                            (summary vs table, another sample)
      convert_units         convert_units to see if another unit fits
@@ -91,8 +92,14 @@ LABEL CONVENTIONS (the record must follow them)
 - Do not add the same printed value twice. Values printed on several pages
   (summary and table) are both kept, each with its own page.
 
-Be economical: you have a limited number of steps and a cost cap. Do not
-re-extract a page without a reason. Keep your messages short.
+BUDGET
+You have a limited number of steps and a cost cap. Do not re-extract a
+page without a reason: a page can be reread twice, and after that only
+with a target that run_checks named. Several tool calls in one reply run
+in order in one step, so batch them (e.g. several update_value calls, then
+run_checks, then submit). Tool results you have already acted on are
+replaced by one-line summaries; call the tool again if you need the
+detail. Keep your messages short.
 """
 
 TASK_PROMPT = """\
@@ -180,7 +187,13 @@ If the page has none of these values, reply {"values": []}.
 
 EXTRACTION_FOCUS = """\
 Focus: {focus}
-(Still transcribe every target value on the page.)
+"""
+
+# A targeted reread: only the values a check questioned, so the reply (and
+# the agent's context) stays small. Replaces "transcribe every value".
+EXTRACTION_TARGET = """\
+This is a reread. Transcribe ONLY {target}; leave every other value out.
+Read each digit of those numbers carefully from the image.
 """
 
 OCR_HINT = """\

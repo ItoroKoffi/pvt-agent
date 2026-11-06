@@ -75,10 +75,13 @@ class FakeLLM:
     def __init__(self, steps: list, pages: list[list[dict]] | None = None, cost: float = 0.001):
         self.steps, self.pages, self.cost = list(steps), list(pages or []), cost
         self.agent_calls = self.extractor_calls = 0
+        self.seen: list[list[str]] = []  # tool-message contents the agent saw, per call
+        self.prompts: list[str] = []  # extractor prompt texts
 
     def __call__(self, messages, tools=None, model=None, **kw) -> llm.ChatResult:
         if tools:
             self.agent_calls += 1
+            self.seen.append([m["content"] for m in messages if m["role"] == "tool"])
             calls = self.steps.pop(0) if self.steps else [("search_report", {"query": "again"})]
             return llm.ChatResult(
                 text=None, model="fake-agent", finish_reason="tool_calls", cost=self.cost,
@@ -86,6 +89,7 @@ class FakeLLM:
                             for n, (name, args) in enumerate(calls)])
         self.extractor_calls += 1
         assert messages[0]["content"][1]["type"] == "image_url"  # the page image is sent
+        self.prompts.append(messages[0]["content"][0]["text"])
         return llm.ChatResult(text=json.dumps({"values": self.pages.pop(0)}), tool_calls=[],
                               model="fake-extractor", finish_reason="stop", cost=0.0)
 
@@ -141,7 +145,8 @@ def test_failed_check_leads_to_reread_and_fix(store, tmp_path) -> None:
         [("extract_from_page", {"page": 1}), ("add_values", {"page": 1, "reason": "summary"})],
         [("extract_from_page", {"page": 2}), ("add_values", {"page": 2, "reason": "DL table"})],
         [("run_checks", {})],
-        [("extract_from_page", {"page": 2, "focus": "Rs at 1000 psig, flagged as a decimal shift"})],
+        [("extract_from_page", {"page": 2, "focus": "flagged as a decimal shift",
+                                "target": {"value_id": "v9"}})],
         [("update_value", {"value_id": "v9", "changes": {"value": 300},
                            "reason": "re-read p.2: 300, not 3000 (R7)"})],
         [("run_checks", {})],
@@ -149,6 +154,12 @@ def test_failed_check_leads_to_reread_and_fix(store, tmp_path) -> None:
     ], pages=[SUMMARY, dl_page(shift_at=1000), dl_page()])
     r = run(store, fake, tmp_path)
     assert r.status == "submitted" and fake.extractor_calls == 3
+    # The targeted reread asked for, and returned, only Rs in the 1000 psig row.
+    assert "ONLY solution_gor in the row at pressure 1000" in fake.prompts[2]
+    reread = [json.loads(e["result"]) for e in trace(r)
+              if e["type"] == "tool_call" and e["name"] == "extract_from_page"][2]
+    assert len(reread["candidates"]) == 1 and "solution_gor 300 " in reread["candidates"][0]
+    assert reread["outside_target"] == "9 other values left out"
     checks = [json.loads(e["result"]) for e in trace(r)
               if e["type"] == "tool_call" and e["name"] == "run_checks"]
     first, last = checks[0], checks[-1]
@@ -192,6 +203,53 @@ def test_step_budget_stops_the_run(store, tmp_path) -> None:
     assert (r.run_dir / "record.json").exists()
     warned = [e for e in trace(r) if e["type"] == "message" and "steps left" in str(e["message"])]
     assert len(warned) == 1
+
+
+def test_final_steps_message_and_summary(store, tmp_path) -> None:
+    r = run(store, FakeLLM([]), tmp_path, max_steps=5)
+    warn = next(e["message"]["content"] for e in trace(r) if e["type"] == "message"
+                and "steps left" in str(e["message"]))
+    assert "Stop extracting" in warn and "run_checks" in warn and "submit" in warn
+    summary = json.loads((r.run_dir / "summary.json").read_text())
+    assert summary["submitted"] is False and summary["hit_step_budget"] is True
+    assert summary["steps"] == summary["max_steps"] == 5
+
+
+def test_used_tool_results_are_compacted(store, tmp_path) -> None:
+    fake = FakeLLM([
+        [("extract_from_page", {"page": 2})],                 # step 1: 10 candidates
+        [("add_values", {"candidate_ids": ["c1"], "reason": "first row"})],
+        [("search_report", {"query": "bubble point"})],       # step 3
+        [("run_checks", {})],
+    ], pages=[dl_page()])
+    run(store, fake, tmp_path, max_steps=4)
+    full = fake.seen[1][0]                     # step 2 sees the extraction in full
+    assert full.startswith('{"page": 2') and "c10" in full
+    used = fake.seen[2][0]                     # step 3 sees the one-line summary
+    # More than PENDING_LINES candidates left: ids only (add_values still takes them).
+    assert used == ("[used] extract_from_page p.2: 10 candidates; 1 added (c1->v1); "
+                    "9 not added: c2, c3, c4, c5, c6, c7, c8, c9, c10")
+    assert fake.seen[3][0] == used and fake.seen[3][2].startswith('{"hits"')
+
+
+def test_rereads_are_capped_unless_a_check_names_the_value(store, tmp_path) -> None:
+    fake = FakeLLM([
+        [("extract_from_page", {"page": 2}), ("add_values", {"page": 2, "reason": "DL"})],
+        [("extract_from_page", {"page": 2})],                    # reread 1
+        [("extract_from_page", {"page": 2})],                    # reread 2
+        [("extract_from_page", {"page": 2})],                    # refused
+        [("extract_from_page", {"page": 2, "target": {"value_id": "v7"}})],  # refused: not flagged
+        [("run_checks", {})],                                     # names v7 (Rs 3000)
+        [("extract_from_page", {"page": 2, "target": {"value_id": "v7"}})],  # allowed
+    ], pages=[dl_page(shift_at=1000)] * 3 + [dl_page()])
+    r = run(store, fake, tmp_path, max_steps=7)
+    results = [json.loads(e["result"]) for e in trace(r)
+               if e["type"] == "tool_call" and e["name"] == "extract_from_page"]
+    assert [("error" in x) for x in results] == [False, False, False, True, True, False]
+    assert "reread 2 times" in results[3]["error"]
+    assert results[5]["candidates"][0].startswith("c31 solution_gor 300 ")
+    assert fake.extractor_calls == 4
+    assert json.loads((r.run_dir / "summary.json").read_text())["rereads"] == {"2": 3}
 
 
 def test_cost_cap_stops_the_run(store, tmp_path) -> None:

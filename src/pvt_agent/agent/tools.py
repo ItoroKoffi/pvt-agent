@@ -11,9 +11,12 @@ problem and try again.
 Tools:
   search_report(query, k)           BM25 page search over the OCR text
   read_page_text(page)              OCR text of one page
-  extract_from_page(page, focus)    page image + OCR hint -> extractor model
+  extract_from_page(page, focus, target)
+                                    page image + OCR hint -> extractor model
                                     -> candidate values c1, c2, ... (not yet
-                                    in the record)
+                                    in the record); a target (value id,
+                                    property and/or row pressure) returns
+                                    only those values
   add_values(candidate_ids | page)  candidates -> working record
   update_value / remove_value       change the record by value id
   list_values(page, property)       look at the record
@@ -24,6 +27,16 @@ Tools:
 
 list_values is not in the original tool list: without it the model would
 have to remember ids from earlier tool results to update a value.
+
+Rereads. A page may be extracted once and reread MAX_REREADS more times.
+After that a reread is refused unless its target is a value that the last
+run_checks named (dev run 34/10-7: four rereads of one page to settle
+single digits used a fifth of the step budget).
+
+Compaction. Once the model has acted on a tool result, the harness swaps
+it for summarize(...), a one-line summary that keeps what is still
+needed (pages found, candidate ids not added yet), so long runs don't
+carry every page transcription in the context.
 """
 
 from __future__ import annotations
@@ -34,7 +47,12 @@ from dataclasses import asdict
 from typing import Any, Literal
 
 from pvt_agent import llm
-from pvt_agent.agent.prompts import EXTRACTION_FOCUS, EXTRACTION_PROMPT, OCR_HINT
+from pvt_agent.agent.prompts import (
+    EXTRACTION_FOCUS,
+    EXTRACTION_PROMPT,
+    EXTRACTION_TARGET,
+    OCR_HINT,
+)
 from pvt_agent.agent.state import RecordError, WorkingRecord, describe
 from pvt_agent.labeling import parse_reader_b_reply
 from pvt_agent.retrieval import Retriever
@@ -50,6 +68,8 @@ Mode = Literal["interactive", "eval"]
 PAGE_TEXT_CHARS = 5000  # read_page_text: enough for a dense table page
 OCR_HINT_CHARS = 4000  # extract_from_page: OCR hint sent with the image
 MAX_FINDINGS = 40  # run_checks: errors/warnings returned to the model
+MAX_REREADS = 2  # extract_from_page: rereads per page without a check naming the value
+PENDING_LINES = 8  # summarize: candidates not yet added, shown in full up to this many
 USER_UNAVAILABLE = "user unavailable, record the ambiguity in flags"
 
 # Correlations the agent may call, by name (all from validation.correlations).
@@ -84,9 +104,12 @@ class Toolbox:
         self.chat_fn, self.ask_fn = chat_fn, ask_fn
         self.on_event = on_event or (lambda kind, payload: None)
         self.retriever = Retriever(store)
-        self.candidates: dict[str, PVTValue] = {}
+        self.candidates: dict[str, PVTValue] = {}  # extracted, not added yet
+        self.added_as: dict[str, str] = {}  # candidate id -> value id it became
         self._next_candidate = 1
+        self.extractions: dict[int, int] = {}  # page -> extract_from_page calls
         self.checked_version: int | None = None  # record version of the last run_checks
+        self.flagged: set[str] = set()  # value ids named by the last run_checks
         self.submitted = False
         self.escalations: list[str] = []
         self.notes: str | None = None  # from submit
@@ -124,14 +147,23 @@ class Toolbox:
 
     # -- extracting ---------------------------------------------------------------
 
-    def tool_extract_from_page(self, page: int, focus: str | None = None) -> dict[str, Any]:
+    def tool_extract_from_page(self, page: int, focus: str | None = None,
+                               target: dict[str, Any] | None = None) -> dict[str, Any]:
         page = int(page)
         n_pages = self.store.page_count(self.report_id)
         if not 1 <= page <= n_pages:
             return {"error": f"pages are 1-{n_pages}"}
+        want = self._target(page, target) if target else None
+        rereads = self.extractions.get(page, 0)
+        if rereads > MAX_REREADS and not (want and want.flagged):
+            return {"error": f"p.{page} was already read once and reread {rereads - 1} times. "
+                    "Another reread needs a target naming a value from the last run_checks, "
+                    'e.g. target {"value_id": "v12"}; otherwise flag the doubt and move on.'}
         prompt = EXTRACTION_PROMPT
         if focus:
             prompt += "\n" + EXTRACTION_FOCUS.format(focus=focus)
+        if want:
+            prompt += "\n" + EXTRACTION_TARGET.format(target=want.text)
         prompt += "\n" + OCR_HINT.format(ocr=self.store.text(self.report_id, page)[:OCR_HINT_CHARS])
         png = self.store.image_path(self.report_id, page)
         # model=None: the extractor for the current mode (DEV_EXTRACTOR_MODEL,
@@ -140,14 +172,21 @@ class Toolbox:
         result = self.chat_fn([llm.image_message(png, prompt)], model=None,
                               response_format={"type": "json_object"})
         self.cost += result.cost or 0.0
+        self.extractions[page] = rereads + 1
         self.on_event("extractor_call", {
-            "page": page, "focus": focus, "model": result.model,
+            "page": page, "focus": focus, "target": target, "model": result.model,
             "prompt_tokens": result.prompt_tokens, "completion_tokens": result.completion_tokens,
             "cost": result.cost, "reply": result.text})
         try:
             values, rejects = parse_reader_b_reply(result.text or "", self.report_id, page)
         except json.JSONDecodeError as exc:
             return {"error": f"extractor reply was not JSON ({exc}); try again or another page"}
+        # The prompt asks for the target only; the filter makes sure, so a
+        # reread never floods the context with the whole page again.
+        dropped = 0
+        if want:
+            kept = [v for v in values if want.matches(v)]
+            dropped, values = len(values) - len(kept), kept
         lines = []
         for v in values:
             cid = f"c{self._next_candidate}"
@@ -155,9 +194,42 @@ class Toolbox:
             self.candidates[cid] = v
             lines.append(describe(cid, v))
         out: dict[str, Any] = {"page": page, "model": result.model, "candidates": lines}
+        if rereads:
+            out["reread"] = f"{rereads} of {MAX_REREADS} free rereads of p.{page} used"
+        if want:
+            out["target"] = want.text
+            if dropped:
+                out["outside_target"] = f"{dropped} other values left out"
         if rejects:
             out["rejected"] = [r.error[:160] for r in rejects]
         return out
+
+    def _target(self, page: int, target: dict[str, Any]) -> _Target:
+        """Resolve a target {value_id | property, pressure} for a reread of `page`."""
+        unknown = set(target) - {"value_id", "property", "pressure"}
+        if unknown:
+            raise ValueError(f"target keys are value_id, property, pressure; not {sorted(unknown)}")
+        prop, pressure = target.get("property"), target.get("pressure")
+        vid = target.get("value_id")
+        if vid:
+            v = self.record.get(vid)
+            if page != v.provenance.page and page not in v.provenance.also_on_pages:
+                raise ValueError(f"{vid} is from p.{v.provenance.page}, not p.{page}")
+            prop = prop or v.property.value
+            if pressure is None and v.pressure:
+                pressure = v.pressure.value
+        if prop is not None:
+            P(prop)  # unknown property names raise ValueError
+        if prop is None and pressure is None:
+            raise ValueError("a target needs value_id, property or pressure")
+        pressure = None if pressure is None else float(pressure)
+        flagged = any(
+            (vid == fid) or (
+                self.record.get(fid).provenance.page == page
+                and (prop is None or self.record.get(fid).property.value == prop)
+                and (pressure is None or _same_pressure(self.record.get(fid), pressure)))
+            for fid in self.flagged if fid in self.record.ids())
+        return _Target(prop, pressure, flagged)
 
     # -- the working record ---------------------------------------------------------
 
@@ -173,8 +245,9 @@ class Toolbox:
         if unknown:
             return {"error": f"unknown or already added candidates: {unknown}"}
         new = self.record.add([self.candidates[c] for c in ids], reason)
-        for c in ids:
+        for c, vid in zip(ids, new):
             del self.candidates[c]
+            self.added_as[c] = vid
         return {"added": dict(zip(ids, new)), "record_size": len(self.record)}
 
     def tool_update_value(self, value_id: str, changes: dict[str, Any], reason: str) -> dict[str, Any]:
@@ -200,6 +273,7 @@ class Toolbox:
         findings = [{"rule": r.rule_id, "severity": r.severity.value, "message": r.message,
                      "values": [ids[i] for i in r.values], "action": r.suggested_action.value}
                     for r in report.results if r.severity != Severity.INFO]
+        self.flagged = {vid for f in findings for vid in f["values"]}
         findings.sort(key=lambda f: f["severity"] != "error")  # errors first
         out: dict[str, Any] = {
             "errors": sum(f["severity"] == "error" for f in findings),
@@ -276,6 +350,77 @@ class Toolbox:
         return {"submitted": True, "values": len(self.record)}
 
 
+    # -- compaction -------------------------------------------------------------------
+
+    def summarize(self, name: str, args: dict[str, Any] | None,
+                  result: dict[str, Any]) -> str:
+        """A one-line stand-in for a tool result the model has already acted on.
+
+        It keeps what the model may still need: the pages a search found,
+        and for an extraction the candidate ids not added yet (in full when
+        there are few). Errors and other short results are kept as they are
+        by the harness, which only compacts long results.
+        """
+        args = args or {}
+        if "error" in result:
+            return f"[used] {name} error: {result['error'][:200]}"
+        if name == "search_report":
+            pages = ", ".join(f"p.{h['page']} ({h['score']})" for h in result["hits"])
+            return f'[used] search_report "{args.get("query", "")}": {pages or "no hits"}'
+        if name == "read_page_text":
+            return (f"[used] OCR text of p.{result['page']} ({len(result['text'])} chars) was "
+                    "shown; call read_page_text again if you need it")
+        if name == "extract_from_page":
+            cids = [line.split(" ", 1)[0] for line in result["candidates"]]
+            added = [f"{c}->{self.added_as[c]}" for c in cids if c in self.added_as]
+            pending = [c for c in cids if c in self.candidates]
+            text = f"[used] extract_from_page p.{result['page']}: {len(cids)} candidates"
+            if result.get("target"):
+                text += f" (target {result['target']})"
+            text += f"; {len(added)} added" + (f" ({', '.join(added)})" if added else "")
+            if pending and len(pending) <= PENDING_LINES:
+                text += "; not added: " + " | ".join(describe(c, self.candidates[c])
+                                                     for c in pending)
+            elif pending:
+                text += f"; {len(pending)} not added: {', '.join(pending)}"
+            return text
+        if name == "run_checks":
+            rules: dict[str, int] = {}
+            for f in result["findings"]:
+                rules[f["rule"]] = rules.get(f["rule"], 0) + 1
+            return (f"[used] run_checks (an earlier version of the record): {result['errors']} "
+                    f"errors, {result['warnings']} warnings by rule {rules}; run_checks again "
+                    "for current findings")
+        if name == "list_values":
+            return f"[used] list_values {args or ''}: {result['count']} values; list again if needed"
+        return f"[used] {name}: " + json.dumps(result, default=str)[:300]
+
+
+class _Target:
+    """What a targeted reread asks for: one property, one row, or both."""
+
+    def __init__(self, prop: str | None, pressure: float | None, flagged: bool) -> None:
+        self.prop, self.pressure, self.flagged = prop, pressure, flagged
+
+    @property
+    def text(self) -> str:
+        parts = [self.prop] if self.prop else ["every property"]
+        if self.pressure is not None:
+            parts.append(f"in the row at pressure {self.pressure:g}")
+        return " ".join(parts)
+
+    def matches(self, v: PVTValue) -> bool:
+        return ((self.prop is None or v.property.value == self.prop)
+                and (self.pressure is None or _same_pressure(v, self.pressure)))
+
+
+def _same_pressure(v: PVTValue, pressure: float) -> bool:
+    """True if v's printed row pressure is `pressure` (same printed units, so a
+    plain number comparison; the tolerance absorbs 87.0 vs 87)."""
+    return v.pressure is not None and abs(v.pressure.value - pressure) <= max(
+        0.01, 0.001 * abs(pressure))
+
+
 # --------------------------------------------------------------------------
 # Tool definitions for the model
 # --------------------------------------------------------------------------
@@ -300,7 +445,14 @@ TOOL_SPECS: list[dict[str, Any]] = [
         "values c1, c2, ... that are NOT yet in the record; add them with add_values.",
         {"page": {"type": "integer"},
          "focus": {"type": "string", "description": "what to look at closely, e.g. a value "
-                   "a check flagged"}}, ["page"]),
+                   "a check flagged"},
+         "target": {"type": "object", "description": "a reread of only these values: "
+                    '{"value_id": "v12"}, or {"property": ..., "pressure": <row pressure as '
+                    'printed>}, or either one. Rereads of a page beyond ' + str(MAX_REREADS)
+                    + " need a target that run_checks named.",
+                    "properties": {"value_id": {"type": "string"},
+                                   "property": {"type": "string"},
+                                   "pressure": {"type": "number"}}}}, ["page"]),
     _fn("add_values", "Add extracted candidates to the record, by id or all from a page.",
         {"candidate_ids": {"type": "array", "items": {"type": "string"}},
          "page": {"type": "integer"}, "reason": _REASON}, ["reason"]),

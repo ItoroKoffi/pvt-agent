@@ -16,7 +16,15 @@ ExtractionRecord, submitted or not) and summary.json.
 Budgets. A step is one AGENT_MODEL call. The cost cap covers the agent's
 calls and the extractor calls made by extract_from_page; it is checked
 before each step, so a run can overshoot it by at most one step. With
-WARN_STEPS_LEFT steps to go, the model is told to check and submit.
+WARN_STEPS_LEFT steps to go, the model is told to stop extracting, check,
+flag and submit, batching the calls (dev run 34/10-7: check, flag, check,
+submit took four steps and the run ended before submit).
+
+Compaction. A tool result the model has seen and replied to has been used:
+before the next call it is replaced by Toolbox.summarize(...), a one-line
+summary. Short results (under COMPACT_MIN_CHARS) are kept. The full result
+stays in the trace. Dev run 34/10-7 without this: 753k prompt tokens over
+30 steps, most of them old page transcriptions.
 """
 
 from __future__ import annotations
@@ -39,6 +47,11 @@ from pvt_agent.schema import ExtractionRecord
 DEFAULT_MAX_STEPS = 30
 DEFAULT_MAX_COST = 0.50  # USD per run
 WARN_STEPS_LEFT = 3
+COMPACT_MIN_CHARS = 400  # tool results shorter than this are never summarised
+FINAL_STEPS_MESSAGE = (
+    "{left} steps left. Stop extracting. In your next reply: run_checks. In the reply after "
+    "it: update_value to add 'unresolved: <why>' flags to any remaining errors, then "
+    "run_checks, then submit, all in that one reply (tool calls in one reply run in order).")
 TRACE_TEXT_LIMIT = 20000  # characters of one tool result kept in the trace
 
 
@@ -127,11 +140,23 @@ def run_agent(
 
     agent_cost, steps, status = 0.0, 0, "step_budget"
     tool_counts: dict[str, int] = {}
+    # Tool results not yet summarised: (step, message, tool name, args, result).
+    unused: list[tuple[int, dict[str, Any], str, dict[str, Any] | None, dict[str, Any]]] = []
+    compacted_chars = 0
     while steps < cfg.max_steps:
         if agent_cost + tools.cost >= cfg.max_cost:
             status = "cost_cap"
             break
         steps += 1
+        # Results from before the previous step have been answered by the
+        # model at least once: summarise them before this call.
+        for item in [u for u in unused if u[0] < steps - 1]:
+            unused.remove(item)
+            at, tool_msg, name, args, result = item
+            summary = tools.summarize(name, args, result)
+            compacted_chars += len(tool_msg["content"]) - len(summary)
+            tool_msg["content"] = summary
+            trace.write("compacted", step=steps, result_of_step=at, name=name, summary=summary)
         reply = chat_fn(messages, tools=TOOL_SPECS, model=cfg.model)
         agent_cost += reply.cost or 0.0
         msg = reply.assistant_message()
@@ -161,13 +186,14 @@ def run_agent(
                 trace.write("record_change", step=steps, change=asdict(change))
             tool_msg = {"role": "tool", "tool_call_id": call.id, "content": content}
             messages.append(tool_msg)
+            if len(content) >= COMPACT_MIN_CHARS:
+                unused.append((steps, tool_msg, call.name, call.arguments, result))
         if tools.submitted:
             status = "submitted"
             break
         left = cfg.max_steps - steps
         if left == WARN_STEPS_LEFT:
-            warn = {"role": "user", "content": f"{left} steps left: finish what you are doing, "
-                    "run_checks, flag anything unresolved, and submit."}
+            warn = {"role": "user", "content": FINAL_STEPS_MESSAGE.format(left=left)}
             messages.append(warn)
             trace.write("message", step=steps, message=warn)
 
@@ -176,10 +202,14 @@ def run_agent(
                              notes=f"run {run_id}, status {status}"
                                    + (f"; agent notes: {tools.notes}" if tools.notes else ""))
     final.save(run_dir / "record.json")
-    summary = {"run_id": run_id, "report_id": report_id, "status": status, "steps": steps,
+    summary = {"run_id": run_id, "report_id": report_id, "status": status,
+               "submitted": status == "submitted", "hit_step_budget": status == "step_budget",
+               "steps": steps, "max_steps": cfg.max_steps,
                "cost_usd": round(total, 6), "agent_cost_usd": round(agent_cost, 6),
                "extractor_cost_usd": round(tools.cost, 6), "values": len(record),
                "record_changes": len(record.log), "tool_counts": tool_counts,
+               "rereads": {p: n - 1 for p, n in sorted(tools.extractions.items()) if n > 1},
+               "compacted_chars": compacted_chars,
                "escalations": tools.escalations}
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2))
     trace.write("run_end", **summary)
