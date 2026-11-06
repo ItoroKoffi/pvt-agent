@@ -79,6 +79,13 @@ class ExtractionMethod(StrEnum):
 # Test types whose values only make sense at a stated pressure: every DL or
 # CCE value is measured at one pressure step of the test.
 PRESSURE_REQUIRED = {TestType.CCE, TestType.DL, TestType.CORRECTED_TO_SEPARATOR}
+# ...except properties that are themselves the test conditions: a bubble
+# point found by CCE *is* a pressure, so a `pressure` field would repeat it.
+CONDITION_PROPERTIES = {
+    PVTProperty.BUBBLE_POINT_PRESSURE,
+    PVTProperty.RESERVOIR_PRESSURE,
+    PVTProperty.RESERVOIR_TEMPERATURE,
+}
 
 
 class _Strict(BaseModel):
@@ -136,7 +143,8 @@ class PVTValue(_Strict):
 
     @model_validator(mode="after")
     def _pressure_for_stepwise_tests(self) -> PVTValue:
-        if self.test_type in PRESSURE_REQUIRED and self.pressure is None:
+        if (self.test_type in PRESSURE_REQUIRED and self.pressure is None
+                and self.property not in CONDITION_PROPERTIES):
             raise ValueError(
                 f"{self.test_type.value} values are measured at a pressure step; "
                 f"set `pressure` for {self.property.value}"

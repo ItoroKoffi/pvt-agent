@@ -94,6 +94,14 @@ def test_pressure_optional_outside_stepwise_tests() -> None:
     assert v.unit_as_printed is None  # blank unit normalised to None
 
 
+def test_bubble_point_from_cce_needs_no_pressure_field() -> None:
+    # The bubble point is itself the pressure; repeating it isn't required.
+    v = PVTValue.model_validate(
+        dl_value(property="bubble_point_pressure", value=2000, unit_as_printed="psig",
+                 test_type="CCE", pressure=None))
+    assert v.pressure is None
+
+
 def test_provenance_must_belong_to_the_report() -> None:
     other = dl_value(provenance=provenance(file="another_report.pdf"))
     with pytest.raises(ValidationError, match="does not belong"):

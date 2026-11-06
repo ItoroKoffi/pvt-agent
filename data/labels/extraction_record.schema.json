@@ -1,0 +1,327 @@
+{
+  "$defs": {
+    "ExtractionMethod": {
+      "description": "How a value was read.",
+      "enum": [
+        "ocr_text",
+        "vision",
+        "manual"
+      ],
+      "title": "ExtractionMethod",
+      "type": "string"
+    },
+    "PVTProperty": {
+      "description": "Properties the system extracts. Values are the strings used in JSON.",
+      "enum": [
+        "reservoir_temperature",
+        "reservoir_pressure",
+        "bubble_point_pressure",
+        "solution_gor",
+        "oil_fvf",
+        "oil_viscosity",
+        "oil_density",
+        "stock_tank_api_or_density",
+        "gas_gravity",
+        "gas_fvf",
+        "gas_z_factor"
+      ],
+      "title": "PVTProperty",
+      "type": "string"
+    },
+    "PVTValue": {
+      "additionalProperties": false,
+      "description": "One extracted number and everything needed to interpret and check it.",
+      "properties": {
+        "property": {
+          "$ref": "#/$defs/PVTProperty"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit_as_printed": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "unit exactly as printed; None if the report prints none (e.g. gas gravity)",
+          "title": "Unit As Printed"
+        },
+        "test_type": {
+          "$ref": "#/$defs/TestType",
+          "default": "UNKNOWN"
+        },
+        "pressure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "pressure the value applies at"
+        },
+        "temperature": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "temperature the value applies at"
+        },
+        "basis": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "free text, e.g. \"residual oil at 60 °F\", \"relative to stock-tank oil\"",
+          "title": "Basis"
+        },
+        "sample_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "sample / cylinder / bottle id as printed",
+          "title": "Sample Id"
+        },
+        "provenance": {
+          "$ref": "#/$defs/Provenance"
+        },
+        "flags": {
+          "description": "issues noted during extraction or validation, e.g. \"inequality\", \"ocr_uncertain\"",
+          "items": {
+            "type": "string"
+          },
+          "title": "Flags",
+          "type": "array"
+        }
+      },
+      "required": [
+        "property",
+        "value",
+        "provenance"
+      ],
+      "title": "PVTValue",
+      "type": "object"
+    },
+    "Provenance": {
+      "additionalProperties": false,
+      "description": "Where a value was found. Enough to reopen the exact page and check it.",
+      "properties": {
+        "file": {
+          "description": "PDF file name, e.g. 133_07_Reservoir_fluid_study_1.pdf",
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "page": {
+          "description": "1-based page number",
+          "minimum": 1,
+          "title": "Page",
+          "type": "integer"
+        },
+        "table_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "table title or number as printed",
+          "title": "Table Label"
+        },
+        "raw_snippet": {
+          "description": "text the value was read from, as printed/OCR'd",
+          "minLength": 1,
+          "title": "Raw Snippet",
+          "type": "string"
+        },
+        "extraction_method": {
+          "$ref": "#/$defs/ExtractionMethod"
+        }
+      },
+      "required": [
+        "file",
+        "page",
+        "raw_snippet",
+        "extraction_method"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    },
+    "Quantity": {
+      "additionalProperties": false,
+      "description": "A number with its unit as printed, e.g. 2000 'psig' or 220 '°F'.",
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "number"
+        },
+        "unit": {
+          "minLength": 1,
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Quantity",
+      "type": "object"
+    },
+    "TestType": {
+      "description": "The laboratory or field test a value comes from.",
+      "enum": [
+        "CCE",
+        "DL",
+        "SEPARATOR",
+        "FLASH",
+        "DST",
+        "CORRECTED_TO_SEPARATOR",
+        "UNKNOWN"
+      ],
+      "title": "TestType",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "description": "All values from one report, plus metadata about the report and run.\n\nUsed both for model output and for hand labels (data/labels/<report_id>.json),\nso the two can be compared field by field.",
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "report_id": {
+      "description": "PDF file stem, e.g. 133_07_Reservoir_fluid_study_1",
+      "minLength": 1,
+      "title": "Report Id",
+      "type": "string"
+    },
+    "wellbore": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Wellbore"
+    },
+    "document_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Document Name"
+    },
+    "lab": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "laboratory as printed, e.g. Core Laboratories",
+      "title": "Lab"
+    },
+    "report_date": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "date as printed",
+      "title": "Report Date"
+    },
+    "fluid_type": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "e.g. \"oil\", \"gas condensate\"",
+      "title": "Fluid Type"
+    },
+    "created_by": {
+      "description": "\"human:<initials>\" or the model id",
+      "minLength": 1,
+      "title": "Created By",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    },
+    "values": {
+      "items": {
+        "$ref": "#/$defs/PVTValue"
+      },
+      "title": "Values",
+      "type": "array"
+    }
+  },
+  "required": [
+    "report_id",
+    "created_by"
+  ],
+  "title": "ExtractionRecord",
+  "type": "object"
+}

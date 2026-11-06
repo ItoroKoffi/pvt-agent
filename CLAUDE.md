@@ -58,6 +58,7 @@ scripts/                  command-line data pipeline (see data/README.md)
   ocr_pdfs.py             OCRmyPDF -> data/ocr
   triage_pdfs.py          text/keyword triage -> data/index/triage_*.csv
   render_pages.py         page PNGs -> data/pages
+  check_labels.py         validates data/labels/*.json, exports the JSON Schema
   llm_smoke_test.py       one text call + one image call
 tests/                    pytest; data-dependent tests skip if data/ocr is missing
 data/

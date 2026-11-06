@@ -30,6 +30,7 @@ each document and filed with the directorate. Sodir distributes them.
 | `index/picks_batch2.txt` | Batch 2: the 15/9-19 A completion report (1997, Volve, oil) | yes |
 | `index/triage_batch2_ocr.csv`, `index/triage_batch2_ocr_pages.csv` | Batch 2 triage, whole document and per page | yes |
 | `splits.json` | Dev / test split (see below) | yes |
+| `labels/` | Hand labels, one `ExtractionRecord` JSON per report; see `labels/README.md` | yes |
 | `raw/*.pdf` | Downloaded PVT reports, as filed | no (`.gitignore`) |
 | `raw/MANIFEST.csv` | One row per downloaded PDF: wellbore, document name, URL, size in bytes, SHA-256, download date | no (inside `raw/`) |
 | `ocr/*.pdf` | Searchable copies of `raw/`, same file names (OCRmyPDF, `--skip-text`) | no |
