@@ -1,0 +1,106 @@
+# pvt-agent
+
+CSC 7700 (AI & LLM Development) graduate project by Itoro Koffi.
+
+## Goal
+
+An agentic RAG workflow that **extracts** PVT (pressure-volume-temperature)
+properties from scanned 1968–84 reservoir fluid lab reports published on
+Sodir FactPages, and **validates** them. Each value is stored with its unit
+as printed, test type and conditions, and provenance (file, page, table,
+raw snippet).
+
+Validation means engineering checks: units, plausible ranges, pressure
+trends, consistency between related values, and Standing / Vasquez-Beggs
+correlations. When a check fails or a value is ambiguous, the agent searches
+the report again, looks at another page, converts units, or asks the user.
+
+The evaluation compares direct LLM extraction, conventional RAG and the
+agent on hand-labeled reports. The metrics are value and unit accuracy,
+completeness, provenance accuracy, anomaly detection and recovery success.
+The approved proposal is `Itoro_Koffi_Proposal_CSC_7700.pdf`. It planned to
+use Volve and NLOG reports; the data source is now Sodir FactPages.
+
+Status: the data pipeline and the core package scaffold are done. The agent
+and the validation are not built yet.
+
+## THE SPLIT RULE (read this first)
+
+`data/splits.json` assigns every report to **dev** (3 reports) or
+**test** (8 reports).
+
+- Tune prompts, rules, thresholds and retrieval **only on dev reports**.
+- **Never open test-report pages, OCR text or rendered images during
+  development.** Don't print them, don't paste them into a prompt, and don't
+  inspect them to debug. Whole-document scripts that show no content
+  (triage counts, OCR) are fine.
+- `PageStore` refuses test reports unless it is built with
+  `allow_test=True`. Only the final evaluation run may pass that.
+- Already happened once: pages 37–39 of the 15/9-19 A completion report
+  (test) were read during data preparation to record `pvt_pages`. Don't
+  tune anything on what those pages look like.
+
+## Layout
+
+```
+CLAUDE.md                 this file
+pyproject.toml            package metadata; `pip install -e ".[dev]"`
+.env / .env.example       OPENROUTER_API_KEY, EXTRACTOR_MODEL, AGENT_MODEL (.env is gitignored)
+src/pvt_agent/
+  schema.py               pydantic models: PVTValue, Provenance, ExtractionRecord, enums
+  splits.py               reads data/splits.json; dev/test lookups
+  pages.py                PageStore: per-page OCR text + rendered PNG (on demand)
+  retrieval.py            page-level BM25 over OCR text (+ optional embeddings)
+  llm.py                  OpenRouter client (openai SDK): chat, image messages, logging, retries
+scripts/                  command-line data pipeline (see data/README.md)
+  fetch_sodir_pvt.py      FactPages index + downloads -> data/index, data/raw
+  pick_batch.py           rule-based report selection
+  ocr_pdfs.py             OCRmyPDF -> data/ocr
+  triage_pdfs.py          text/keyword triage -> data/index/triage_*.csv
+  render_pages.py         page PNGs -> data/pages
+  llm_smoke_test.py       one text call + one image call
+tests/                    pytest; data-dependent tests skip if data/ocr is missing
+data/
+  splits.json             dev/test split (in git)
+  index/                  FactPages tables, picks, triage results (in git)
+  labels/                 hand labels, one ExtractionRecord JSON per report (in git)
+  raw/ ocr/ pages/        PDFs, OCR'd PDFs, PNGs (gitignored, rebuildable)
+runs/                     LLM call logs (llm_calls.jsonl), gitignored
+```
+
+## Commands
+
+```bash
+source .venv/bin/activate          # Python 3.13 venv; package installed editable
+pytest                             # all tests
+python scripts/llm_smoke_test.py   # needs .env with key and both models
+```
+
+## Conventions
+
+The code is read in a TA code review, so clarity comes first.
+
+- **Type hints** on every function signature; `from __future__ import annotations`.
+- **Docstrings** on every module, class and public function: what it does,
+  its inputs and outputs, and any non-obvious behaviour.
+- **Comments explain why**, not what: the domain reason (e.g. why DL values
+  need a pressure), the OCR quirk being handled, or the trade-off made.
+- Paths come from the project root (`Path(__file__).resolve().parents[...]`),
+  never from the current directory.
+- Page numbers are **1-based** everywhere (files, labels, provenance).
+- A report is identified by its **report_id** = the PDF file stem, which is
+  the same as the FactPages document name for all current reports.
+- Units are stored **as printed** (`unit_as_printed`); conversion happens in
+  validation, never during extraction.
+- Every LLM call goes through `pvt_agent.llm.chat`, so it is logged and retried.
+- Keep dependencies small; heavy ones (PyTorch) go in optional extras.
+- Commit after each completed step. Commit messages say what changed and why.
+
+## Data notes
+
+- Reports are 1968–84 typewritten scans (Core Lab, Flopetrol, etc.), OCR'd
+  with Tesseract. Expect OCR noise such as `l`/`1` and `O`/`0` swaps,
+  broken table columns and stray margin characters.
+- Older reports name tests differently: "pressure-volume relations" /
+  "relative volume" means a CCE, and "flash" is a separator test.
+- The licence (NLOD 2.0) requires attribution: see `data/README.md`.

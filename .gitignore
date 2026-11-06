@@ -9,6 +9,12 @@ data/ocr/
 # page PNGs: scripts/render_pages.py
 data/pages/
 
+# LLM call logs: pvt_agent.llm
+runs/
+
 # Python
 __pycache__/
 *.pyc
+.venv/
+*.egg-info/
+.pytest_cache/

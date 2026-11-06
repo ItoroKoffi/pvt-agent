@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pvt-agent"
+version = "0.1.0"
+description = "Agentic extraction and validation of PVT data from scanned Sodir lab reports (CSC 7700)"
+readme = "CLAUDE.md"
+requires-python = ">=3.11"
+authors = [{ name = "Itoro Koffi" }]
+dependencies = [
+    "pydantic>=2.6",
+    "pymupdf>=1.24",
+    "rank-bm25>=0.2.2",
+    "openai>=1.40",
+    "python-dotenv>=1.0",
+    "pandas>=2.0",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+# Optional second retriever (see src/pvt_agent/retrieval.py). Pulls in
+# PyTorch, so it is not installed by default.
+embeddings = ["sentence-transformers>=3.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "data: needs the OCR'd dev reports in data/ocr/ (skipped if missing)",
+]
