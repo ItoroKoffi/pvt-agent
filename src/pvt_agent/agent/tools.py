@@ -1,0 +1,337 @@
+"""
+The agent's tools.
+
+A Toolbox holds everything one run needs (the report's pages, the search
+index, the working record) and exposes one method per tool. TOOL_SPECS are
+the OpenAI-format definitions sent to AGENT_MODEL; Toolbox.call(name, args)
+runs one tool and always returns a JSON-serialisable dict. A failed tool
+returns {"error": "..."} instead of raising, so the model can read the
+problem and try again.
+
+Tools:
+  search_report(query, k)           BM25 page search over the OCR text
+  read_page_text(page)              OCR text of one page
+  extract_from_page(page, focus)    page image + OCR hint -> extractor model
+                                    -> candidate values c1, c2, ... (not yet
+                                    in the record)
+  add_values(candidate_ids | page)  candidates -> working record
+  update_value / remove_value       change the record by value id
+  list_values(page, property)       look at the record
+  run_checks()                      R1-R10, findings by value id
+  convert_units, correlation_estimate, correct_dl_to_separator
+  ask_user(question)                a person (interactive) or an escalation (eval)
+  submit(notes)                     end the run, after checks on the final record
+
+list_values is not in the original tool list: without it the model would
+have to remember ids from earlier tool results to update a value.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Callable
+from dataclasses import asdict
+from typing import Any, Literal
+
+from pvt_agent import llm
+from pvt_agent.agent.prompts import EXTRACTION_FOCUS, EXTRACTION_PROMPT, OCR_HINT
+from pvt_agent.agent.state import RecordError, WorkingRecord, describe
+from pvt_agent.labeling import parse_reader_b_reply
+from pvt_agent.retrieval import Retriever
+from pvt_agent.schema import PVTProperty as P
+from pvt_agent.schema import PVTValue
+from pvt_agent.schema import TestType as TT  # noqa: N814
+from pvt_agent.validation import correlations as corr
+from pvt_agent.validation.rules import Severity, run_checks
+from pvt_agent.validation.units import PROPERTY_KINDS, Kind, convert
+
+Mode = Literal["interactive", "eval"]
+
+PAGE_TEXT_CHARS = 5000  # read_page_text: enough for a dense table page
+OCR_HINT_CHARS = 4000  # extract_from_page: OCR hint sent with the image
+MAX_FINDINGS = 40  # run_checks: errors/warnings returned to the model
+USER_UNAVAILABLE = "user unavailable, record the ambiguity in flags"
+
+# Correlations the agent may call, by name (all from validation.correlations).
+CORRELATIONS: dict[str, Callable[..., corr.Estimate]] = {
+    "standing_pb": corr.standing_pb, "standing_rs": corr.standing_rs,
+    "standing_bo": corr.standing_bo, "vb_gas_sg_100psig": corr.vb_gas_sg_100psig,
+    "vb_pb": corr.vb_pb, "vb_rs": corr.vb_rs, "vb_bo_saturated": corr.vb_bo_saturated,
+    "br_dead_oil_viscosity": corr.br_dead_oil_viscosity,
+    "br_live_oil_viscosity": corr.br_live_oil_viscosity,
+}
+
+
+class Toolbox:
+    """The tools for one run on one report.
+
+    Args:
+        report_id: the report (already checked against the split rule).
+        store: a PageStore (or anything with texts/text/page_count/image_path).
+        record: the working record the tools change.
+        mode: "interactive" (ask_user prompts at the terminal) or "eval".
+        chat_fn: llm.chat, or a fake for tests; used by extract_from_page.
+        ask_fn: how ask_user reaches a person in interactive mode.
+        on_event: called as on_event(kind, payload) for the trace
+            (extractor calls, escalations).
+    """
+
+    def __init__(self, report_id: str, store: Any, record: WorkingRecord, mode: Mode = "eval",
+                 chat_fn: Callable[..., llm.ChatResult] = llm.chat,
+                 ask_fn: Callable[[str], str] = input,
+                 on_event: Callable[[str, dict[str, Any]], None] | None = None) -> None:
+        self.report_id, self.store, self.record, self.mode = report_id, store, record, mode
+        self.chat_fn, self.ask_fn = chat_fn, ask_fn
+        self.on_event = on_event or (lambda kind, payload: None)
+        self.retriever = Retriever(store)
+        self.candidates: dict[str, PVTValue] = {}
+        self._next_candidate = 1
+        self.checked_version: int | None = None  # record version of the last run_checks
+        self.submitted = False
+        self.escalations: list[str] = []
+        self.notes: str | None = None  # from submit
+        self.cost = 0.0  # extractor cost, USD (the harness adds the agent's own)
+
+    # -- dispatch ---------------------------------------------------------------
+
+    def call(self, name: str, args: dict[str, Any] | None) -> dict[str, Any]:
+        """Run one tool by name. Errors come back as {"error": ...}."""
+        fn = getattr(self, f"tool_{name}", None)
+        if fn is None:
+            return {"error": f"unknown tool {name!r}"}
+        if args is None:
+            return {"error": "arguments were not valid JSON; send a JSON object"}
+        try:
+            return fn(**args)
+        except TypeError as exc:  # wrong or missing arguments
+            return {"error": f"bad arguments for {name}: {exc}"}
+        except (RecordError, ValueError, IndexError, KeyError) as exc:
+            return {"error": str(exc)}
+
+    # -- finding ------------------------------------------------------------------
+
+    def tool_search_report(self, query: str, k: int = 5) -> dict[str, Any]:
+        hits = self.retriever.search(self.report_id, query, k=min(int(k), 10))
+        return {"hits": [{"page": h.page, "score": round(h.score, 2), "snippet": h.snippet}
+                         for h in hits]}
+
+    def tool_read_page_text(self, page: int) -> dict[str, Any]:
+        text = self.store.text(self.report_id, int(page))
+        out = {"page": page, "text": text[:PAGE_TEXT_CHARS]}
+        if len(text) > PAGE_TEXT_CHARS:
+            out["truncated"] = f"first {PAGE_TEXT_CHARS} of {len(text)} characters"
+        return out
+
+    # -- extracting ---------------------------------------------------------------
+
+    def tool_extract_from_page(self, page: int, focus: str | None = None) -> dict[str, Any]:
+        page = int(page)
+        n_pages = self.store.page_count(self.report_id)
+        if not 1 <= page <= n_pages:
+            return {"error": f"pages are 1-{n_pages}"}
+        prompt = EXTRACTION_PROMPT
+        if focus:
+            prompt += "\n" + EXTRACTION_FOCUS.format(focus=focus)
+        prompt += "\n" + OCR_HINT.format(ocr=self.store.text(self.report_id, page)[:OCR_HINT_CHARS])
+        png = self.store.image_path(self.report_id, page)
+        # model=None: the extractor for the current mode (DEV_EXTRACTOR_MODEL,
+        # falling back to EXTRACTOR_MODEL when rate-limited; EXTRACTOR_MODEL
+        # with --final). See llm.chat.
+        result = self.chat_fn([llm.image_message(png, prompt)], model=None,
+                              response_format={"type": "json_object"})
+        self.cost += result.cost or 0.0
+        self.on_event("extractor_call", {
+            "page": page, "focus": focus, "model": result.model,
+            "prompt_tokens": result.prompt_tokens, "completion_tokens": result.completion_tokens,
+            "cost": result.cost, "reply": result.text})
+        try:
+            values, rejects = parse_reader_b_reply(result.text or "", self.report_id, page)
+        except json.JSONDecodeError as exc:
+            return {"error": f"extractor reply was not JSON ({exc}); try again or another page"}
+        lines = []
+        for v in values:
+            cid = f"c{self._next_candidate}"
+            self._next_candidate += 1
+            self.candidates[cid] = v
+            lines.append(describe(cid, v))
+        out: dict[str, Any] = {"page": page, "model": result.model, "candidates": lines}
+        if rejects:
+            out["rejected"] = [r.error[:160] for r in rejects]
+        return out
+
+    # -- the working record ---------------------------------------------------------
+
+    def tool_add_values(self, reason: str, candidate_ids: list[str] | None = None,
+                        page: int | None = None) -> dict[str, Any]:
+        if candidate_ids is None and page is None:
+            return {"error": "give candidate_ids or page"}
+        ids = list(candidate_ids or [])
+        if page is not None:
+            ids += [c for c, v in self.candidates.items() if v.provenance.page == int(page)
+                    and c not in ids]
+        unknown = [c for c in ids if c not in self.candidates]
+        if unknown:
+            return {"error": f"unknown or already added candidates: {unknown}"}
+        new = self.record.add([self.candidates[c] for c in ids], reason)
+        for c in ids:
+            del self.candidates[c]
+        return {"added": dict(zip(ids, new)), "record_size": len(self.record)}
+
+    def tool_update_value(self, value_id: str, changes: dict[str, Any], reason: str) -> dict[str, Any]:
+        v = self.record.update(value_id, changes, reason)
+        return {"updated": describe(value_id, v)}
+
+    def tool_remove_value(self, value_id: str, reason: str) -> dict[str, Any]:
+        self.record.remove(value_id, reason)
+        return {"removed": value_id, "record_size": len(self.record)}
+
+    def tool_list_values(self, page: int | None = None, property: str | None = None) -> dict[str, Any]:
+        lines = [describe(vid, self.record.get(vid)) for vid in self.record.ids()
+                 if (page is None or self.record.get(vid).provenance.page == int(page))
+                 and (property is None or self.record.get(vid).property.value == property)]
+        return {"values": lines, "count": len(lines)}
+
+    # -- checking -------------------------------------------------------------------
+
+    def tool_run_checks(self) -> dict[str, Any]:
+        ids = self.record.ids()
+        report = run_checks(self.record.to_record(created_by="pvt-agent (working)"))
+        self.checked_version = self.record.version
+        findings = [{"rule": r.rule_id, "severity": r.severity.value, "message": r.message,
+                     "values": [ids[i] for i in r.values], "action": r.suggested_action.value}
+                    for r in report.results if r.severity != Severity.INFO]
+        findings.sort(key=lambda f: f["severity"] != "error")  # errors first
+        out: dict[str, Any] = {
+            "errors": sum(f["severity"] == "error" for f in findings),
+            "warnings": sum(f["severity"] == "warn" for f in findings),
+            "info": len(report.results) - len(findings),
+            "findings": findings[:MAX_FINDINGS]}
+        if len(findings) > MAX_FINDINGS:
+            out["more"] = f"{len(findings) - MAX_FINDINGS} more not shown; fix these first"
+        return out
+
+    def tool_convert_units(self, value: float, unit: str, kind: str,
+                           assume_gauge: str | None = None) -> dict[str, Any]:
+        k = Kind(kind)
+        c = convert(float(value), unit, k, assume_gauge=assume_gauge)  # type: ignore[arg-type]
+        return {"ok": c.ok, "value": c.value, "unit": c.unit, "problem": c.problem,
+                "flags": list(c.flags)}
+
+    def tool_correlation_estimate(self, correlation: str, inputs: dict[str, float]) -> dict[str, Any]:
+        fn = CORRELATIONS.get(correlation)
+        if fn is None:
+            return {"error": f"unknown correlation; choose from {sorted(CORRELATIONS)}"}
+        est = fn(**{k: float(v) for k, v in inputs.items()})
+        return {**asdict(est), "note": "a sanity check only; never replaces a printed value"}
+
+    def tool_correct_dl_to_separator(self, bofb: float, rsfb: float,
+                                     pb_psia: float | None = None) -> dict[str, Any]:
+        """Correct the record's DL Rs/Bo rows (field units) to separator basis."""
+        rows: dict[float, dict[str, float]] = {}
+        for vid in self.record.ids():
+            v = self.record.get(vid)
+            if v.test_type != TT.DL or v.property not in (P.SOLUTION_GOR, P.OIL_FVF) or not v.pressure:
+                continue
+            p = convert(v.pressure.value, v.pressure.unit, Kind.PRESSURE, assume_gauge="gauge")
+            x = convert(v.value, v.unit_as_printed, PROPERTY_KINDS[v.property], description=v.basis)
+            if p.ok and x.ok:
+                key = "rs" if v.property == P.SOLUTION_GOR else "bo"
+                rows.setdefault(round(p.value, 1), {})[key] = x.value
+        dl = [corr.DLRow(p, r["rs"], r["bo"]) for p, r in sorted(rows.items(), reverse=True)
+              if "rs" in r and "bo" in r]
+        if not dl:
+            return {"error": "no DL rows with both Rs and Bo (and convertible units) in the record"}
+        out = corr.correct_dl_to_separator(dl, float(bofb), float(rsfb), pb_psia)
+        return {"units": "psia, scf/STB, rb/STB",
+                "rows": [{"pressure": r.pressure, "rs": round(r.rs, 1), "bo": round(r.bo, 4),
+                          "flags": list(r.flags)} for r in out],
+                "note": "for checking a printed corrected table; do not add these to the record"}
+
+    # -- people and the end ---------------------------------------------------------
+
+    def tool_ask_user(self, question: str) -> dict[str, Any]:
+        if self.mode == "interactive":
+            return {"answer": self.ask_fn(f"\n[agent asks] {question}\n> ")}
+        self.escalations.append(question)
+        self.on_event("escalation", {"question": question})
+        return {"answer": USER_UNAVAILABLE}
+
+    def tool_submit(self, notes: str | None = None) -> dict[str, Any]:
+        if len(self.record) == 0:
+            return {"error": "the record is empty"}
+        if self.checked_version != self.record.version:
+            return {"error": "run_checks on the final record first (the record changed since)"}
+        ids = self.record.ids()
+        report = run_checks(self.record.to_record(created_by="pvt-agent (working)"))
+        unflagged = []
+        for r in report.errors:
+            vals = [self.record.get(ids[i]) for i in r.values]
+            if not any(f.startswith("unresolved") for v in vals for f in v.flags):
+                unflagged.append(f"{r.rule_id} on {[ids[i] for i in r.values]}: {r.message[:120]}")
+        if unflagged:
+            return {"error": "these errors need an 'unresolved: <why>' flag on one of their "
+                             "values (update_value flags) or a fix", "errors": unflagged}
+        self.submitted = True
+        self.notes = notes
+        return {"submitted": True, "values": len(self.record)}
+
+
+# --------------------------------------------------------------------------
+# Tool definitions for the model
+# --------------------------------------------------------------------------
+
+
+def _fn(name: str, description: str, properties: dict[str, Any],
+        required: list[str] | None = None) -> dict[str, Any]:
+    return {"type": "function", "function": {
+        "name": name, "description": description,
+        "parameters": {"type": "object", "properties": properties,
+                       "required": required or []}}}
+
+
+_REASON = {"type": "string", "description": "why (logged with the change)"}
+
+TOOL_SPECS: list[dict[str, Any]] = [
+    _fn("search_report", "BM25 search over the report's OCR text; returns pages with snippets.",
+        {"query": {"type": "string"}, "k": {"type": "integer", "default": 5}}, ["query"]),
+    _fn("read_page_text", "OCR text of one page (1-based). Noisy; the image is the authority.",
+        {"page": {"type": "integer"}}, ["page"]),
+    _fn("extract_from_page", "Read one page image with the extractor model. Returns candidate "
+        "values c1, c2, ... that are NOT yet in the record; add them with add_values.",
+        {"page": {"type": "integer"},
+         "focus": {"type": "string", "description": "what to look at closely, e.g. a value "
+                   "a check flagged"}}, ["page"]),
+    _fn("add_values", "Add extracted candidates to the record, by id or all from a page.",
+        {"candidate_ids": {"type": "array", "items": {"type": "string"}},
+         "page": {"type": "integer"}, "reason": _REASON}, ["reason"]),
+    _fn("update_value", "Change fields of one record value. Editable: property, value, "
+        "unit_as_printed, test_type, pressure {value, unit} or null, temperature {value, unit} "
+        "or null, basis, sample_id, flags (the whole list), page.",
+        {"value_id": {"type": "string"}, "changes": {"type": "object"}, "reason": _REASON},
+        ["value_id", "changes", "reason"]),
+    _fn("remove_value", "Remove one value from the record.",
+        {"value_id": {"type": "string"}, "reason": _REASON}, ["value_id", "reason"]),
+    _fn("list_values", "List record values (optionally one page or one property).",
+        {"page": {"type": "integer"}, "property": {"type": "string"}}),
+    _fn("run_checks", "Run validation rules R1-R10 on the record. Returns errors and warnings "
+        "with value ids and a suggested action.", {}),
+    _fn("convert_units", "Convert a value to field units (psia, °F, scf/bbl, bbl/bbl, ft3/scf, "
+        "g/cm3, °API, cP, 1/psi).",
+        {"value": {"type": "number"}, "unit": {"type": "string"},
+         "kind": {"type": "string", "enum": [k.value for k in Kind]},
+         "assume_gauge": {"type": "string", "enum": ["gauge", "absolute"]}},
+        ["value", "unit", "kind"]),
+    _fn("correlation_estimate", "Standing / Vasquez-Beggs / Beggs-Robinson estimate in field "
+        "units, as a sanity check. Inputs e.g. {rs, gas_sg, api, temp_f} or {p, ...}.",
+        {"correlation": {"type": "string", "enum": sorted(CORRELATIONS)},
+         "inputs": {"type": "object"}}, ["correlation", "inputs"]),
+    _fn("correct_dl_to_separator", "Correct the record's DL Rs/Bo to separator basis with a "
+        "separator test's Bofb and Rsfb (field units), to check a printed corrected table.",
+        {"bofb": {"type": "number"}, "rsfb": {"type": "number", "description": "scf/STB"},
+         "pb_psia": {"type": "number"}}, ["bofb", "rsfb"]),
+    _fn("ask_user", "Ask the engineer a short, specific question about a real ambiguity.",
+        {"question": {"type": "string"}}, ["question"]),
+    _fn("submit", "Finish. Only right after run_checks on the final record; every remaining "
+        "error needs an 'unresolved: <why>' flag on one of its values.",
+        {"notes": {"type": "string"}}),
+]
