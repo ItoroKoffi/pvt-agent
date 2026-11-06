@@ -17,6 +17,11 @@ of a differential liberation (DL) table at 2000 psig gives:
     PVTValue(property=OIL_DENSITY,  value=0.71, test_type=DL, pressure=2000 psig, ...)
 
 So the DL "pressure" column is `PVTValue.pressure`, not a property of its own.
+CCE rows work the same way (RELATIVE_VOLUME at each pressure step).
+
+Separator tests reuse OIL_FVF (Bofb) and SOLUTION_GOR (Rsfb) with
+test_type=SEPARATOR; the separator stage's pressure and temperature go in
+`pressure` and `temperature`.
 The same property can appear many times in one report (raw vs. corrected
 to separator conditions, several samples, several tests); test_type, basis
 and sample_id tell those apart.
@@ -54,6 +59,9 @@ class PVTProperty(StrEnum):
     # Columns found only in some DL tables.
     GAS_FVF = "gas_fvf"  # Bg
     GAS_Z_FACTOR = "gas_z_factor"  # Z
+    # CCE ("pressure-volume relations") results.
+    RELATIVE_VOLUME = "relative_volume"  # V/Vsat; 1.0 at the bubble point
+    OIL_COMPRESSIBILITY = "oil_compressibility"  # co above Pb, if reported
 
 
 class TestType(StrEnum):

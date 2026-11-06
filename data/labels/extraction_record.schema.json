@@ -23,7 +23,9 @@
         "stock_tank_api_or_density",
         "gas_gravity",
         "gas_fvf",
-        "gas_z_factor"
+        "gas_z_factor",
+        "relative_volume",
+        "oil_compressibility"
       ],
       "title": "PVTProperty",
       "type": "string"

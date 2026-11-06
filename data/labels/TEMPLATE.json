@@ -16,7 +16,10 @@
       "unit_as_printed": "psig",
       "test_type": "CCE",
       "pressure": null,
-      "temperature": {"value": 200, "unit": "°F"},
+      "temperature": {
+        "value": 200,
+        "unit": "°F"
+      },
       "basis": null,
       "sample_id": "Cylinder 0000",
       "provenance": {
@@ -29,12 +32,66 @@
       "flags": []
     },
     {
+      "property": "relative_volume",
+      "value": 0.9876,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3000,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 200,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, relative to volume at saturation pressure",
+      "sample_id": "Cylinder 0000",
+      "provenance": {
+        "file": "REPORT_ID.pdf",
+        "page": 1,
+        "table_label": "Pressure-Volume Relations at 200°F",
+        "raw_snippet": "3000   0.9876",
+        "extraction_method": "manual"
+      },
+      "flags": []
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 1.2e-05,
+      "unit_as_printed": "1/psi",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3000,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 200,
+        "unit": "°F"
+      },
+      "basis": "average from 3000 to 1000 psig",
+      "sample_id": "Cylinder 0000",
+      "provenance": {
+        "file": "REPORT_ID.pdf",
+        "page": 1,
+        "table_label": "Pressure-Volume Relations at 200°F",
+        "raw_snippet": "Compressibility 12 x 10-6 vol/vol/psi",
+        "extraction_method": "manual"
+      },
+      "flags": []
+    },
+    {
       "property": "solution_gor",
       "value": 500,
       "unit_as_printed": "SCF/bbl",
       "test_type": "DL",
-      "pressure": {"value": 1000, "unit": "psig"},
-      "temperature": {"value": 200, "unit": "°F"},
+      "pressure": {
+        "value": 1000,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 200,
+        "unit": "°F"
+      },
       "basis": "per barrel of residual oil at 60°F",
       "sample_id": "Cylinder 0000",
       "provenance": {
@@ -51,8 +108,14 @@
       "value": 1.3,
       "unit_as_printed": null,
       "test_type": "DL",
-      "pressure": {"value": 1000, "unit": "psig"},
-      "temperature": {"value": 200, "unit": "°F"},
+      "pressure": {
+        "value": 1000,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 200,
+        "unit": "°F"
+      },
       "basis": "relative oil volume, per barrel of residual oil at 60°F",
       "sample_id": "Cylinder 0000",
       "provenance": {
@@ -65,12 +128,63 @@
       "flags": []
     },
     {
+      "property": "oil_fvf",
+      "value": 1.25,
+      "unit_as_printed": "rb/STB",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 100,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 75,
+        "unit": "°F"
+      },
+      "basis": "Bofb, per stock-tank barrel at 60°F",
+      "sample_id": "Cylinder 0000",
+      "provenance": {
+        "file": "REPORT_ID.pdf",
+        "page": 3,
+        "table_label": "Separator Tests of Reservoir Fluid Sample",
+        "raw_snippet": "100 to 0   75   1.250",
+        "extraction_method": "manual"
+      },
+      "flags": []
+    },
+    {
+      "property": "solution_gor",
+      "value": 480,
+      "unit_as_printed": "scf/STB",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 100,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 75,
+        "unit": "°F"
+      },
+      "basis": "Rsfb, total separator gas per stock-tank barrel",
+      "sample_id": "Cylinder 0000",
+      "provenance": {
+        "file": "REPORT_ID.pdf",
+        "page": 3,
+        "table_label": "Separator Tests of Reservoir Fluid Sample",
+        "raw_snippet": "100 to 0   75   480",
+        "extraction_method": "manual"
+      },
+      "flags": []
+    },
+    {
       "property": "bubble_point_pressure",
       "value": 700,
       "unit_as_printed": "psig",
       "test_type": "UNKNOWN",
       "pressure": null,
-      "temperature": {"value": 60, "unit": "°F"},
+      "temperature": {
+        "value": 60,
+        "unit": "°F"
+      },
       "basis": "chamber opening check, not reservoir conditions",
       "sample_id": null,
       "provenance": {
@@ -80,7 +194,9 @@
         "raw_snippet": "Saturation pressure at 60°F   Less than 700 psig",
         "extraction_method": "manual"
       },
-      "flags": ["inequality_lt"]
+      "flags": [
+        "inequality_lt"
+      ]
     }
   ]
 }

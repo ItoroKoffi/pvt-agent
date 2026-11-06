@@ -48,6 +48,14 @@ Label **every printed value** of these properties, wherever it appears:
 | `stock_tank_api_or_density` | °API or stock-tank density; the unit says which |
 | `gas_gravity` | flash, separator and DL gas gravities |
 | `gas_fvf` (Bg), `gas_z_factor` (Z) | only if the DL table has those columns |
+| `relative_volume` | every CCE ("pressure-volume relations") row: V/Vsat, 1.0 at Pb |
+| `oil_compressibility` | if reported (usually CCE above Pb); for an interval, put the interval in `basis` and its upper pressure in `pressure` |
+
+**Separator tests.** Bofb and Rsfb are `oil_fvf` and `solution_gor` with
+`test_type: "SEPARATOR"`. The separator stage's pressure and temperature go
+in `pressure` and `temperature`. For a multi-stage test, label each stage's
+GOR, and the total, with the stage conditions; say which is the total in
+`basis`.
 
 **Table rows.** One table row gives one value per property column, and they
 all share the same `pressure`, `temperature`, `sample_id` and `table_label`.
