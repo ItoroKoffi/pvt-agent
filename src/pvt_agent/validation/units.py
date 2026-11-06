@@ -108,7 +108,9 @@ PROPERTY_KINDS: dict[PVTProperty, tuple[Kind, ...]] = {
     PVTProperty.SOLUTION_GOR: (Kind.GOR,),
     PVTProperty.OIL_FVF: (Kind.FVF,),
     PVTProperty.OIL_VISCOSITY: (Kind.VISCOSITY,),
-    PVTProperty.OIL_DENSITY: (Kind.DENSITY,),
+    # Oil density is usually a density; the gravity of DL residual oil is
+    # often printed in °API instead (6407/9-1: "35.6°API @ 60°F").
+    PVTProperty.OIL_DENSITY: (Kind.DENSITY, Kind.API),
     PVTProperty.STOCK_TANK_API_OR_DENSITY: (Kind.API, Kind.DENSITY),
     PVTProperty.GAS_GRAVITY: (Kind.DIMENSIONLESS,),
     PVTProperty.GAS_FVF: (Kind.GAS_FVF,),
@@ -468,6 +470,11 @@ def api_to_sg(api: float) -> float:
 
 def sg_to_api(sg: float) -> float:
     return 141.5 / sg - 131.5
+
+
+def api_to_density(api: float) -> float:
+    """Density in g/cm3 at 60 °F from °API."""
+    return api_to_sg(api) * WATER_DENSITY_60F
 
 
 def density_to_api(density_g_cm3: float) -> float:

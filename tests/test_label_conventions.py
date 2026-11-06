@@ -165,5 +165,15 @@ def test_record_convention_sets_reservoir_conditions_unknown(rec) -> None:
 
     i = idx(rec, P.RESERVOIR_PRESSURE, TT.UNKNOWN)
     out, n = apply_record_conventions(changed(rec, i, test_type=TT.DST))
-    assert n == 1 and out.values[i].test_type == TT.UNKNOWN
+    assert n["reservoir_conditions_unknown"] == 1 and out.values[i].test_type == TT.UNKNOWN
     assert out.values[i].label_source == LabelSource.ADJUDICATED_BY_ITORO
+
+
+def test_dl_residual_oil_gravity_becomes_oil_density(rec) -> None:
+    from pvt_agent.label_conventions import apply_record_conventions
+
+    i = idx(rec, P.STOCK_TANK_API_OR_DENSITY, TT.SEPARATOR)
+    out, n = apply_record_conventions(changed(rec, i, test_type=TT.DL, value=35.6))
+    v = out.values[i]
+    assert n["residual_oil_is_oil_density"] == 1
+    assert (v.property, v.unit_as_printed, v.basis) == (P.OIL_DENSITY, "°API", "residual oil")

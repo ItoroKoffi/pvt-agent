@@ -203,3 +203,10 @@ def test_r9_ignores_cells_of_one_separator_table(clean) -> None:
     rec.values[-1] = other.model_copy(update={
         "provenance": other.provenance.model_copy(update={"page": 9})})
     assert [r for r in run_checks(rec).by_rule("R9") if r.severity is Severity.WARN]
+
+
+def test_oil_density_in_api_is_checked_as_g_cm3(clean) -> None:
+    # DL residual oil printed as 35.6 °API = 0.846 g/cm3: inside the R2 range.
+    i = first(clean, P.OIL_DENSITY, TT.DL)
+    rec = with_value(clean, i, value=35.6, unit_as_printed="°API")
+    assert not [r for r in run_checks(rec).results if i in r.values and r.rule_id in ("R1", "R2")]

@@ -7,7 +7,7 @@
   "report_date": "6th September 1984",
   "fluid_type": "oil",
   "created_by": "double read: claude-opus-5-5 + google/gemini-4-argon; adjudicated by Itoro",
-  "created_at": "2026-11-06T09:07:48.414877Z",
+  "created_at": "2026-11-06T09:10:33.580733Z",
   "notes": "Reader A. Base pressure 14.7 psia (p.4). No illegible values. The cover letter (pp.2-3) only repeats tabulated values and is not labeled. Final labels: double read (Reader A + Reader B), disagreements adjudicated by Itoro (typed, or by Itoro's conventions in data/labels/CONVENTIONS.md); see label_source and the review sheet.",
   "values": [
     {
@@ -2729,7 +2729,7 @@
       "label_source": "double_read_agreed"
     },
     {
-      "property": "stock_tank_api_or_density",
+      "property": "oil_density",
       "value": 35.6,
       "unit_as_printed": "°API",
       "test_type": "DL",
@@ -2741,7 +2741,7 @@
         "value": 60.0,
         "unit": "°F"
       },
-      "basis": "gravity of residual oil at 60°F",
+      "basis": "residual oil",
       "sample_id": "Cylinder 811106",
       "provenance": {
         "file": "133_07_Reservoir_fluid_study_1.pdf",

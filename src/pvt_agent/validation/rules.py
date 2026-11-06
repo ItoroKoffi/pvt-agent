@@ -55,9 +55,11 @@ from pvt_agent.validation import correlations as corr
 from pvt_agent.validation.config import DEFAULT_THRESHOLDS, Thresholds
 from pvt_agent.validation.units import (
     ATM_PSI,
+    FIELD_UNIT,
     PROPERTY_KINDS,
     Conversion,
     Kind,
+    api_to_density,
     convert,
     density_to_api,
     reference_basis,
@@ -163,6 +165,12 @@ class _Ctx:
         self.conv: list[Conversion] = [
             convert(v.value, v.unit_as_printed, PROPERTY_KINDS[v.property], description=v.basis)
             for v in self.v]
+        # Oil density printed as °API (DL residual oil) is compared as g/cm3.
+        for i, v in enumerate(self.v):
+            c = self.conv[i]
+            if v.property == P.OIL_DENSITY and c.ok and c.kind is Kind.API:
+                self.conv[i] = replace(c, value=api_to_density(c.value), kind=Kind.DENSITY,
+                                       unit=FIELD_UNIT[Kind.DENSITY], flags=c.flags + ("from_api",))
         self.p_conv: list[Conversion | None] = [
             convert(v.pressure.value, v.pressure.unit, Kind.PRESSURE) if v.pressure else None
             for v in self.v]

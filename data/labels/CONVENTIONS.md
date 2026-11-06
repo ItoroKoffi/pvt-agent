@@ -54,6 +54,16 @@ them DST values. The evaluation scorer ignores `test_type` when matching
 these two properties (`label_conventions.SCORER_IGNORES_TEST_TYPE`).
 Added 2026-11-06.
 
+### `residual_oil_is_oil_density`
+The gravity or density of DL residual oil is `oil_density` with
+`test_type: DL` and basis "residual oil". It is never
+`stock_tank_api_or_density`: residual oil from differential liberation is
+not stock-tank oil, which comes from the separator or flash path. A
+residual-oil gravity printed in °API stays in °API (`oil_density` accepts
+°API; validation converts it to g/cm3 through API -> SG). Added 2026-11-06
+for the 35.6 °API on 6407/9-1 p.9; 34/10-7 records its residual oil
+(0.835 g/cm3, p.12) the same way.
+
 ## How the code applies them
 
 The code looks only at what the readers recorded: unit, conditions, basis,
@@ -103,6 +113,10 @@ where the rule above doesn't say. Change them if they're wrong.
   `label_source: adjudicated_by_itoro`. In the review sheet, a condition row
   whose readers differ only in the test type of a reservoir condition is
   answered with the UNKNOWN reading.
+- **residual_oil_is_oil_density.** This applies to every final value, like
+  reservoir_conditions_unknown. Any DL value labeled
+  `stock_tank_api_or_density` becomes `oil_density` with basis
+  "residual oil".
 - **rule_flag_keep.** This applies when every finding on the row is about
   physics or the report's own units: R1 "does not say gauge or absolute"
   (the report prints bare "PSI" or "bar"), R5, R6 or R8. Findings that say

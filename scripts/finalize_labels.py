@@ -15,7 +15,7 @@ the final labels, data/labels/<report_id>.json.
     field changes such as "; temperature=60 °F" (see the sheet's meta tab).
   - Applies the conventions that hold for every value
     (label_conventions.apply_record_conventions: reservoir conditions
-    have test_type UNKNOWN).
+    have test_type UNKNOWN; DL residual oil is oil_density).
   - Warns about a row whose answer differs from its convention but still
     names it in resolved_by (the answer is used; the label is stale).
   - Stops and lists the item ids that still need an answer.
@@ -96,9 +96,10 @@ def finalize_report(rid: str) -> bool:
         print(f"{rid}: not finalized: {exc}")
         return False
 
-    record, n_conv = apply_record_conventions(record)
-    if n_conv:
-        print(f"  reservoir_conditions_unknown: test_type set to UNKNOWN on {n_conv} values")
+    record, changed = apply_record_conventions(record)
+    for name, n in changed.items():
+        if n:
+            print(f"  {name}: {n} values changed")
     out = final_path(rid)
     record.save(out)
     sources = Counter(v.label_source.value for v in record.values)

@@ -29,9 +29,11 @@ Conventions (names as in CONVENTIONS.md):
     reservoir_conditions_unknown    reservoir temperature and pressure always
                                     have test_type UNKNOWN; the scorer ignores
                                     their test_type
+    residual_oil_is_oil_density     DL residual oil is oil_density (°API
+                                    allowed), basis "residual oil"
 
 Most conventions settle review rows (prefill). reservoir_conditions_unknown
-also applies to agreed values, which have no row: finalize_labels.py runs
+and residual_oil_is_oil_density also apply to agreed values, which have no row: finalize_labels.py runs
 apply_record_conventions() on the final record.
 """
 
@@ -63,6 +65,8 @@ CONVENTIONS: dict[str, str] = {
                       "reading problem",
     "reservoir_conditions_unknown": "reservoir_temperature and reservoir_pressure always have "
                                     "test_type UNKNOWN; the scorer ignores their test_type",
+    "residual_oil_is_oil_density": "DL residual oil gravity/density is oil_density (°API "
+                                   "allowed), basis 'residual oil', not stock_tank_api_or_density",
 }
 
 # Reservoir conditions describe the reservoir, not the result of a lab
@@ -73,19 +77,31 @@ RESERVOIR_CONDITIONS = frozenset({P.RESERVOIR_TEMPERATURE, P.RESERVOIR_PRESSURE}
 SCORER_IGNORES_TEST_TYPE = RESERVOIR_CONDITIONS
 
 
-def apply_record_conventions(record: ExtractionRecord) -> tuple[ExtractionRecord, int]:
+def apply_record_conventions(record: ExtractionRecord) -> tuple[ExtractionRecord, dict[str, int]]:
     """Conventions that apply to every final value, not only review rows:
-    reservoir conditions get test_type UNKNOWN. Returns the record and the
-    number of values changed; a changed value is adjudicated_by_itoro,
-    since a field differs from what the readers wrote."""
-    values, n = [], 0
+
+    - reservoir_conditions_unknown: reservoir conditions get test_type UNKNOWN;
+    - residual_oil_is_oil_density: a DL residual-oil gravity or density is
+      oil_density (°API allowed) with basis "residual oil", never
+      stock_tank_api_or_density (residual oil is not stock-tank oil).
+
+    Returns the record and the number of values each convention changed. A
+    changed value is adjudicated_by_itoro, since a field differs from what
+    the readers wrote.
+    """
+    values, counts = [], {"reservoir_conditions_unknown": 0, "residual_oil_is_oil_density": 0}
     for v in record.values:
+        update: dict = {}
         if v.property in RESERVOIR_CONDITIONS and v.test_type != TT.UNKNOWN:
-            v = v.model_copy(update={"test_type": TT.UNKNOWN,
-                                     "label_source": LabelSource.ADJUDICATED_BY_ITORO})
-            n += 1
+            update["test_type"] = TT.UNKNOWN
+            counts["reservoir_conditions_unknown"] += 1
+        if v.property == P.STOCK_TANK_API_OR_DENSITY and v.test_type == TT.DL:
+            update.update(property=P.OIL_DENSITY, basis="residual oil")
+            counts["residual_oil_is_oil_density"] += 1
+        if update:
+            v = v.model_copy(update={**update, "label_source": LabelSource.ADJUDICATED_BY_ITORO})
         values.append(v)
-    return record.model_copy(update={"values": values}), n
+    return record.model_copy(update={"values": values}), counts
 
 # Rule findings that are about physics or the report's own conventions, not
 # about how a number was read: an agreed value with only these is kept.

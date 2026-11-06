@@ -7,7 +7,7 @@
   "report_date": null,
   "fluid_type": "oil",
   "created_by": "double read: claude-opus-5-5 + google/gemini-4-argon; adjudicated by Itoro",
-  "created_at": "2026-11-06T09:07:48.389004Z",
+  "created_at": "2026-11-06T09:10:42.199874Z",
   "notes": "Reader A. Standard conditions (p.4): gas 1 atm (1.013 bar) and 15 C; oil atmospheric pressure and 15 C. No illegible values. Narrative text that only repeats tabulated values (introduction, p.3) is not labeled. Final labels: double read (Reader A + Reader B), disagreements adjudicated by Itoro (typed, or by Itoro's conventions in data/labels/CONVENTIONS.md); see label_source and the review sheet.",
   "values": [
     {
