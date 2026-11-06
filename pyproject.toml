@@ -31,6 +31,11 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+filterwarnings = [
+    # PyMuPDF's SWIG bindings on Python 3.13; harmless.
+    "ignore:builtin type swig:DeprecationWarning",
+    "ignore:builtin type Swig:DeprecationWarning",
+]
 markers = [
     "data: needs the OCR'd dev reports in data/ocr/ (skipped if missing)",
 ]
