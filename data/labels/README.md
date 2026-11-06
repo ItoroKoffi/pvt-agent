@@ -10,7 +10,10 @@ labels and model output can be compared value by value.
   `scripts/check_labels.py`. In VS Code, map it to `data/labels/*.json`
   (setting `json.schemas`) to get autocomplete and inline errors.
 
-No reports are labeled yet.
+Labels are made by a double read with adjudication: see "Labeling method" in
+`data/README.md`. Reader files (`<report_id>.reader_a.json`,
+`.reader_b.json`) and review sheets (`.review.xlsx`) sit next to the final
+files.
 
 ## Workflow
 
@@ -87,8 +90,12 @@ several separator stages. Label them all, and use `test_type`, `basis` and
   `page_<n>.png`), not the page number printed on the paper.
 - `provenance.raw_snippet`: the printed text the value came from (a table
   row or line), copied by eye.
-- `provenance.extraction_method`: always `"manual"` for labels.
-- `created_by`: `"human:<your initials>"`.
+- `provenance.extraction_method`: `"manual"` when a person types the value,
+  `"vision"` when a reader reads it from the page image (both double-read
+  readers).
+- `label_source`: final label files only, set by `scripts/finalize_labels.py`
+  (`double_read_agreed` or `adjudicated_by_itoro`).
+- `created_by`: `"human:<your initials>"` or the reader model id.
 
 ### Flags
 
@@ -97,7 +104,7 @@ Use these as needed (the list may grow during validation work):
 | flag | when |
 |---|---|
 | `inequality_lt` / `inequality_gt` | printed as "less than" / "greater than" |
-| `illegible` | partly unreadable; record your best reading |
+| `illegible` | partly unreadable: record your best reading, or `value: null` if you can't read it at all (null needs this flag) |
 | `handwritten` | handwritten value or correction |
 | `calculated` | the report says the value is calculated or extrapolated |
 

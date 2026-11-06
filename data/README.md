@@ -85,6 +85,59 @@ Exception, already made: to locate the data in the 180-page completion
 report, pages 37–39 of 15/9-19 A were read once during data preparation.
 `splits.json` records the result (`pvt_pages: [39]`).
 
+## Labeling method
+
+Ground-truth labels (`data/labels/<report_id>.json`) are made by a
+**double read with adjudication**, not by one person typing every value.
+So far this covers the two dev oil reports only (34/10-7 and 6407/9-1). Test
+reports are labeled the same way, but only after the system is frozen, so
+their pages are never seen during development.
+
+1. **Reader A: Claude, by eye.** Claude viewed the rendered page PNGs
+   (`data/pages/`) and transcribed every target value into
+   `<report_id>.reader_a.json`, in the label format of
+   `data/labels/README.md`:
+   - units exactly as printed;
+   - DL values per residual oil and separator/flash values per stock-tank
+     oil, stated in `basis`;
+   - page and table label for each value.
+   Illegible values would be `null` with the flag `illegible`; there were none.
+2. **Reader B: a second model.** `scripts/label_reader_b.py` sends the same
+   pages, one call per page, to `LABEL_CHECK_MODEL` (Gemini 4 Argon) with a
+   transcription prompt that states the same rules
+   (`pvt_agent.labeling.READER_B_PROMPT`). It saves
+   `<report_id>.reader_b.json`. It refuses to run if `LABEL_CHECK_MODEL` is
+   the extractor being evaluated (`EXTRACTOR_MODEL` or `DEV_EXTRACTOR_MODEL`),
+   so the labels don't favour the system under test. Neither reader sees the
+   other's values.
+3. **Compare.** `scripts/compare_labels.py` matches values by property, test
+   type and pressure (pairing by page, then by nearest value). Two readings
+   agree if they're equal after rounding to the coarser printed precision and
+   their units match apart from case, spaces and dots. Each of these becomes
+   one row of `<report_id>.review.xlsx`:
+   - value or unit disagreements;
+   - values only one reader found;
+   - agreed values that fail a validation rule (R1-R10 errors and warnings).
+   Each row shows both readings, the page, a link to the PNG and a blank
+   `correct_value` column.
+4. **Adjudicate.** Itoro answers only those rows: the printed value or
+   unit, `keep`, or `drop`. A rule-flag row left blank keeps the agreed
+   value.
+5. **Finalize.** `scripts/finalize_labels.py` merges the agreed values with
+   the answers into `<report_id>.json` and runs `scripts/check_labels.py`.
+   Each value's `label_source` records how it was settled:
+   - `double_read_agreed`: both readers agreed;
+   - `adjudicated_by_itoro`: Itoro decided.
+   Finalize refuses to run if any row still needs an answer, or if either
+   reader file changed after the sheet was written.
+
+Labeling conventions shared by both readers:
+- Narrative text that only repeats a tabulated number is not labeled.
+- A "Pb" marker on a row of a viscosity or DL table is not a separate
+  bubble-point label.
+- Separately measured viscosity tables are `test_type: UNKNOWN`.
+- Separator Bofb and stock-tank gravity carry the first-stage pressure.
+
 ## Batch 1 selection
 
 `scripts/pick_batch.py` applies the rules: full lab study names first, oil

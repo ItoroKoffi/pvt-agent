@@ -17,6 +17,7 @@ dependencies = [
     "python-dotenv>=1.0",
     "pandas>=2.0",
     "requests>=2.31",
+    "openpyxl>=3.1",  # label review spreadsheets
 ]
 
 [project.optional-dependencies]

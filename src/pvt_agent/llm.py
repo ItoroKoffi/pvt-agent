@@ -301,6 +301,7 @@ def chat(
     max_tokens: int | None = None,
     tool_choice: str | dict[str, Any] | None = None,
     reasoning_effort: str | None = DEFAULT_REASONING_EFFORT,
+    response_format: dict[str, Any] | None = None,
     fallback_model: str | None = None,
     max_retries: int = MAX_RETRIES,
     client: Any = None,
@@ -319,6 +320,7 @@ def chat(
         temperature: 0 by default, for repeatable extraction.
         max_tokens, tool_choice: passed through when given.
         reasoning_effort: "low" by default; None leaves it to the model.
+        response_format: e.g. {"type": "json_object"}, passed through.
         fallback_model: model to switch to when this one keeps answering
             429 (after RATE_LIMIT_RETRIES_BEFORE_FALLBACK retries). The
             switch is logged and warned about.
@@ -361,6 +363,8 @@ def chat(
         request["tool_choice"] = tool_choice
     if max_tokens is not None:
         request["max_tokens"] = max_tokens
+    if response_format is not None:
+        request["response_format"] = response_format
 
     call_id = uuid.uuid4().hex[:12]
     log = {"run_id": run_id(), "call_id": call_id, "model": model,
@@ -379,7 +383,7 @@ def chat(
                       stacklevel=3)
         return chat(messages, tools, fallback_model, temperature, max_tokens=max_tokens,
                     tool_choice=tool_choice, reasoning_effort=reasoning_effort,
-                    max_retries=max_retries, client=client, log_path=log_path,
+                    response_format=response_format, max_retries=max_retries, client=client, log_path=log_path,
                     _fallback_from=model)
 
     for attempt in range(max_retries + 1):
