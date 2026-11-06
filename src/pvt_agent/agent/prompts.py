@@ -81,13 +81,20 @@ LABEL CONVENTIONS (the record must follow them)
   including descriptors like V/Vb and air=1. A reference condition printed
   with the unit ("°API @ 60°F") goes in temperature or basis, not the unit.
 - If a unit is only defined in a footnote, unit_as_printed is null and the
-  footnote text is in basis.
+  footnote text is in basis. Column symbols (Bod, Rsd, Bg, Bof, Bot, Z,
+  V/Vsat) are not units.
 - Attach a pressure or temperature only if it is printed with the value or
   in its table/column heading. A bubble-point pressure has no pressure
   condition of its own.
 - reservoir_temperature only where the report calls it reservoir (or
   bottom-hole) temperature; a table title "AT 72.8 C" is the temperature of
-  that table's values. Reservoir temperature and pressure: test_type UNKNOWN.
+  that table's values.
+- Test types: a single-stage flash to stock-tank conditions is FLASH, also
+  as a summary line or a separator-table row marked "single flash";
+  multi-stage separator stages are SEPARATOR; summary lines naming the
+  differential test are DL; a field (wellsite/DST) measurement is DST;
+  reservoir temperature and pressure, summary values naming no test and
+  separate viscosity tables are UNKNOWN.
 - The separator "volume factor" (separator oil per STB) is not oil_fvf.
 - A footnote that restates a measured bubble point is not a new value.
 - DL residual-oil gravity or density: oil_density, test_type DL, basis
@@ -135,23 +142,35 @@ Properties (exact names):
   relative_volume (CCE V/Vsat or V/Vb), oil_compressibility.
 
 test_type: CCE, DL, SEPARATOR, FLASH, DST, CORRECTED_TO_SEPARATOR or UNKNOWN.
-  "pressure-volume relations" / "constant mass expansion" = CCE;
-  "differential vaporisation / liberation / depletion" = DL; a single-stage
-  flash to stock tank = FLASH; multi-stage separator tests = SEPARATOR; DL
-  adjusted to separator conditions = CORRECTED_TO_SEPARATOR; summary lines
-  with no test named, ambient saturation checks and separately measured
-  viscosity tables = UNKNOWN. Reservoir temperature and reservoir pressure
-  are always UNKNOWN.
+  CCE: pressure-volume relations, constant mass / composition expansion,
+    relative volume tables, and the saturation pressure read from them.
+  DL: differential liberation / vaporisation / depletion, its residual-oil
+    row, and summary lines that name the differential test.
+  FLASH: a single-stage flash of reservoir fluid to stock-tank
+    (atmospheric) conditions: a flash table, a summary line naming a
+    one-stage or single flash, or a separator-table row marked as coming
+    from a single flash.
+  SEPARATOR: multi-stage separator tests, each stage at its own pressure.
+  CORRECTED_TO_SEPARATOR: DL data adjusted to separator conditions.
+  DST: a value measured in the field (wellsite, drill stem test), such as a
+    field bubble point.
+  UNKNOWN: reservoir temperature and reservoir pressure (always); summary
+    values that name no test (density, viscosity, compressibility at
+    bubble point); separately measured viscosity tables; ambient-
+    temperature saturation checks of transferred samples.
 
 Rules:
 - One table row gives one value per property column. The row's pressure
   goes in "pressure" (value and unit as printed in the column header).
   Rows of CCE, DL and corrected tables always need a pressure.
-- unit_as_printed: the unit in the column header or next to the number,
-  including descriptors like "V/Vb" or "air=1". A reference condition
-  printed with the unit ("°API @ 60°F") goes in temperature (gravity,
-  density) or basis (Rs, Bo), not in the unit. If the unit is only defined
-  in a footnote, use null and copy the footnote text into "basis".
+- unit_as_printed: the unit in the header's units row or next to the
+  number, including descriptors like "V/Vb" or "air=1" printed there. A
+  reference condition printed with the unit ("°API @ 60°F") goes in
+  temperature (gravity, density) or basis (Rs, Bo), not in the unit.
+- Column symbols are NOT units. A symbol in a column heading that names
+  the quantity (Bod, Rsd, Bg, Bof, Bot, Z, V/Vsat and the like) never goes
+  in unit_as_printed. If the unit is only defined in a footnote, use null
+  and copy the footnote text into "basis".
 - pressure / temperature: only if printed with the value or in its table
   or column heading. A bubble-point pressure has no pressure condition.
 - basis: what is needed to interpret the number, e.g. "per barrel of
@@ -164,9 +183,10 @@ Rules:
 - reservoir_temperature only where the page calls it reservoir or
   bottom-hole temperature, not from a table title such as "AT 72.8 C".
 - Separator tests: each stage's GOR with that stage's pressure and
-  temperature; stock-tank gravity and the test's Bo (Bofb) with the
-  first-stage pressure; gas gravity per stage. The "separator volume
-  factor" is not oil_fvf: leave it out.
+  temperature (a row marked as a single flash is FLASH, see above);
+  stock-tank gravity and the test's Bo (Bofb) with the first-stage
+  pressure; gas gravity per stage. The "separator volume factor" is not
+  oil_fvf: leave it out.
 - Compressibility over an interval: the interval in "basis", its upper
   pressure in "pressure".
 - Leave out: compositions, molecular weights, Y-function, relative total

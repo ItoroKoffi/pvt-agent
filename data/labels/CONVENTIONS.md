@@ -64,6 +64,40 @@ residual-oil gravity printed in °API stays in °API (`oil_density` accepts
 for the 35.6 °API on 6407/9-1 p.9; 34/10-7 records its residual oil
 (0.835 g/cm3, p.12) the same way.
 
+### `column_symbols_not_units`
+A symbol in a column heading that names the quantity (`Bod`, `Rsd`, `Bg`,
+`Bof`, `Bot`, `Z`, `V/Vsat`) is not a unit. The unit is what the header's
+units row prints (`BARG`, `g/cm3`, `1/BAR`, and `V/Vb` when it is printed
+there, as on 34/10-7 p.10), or what a footnote defines; then
+`unit_as_printed` is null and the footnote goes in `basis`. Written down
+2026-11-06 (agent tuning round 1) from the finalized dev labels.
+
+### `test_types`
+General test-type rules. They restate how the finalized dev labels assign
+test types (written down 2026-11-06, agent tuning round 1); none of them
+names a report.
+
+- **CCE**: pressure-volume relations, constant mass / composition
+  expansion, relative volume tables, and the saturation pressure read from
+  them.
+- **DL**: differential liberation / vaporisation / depletion, including its
+  residual-oil row and summary lines that name the differential test
+  ("differential formation volume factor").
+- **FLASH**: a single-stage flash of reservoir fluid to stock-tank
+  (atmospheric) conditions: a flash table, a summary line that names a
+  one-stage or single flash, or a row of a separator table that is marked
+  as coming from a single flash.
+- **SEPARATOR**: multi-stage separator tests, each stage at its own
+  pressure; stock-tank gravity and Bofb carry the first-stage pressure.
+- **CORRECTED_TO_SEPARATOR**: DL data adjusted to separator conditions.
+- **DST**: a value measured in the field (at the wellsite or in a drill
+  stem test), such as a field bubble point. Not reservoir conditions.
+- **UNKNOWN**: reservoir temperature and pressure (always,
+  `reservoir_conditions_unknown`); summary values that name no test
+  (density, viscosity or compressibility at bubble point); separately
+  measured viscosity tables; ambient-temperature saturation checks of
+  transferred samples.
+
 ## How the code applies them
 
 The code looks only at what the readers recorded: unit, conditions, basis,
