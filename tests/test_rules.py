@@ -163,3 +163,43 @@ def test_report_summary(clean) -> None:
     s = run_checks(perturbed).summary()
     assert s["errors"] >= 1 and s["by_rule"]["R3"]["error"] >= 1
     assert "reread_page_vision" in s["actions"]
+
+
+# -- dev tuning 2026-11-06 (see config.py) ----------------------------------------
+
+
+def test_r1_footnote_unit_is_info_not_warning(clean) -> None:
+    i = first(clean, P.SOLUTION_GOR, TT.DL)
+    rec = with_value(clean, i, unit_as_printed=None,
+                     basis="(1) cubic feet of gas at 14.7 psia and 60°F per barrel of residual oil")
+    r1 = [r for r in run_checks(rec).by_rule("R1") if i in r.values]
+    assert r1 and all(r.severity is Severity.INFO for r in r1)
+
+
+def test_r2_heavy_dl_gas_is_plausible_but_separator_gas_is_not(clean) -> None:
+    sep = first(clean, P.GAS_GRAVITY, TT.SEPARATOR)
+    dl = with_value(clean, sep, test_type=TT.DL, value=2.13)
+    assert not run_checks(dl).fired("R2")
+    assert run_checks(with_value(clean, sep, value=2.13)).fired("R2")
+
+
+def test_r6_flash_above_dl_is_info_separator_above_dl_warns(clean) -> None:
+    i = first(clean, P.OIL_FVF, TT.SEPARATOR)
+    bodb = max(v.value for v in clean.values if v.property == P.OIL_FVF and v.test_type == TT.DL)
+    sep = run_checks(with_value(clean, i, value=bodb + 0.05)).by_rule("R6")
+    flash = run_checks(with_value(clean, i, value=bodb + 0.05, test_type=TT.FLASH)).by_rule("R6")
+    assert [r.severity for r in sep] == [Severity.WARN]
+    assert [r.severity for r in flash] == [Severity.INFO]
+
+
+def test_r9_ignores_cells_of_one_separator_table(clean) -> None:
+    # Separator-stage GOR and stock-tank GOR at the same stage, same table.
+    i = first(clean, P.SOLUTION_GOR, TT.SEPARATOR)
+    rec = clean.model_copy(deep=True)
+    rec.values.append(rec.values[i].model_copy(update={"value": 30.0}))
+    assert not [r for r in run_checks(rec).by_rule("R9") if r.severity is Severity.WARN]
+    # The same quantity printed on another page still conflicts.
+    other = rec.values[-1]
+    rec.values[-1] = other.model_copy(update={
+        "provenance": other.provenance.model_copy(update={"page": 9})})
+    assert [r for r in run_checks(rec).by_rule("R9") if r.severity is Severity.WARN]

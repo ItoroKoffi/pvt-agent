@@ -16,6 +16,8 @@ from pvt_agent.validation.units import (
     parse_unit,
     reference_basis,
     sg_to_api,
+    split_unit_qualifiers,
+    unit_from_description,
 )
 
 
@@ -132,3 +134,54 @@ def test_basis_unclear_when_both_stated() -> None:
 
 def test_basis_only_for_rs_and_bo() -> None:
     assert reference_basis(P.OIL_VISCOSITY, TT.DL, "cp", "residual").expected is None
+
+
+# -- dev tuning 2026-11-06: printed qualifiers, footnote units, metric basis -------
+
+
+@pytest.mark.parametrize("raw, kinds, canonical, basis", [
+    ("°API @ 60°F.", (Kind.API, Kind.DENSITY), "°API", None),
+    ("SCF per Tank Barrel At 60°F", (Kind.GOR,), "scf/STB", Basis.STOCK_TANK),
+    ("m3/Sm3 Resid oi", (Kind.FVF,), "m3/Sm3", Basis.RESIDUAL_OIL),  # cut off on the page
+    ("Sm3/Sm3 STO", (Kind.GOR,), "Sm3/Sm3", Basis.STOCK_TANK),
+])
+def test_unit_with_printed_qualifier(raw, kinds, canonical, basis) -> None:
+    u = parse_unit(raw, kinds)
+    assert u is not None and u.canonical == canonical and u.basis == basis
+
+
+def test_split_unit_qualifiers_returns_reference_temperature() -> None:
+    q = split_unit_qualifiers("°API @ 60°F.")
+    assert (q.core, q.reference_temperature) == ("°API", (60.0, "°F"))
+
+
+@pytest.mark.parametrize("text, kind, canonical", [
+    ("(1) cubic feet of gas at 14.7 psia and 60°F per barrel of residual oil at 60°F",
+     Kind.GOR, "scf/bbl"),
+    ("(4) cubic feet of gas at indicated pressure and temperature per cubic foot at 14.7 "
+     "psia and 60°F", Kind.GAS_FVF, "ft3/scf"),
+    ("Rsd: standard m3 gas per m3 residual oil at 15 C and atm P", Kind.GOR, "m3/m3"),
+    ("Bg: m3 gas at T and P per standard m3 gas", Kind.GAS_FVF, "m3/Sm3"),
+    ("separator test 450 psig to 0; (1) cu ft gas at 14.7 psia and 60°F per barrel of oil",
+     Kind.GOR, "scf/bbl"),
+])
+def test_unit_from_footnote_text(text, kind, canonical) -> None:
+    u = unit_from_description(text, kind)
+    assert u is not None and u.canonical == canonical
+
+
+def test_no_unit_from_text_without_a_described_unit() -> None:
+    assert unit_from_description("incremental gas gravity", Kind.GOR) is None
+    assert unit_from_description(None, Kind.GOR) is None
+
+
+def test_convert_uses_footnote_unit_and_flags_it() -> None:
+    c = convert(425, None, Kind.GOR, description="cubic feet of gas per barrel of residual oil")
+    assert c.ok and c.value == 425 and "unit_from_description" in c.flags
+    assert not convert(425, None, Kind.GOR).ok
+
+
+def test_sm3_alone_states_no_basis() -> None:
+    # DL residual oil is measured at standard conditions too: "per Sm3 residual oil".
+    b = reference_basis(P.OIL_FVF, TT.DL, "m3/Sm3", "bubble point oil per Sm3 residual oil")
+    assert not b.conflict and b.stated == Basis.RESIDUAL_OIL

@@ -15,17 +15,20 @@ try next (its recovery trigger):
 Rules:
     R1  units present, recognised, of the right kind; bare psi/bar flagged as
         ambiguous; two bubble-point pressures one atmosphere apart flagged
-        as a probable psig/psia mix-up
+        as a probable psig/psia mix-up. A unit described only in a footnote
+        (kept in the value's basis text) counts as present (info only).
     R2  plausible ranges
     R3  DL trends below Pb: Rs and Bo fall, viscosity and density rise
     R4  CCE relative volume: 1.0 at Pb, < 1 above, > 1 below
     R5  Pb <= reservoir pressure (warn: saturated reservoir / gas cap)
     R6  internal consistency: DL Rs at Pb agrees, DL Bo is largest at Pb,
-        separator Bofb < DL Bodb and Rsfb < Rsdb
+        separator Bofb < DL Bodb and Rsfb < Rsdb (info only for a
+        single-stage flash, which need not follow it)
     R7  decimal shift / OCR digit error: ~10x or 0.1x neighbours or the
         correlation estimate
     R8  correlation plausibility (warn only)
     R9  conflicting duplicates: same property and conditions, different value
+        (cells of one separator table are never duplicates of each other)
     R10 Rs/Bo reference basis: residual-oil (DL) vs stock-tank
         (separator/corrected) must match the test type
 
@@ -158,7 +161,8 @@ class _Ctx:
         self.rec, self.cfg = record, cfg
         self.v: list[PVTValue] = record.values
         self.conv: list[Conversion] = [
-            convert(v.value, v.unit_as_printed, PROPERTY_KINDS[v.property]) for v in self.v]
+            convert(v.value, v.unit_as_printed, PROPERTY_KINDS[v.property], description=v.basis)
+            for v in self.v]
         self.p_conv: list[Conversion | None] = [
             convert(v.pressure.value, v.pressure.unit, Kind.PRESSURE) if v.pressure else None
             for v in self.v]
@@ -335,6 +339,11 @@ def r1_units(ctx: _Ctx) -> list[CheckResult]:
     for i, v in enumerate(ctx.v):
         kinds = "/".join(k.value for k in PROPERTY_KINDS[v.property])
         report(i, ctx.conv[i], "value", v.unit_as_printed, f"a {kinds} unit")
+        if "unit_from_description" in ctx.conv[i].flags:
+            # The table prints the unit only in a footnote (dev tuning, see config.py).
+            out.append(_r("R1", Severity.INFO, f"value: no unit printed; read "
+                          f"{ctx.conv[i].parsed.canonical} from the footnote/basis text "
+                          f"({_desc(ctx, i)})", [i], Action.NONE))
         if ctx.p_conv[i] is not None:
             report(i, ctx.p_conv[i], "pressure condition", v.pressure.unit, "a pressure unit")
         if ctx.t_conv[i] is not None:
@@ -382,7 +391,7 @@ def _gauge_mixups(ctx: _Ctx) -> list[CheckResult]:
 def r2_ranges(ctx: _Ctx) -> list[CheckResult]:
     out = []
     for i, v in enumerate(ctx.v):
-        rng = ctx.cfg.ranges.get(v.property)
+        rng = ctx.cfg.range_for(v.property, v.test_type)
         x = ctx.api(i) if v.property == P.STOCK_TANK_API_OR_DENSITY else ctx.val(i)
         if rng is None or x is None:
             continue
@@ -528,6 +537,10 @@ def r6_consistency(ctx: _Ctx) -> list[CheckResult]:
                               Action.REREAD_PAGE_VISION))
 
         # (c) separator values per STB are smaller than DL values per residual bbl.
+        # That holds for a multi-stage separator test. A single-stage flash
+        # to stock-tank conditions liberates more gas and shrinks the oil
+        # more, so its Bofb and Rsfb can exceed the DL values: info only
+        # (dev tuning, see config.py).
         bodb = [ctx.val(i) for i in ctx.at_pb(bo_dl, pb)]
         rsdb = [ctx.val(i) for i in rs_at_pb]
         for prop, dl_vals, label in ((P.OIL_FVF, bodb, "Bodb"), (P.SOLUTION_GOR, rsdb, "Rsdb")):
@@ -536,10 +549,12 @@ def r6_consistency(ctx: _Ctx) -> list[CheckResult]:
             for i in ctx.idx(prop, TT.SEPARATOR, TT.FLASH):
                 if ctx.val(i) is not None and _same_sample(ctx.v[i].sample_id, sample) \
                         and ctx.val(i) >= dl_vals[0]:
-                    out.append(_r("R6", Severity.WARN,
-                                  f"separator {prop.value} {ctx.val(i):g} should be below DL "
+                    flash = ctx.v[i].test_type == TT.FLASH
+                    test = "single-stage flash" if flash else "separator"
+                    out.append(_r("R6", Severity.INFO if flash else Severity.WARN,
+                                  f"{test} {prop.value} {ctx.val(i):g} is not below DL "
                                   f"{label} {dl_vals[0]:g} ({_desc(ctx, i)})", [i],
-                                  Action.SEARCH_OTHER_SECTION))
+                                  Action.NONE if flash else Action.SEARCH_OTHER_SECTION))
 
         # The DL table should start at the bubble point found by CCE.
         dl_top = [i for i in rs_dl + bo_dl]
@@ -700,6 +715,8 @@ def r9_duplicates(ctx: _Ctx) -> list[CheckResult]:
         xa, xb = ctx.val(a), ctx.val(b)
         if xa is None or xb is None or not _same_conditions(ctx, a, b):
             continue
+        if _same_separator_table(va, vb):
+            continue
         if _rel_diff(xa, xb) <= cfg.duplicate_rel_tol:
             continue
         ba = reference_basis(va.property, va.test_type, va.unit_as_printed, va.basis)
@@ -713,6 +730,22 @@ def r9_duplicates(ctx: _Ctx) -> list[CheckResult]:
                           f"{_desc(ctx, a)} vs {_desc(ctx, b)}; nothing in test type or basis "
                           f"explains the difference", [a, b], Action.ASK_USER))
     return out
+
+
+def _same_separator_table(a: PVTValue, b: PVTValue) -> bool:
+    """Both values are cells of one separator/flash table.
+
+    A separator table prints several values of one property at the same
+    stage conditions: GOR per barrel of stage oil and per stock-tank
+    barrel, separator gas and stock-tank gas, and a 0-psig stock-tank
+    stage in every test. Those cells are different quantities, so R9 does
+    not compare them (dev tuning, see config.py); it still compares a
+    separator value with the same value printed elsewhere.
+    """
+    sep = (TT.SEPARATOR, TT.FLASH)
+    return (a.test_type in sep and b.test_type in sep
+            and a.provenance.page == b.provenance.page
+            and a.provenance.table_label == b.provenance.table_label)
 
 
 def _same_conditions(ctx: _Ctx, a: int, b: int) -> bool:

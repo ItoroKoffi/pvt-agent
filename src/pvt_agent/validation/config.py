@@ -6,7 +6,35 @@ because of what a test report or its labels show; see CLAUDE.md.
 
 Starting values: the plausible ranges come from the project spec; the
 tolerances are engineering judgment (print precision of 1970s-80s lab
-tables, typical correlation error). None has been tuned on report data yet.
+tables, typical correlation error).
+
+Dev tuning log (changes made after running the rules on the double-read
+labels of the two dev oil reports, 34/10-7 and 6407/9-1):
+
+2026-11-06
+  1. R1 footnote units. Both reports print the Rs and Bg units only in
+     footnotes; the labels keep unit_as_printed empty and the footnote in
+     basis. units.unit_from_description() now reads "<volume> per
+     <volume>" from that text, so these values are converted and checked
+     (R1 info instead of a "no unit" warning). [units.py, rules.py]
+  2. R1 printed qualifiers. "°API @ 60°F.", "SCF per Tank Barrel At 60°F",
+     "m3/Sm3 Resid oil" and "Sm3/Sm3 STO" were "not recognised".
+     units.split_unit_qualifiers() strips a reference condition or basis
+     word, and the basis word sets the unit's basis. [units.py]
+  3. R10 metric basis. "Sm3" was read as "stock tank", which made every DL
+     value printed per "Sm3 residual oil" an R10 error. Sm3 is a
+     standard-condition m3 for both bases; only STO / Resid oil / Stm3
+     state one. [units.py]
+  4. R9 separator tables. Separator-stage vs stock-tank GOR at one stage,
+     and the 0-psig stage gas gravity of each separator test, were
+     reported as conflicting duplicates. Cells of one separator/flash
+     table are no longer compared with each other. [rules.py]
+  5. R6 flash vs DL. "Bofb < Bodb, Rsfb < Rsdb" holds for multi-stage
+     separators, not for a single-stage flash (34/10-7: flash Bo 1.498 vs
+     DL 1.452). It was already a warning; for FLASH it is now info only
+     (not sent to review). Separator tests stay a warning. [rules.py]
+  6. R2 DL gas gravity: dl_gas_gravity_range below. The last DL steps
+     liberate heavy gas (6407/9-1 prints 2.13 at 0 psig).
 """
 
 from __future__ import annotations
@@ -14,6 +42,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from pvt_agent.schema import PVTProperty as P
+from pvt_agent.schema import TestType as TT  # noqa: N814
 
 
 def _default_ranges() -> dict[P, tuple[float, float]]:
@@ -36,6 +65,11 @@ class Thresholds:
 
     # R2: plausible ranges by property.
     ranges: dict[P, tuple[float, float]] = field(default_factory=_default_ranges)
+    # R2: incremental DL gas gravity. The last DL steps liberate mostly
+    # C3-C6 (propane 1.52, butane 2.01, pentane 2.49, hexane 2.97), so the
+    # ceiling is about hexane rather than the 1.8 used for separator gas.
+    # Dev tuning 2026-11-06: 6407/9-1 prints 2.13 at 0 psig.
+    dl_gas_gravity_range: tuple[float, float] = (0.55, 3.0)
 
     # Two pressures "match" (same step, same bubble point) if they differ by
     # less than max(pressure_match_psi, pressure_match_rel * p).
@@ -74,6 +108,12 @@ class Thresholds:
 
     # R9: same property, same conditions, values differing by more than this.
     duplicate_rel_tol: float = 0.005
+
+    def range_for(self, prop: P, test_type: TT) -> tuple[float, float] | None:
+        """R2 plausible range for a property measured in a given test."""
+        if prop == P.GAS_GRAVITY and test_type == TT.DL:
+            return self.dl_gas_gravity_range
+        return self.ranges.get(prop)
 
     def pressures_match(self, a_psia: float, b_psia: float) -> bool:
         tol = max(self.pressure_match_psi, self.pressure_match_rel * max(abs(a_psia), abs(b_psia)))
