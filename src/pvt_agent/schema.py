@@ -96,6 +96,13 @@ CONDITION_PROPERTIES = {
 }
 
 
+class LabelSource(StrEnum):
+    """How a final hand label was settled (data/labels/<report_id>.json only)."""
+
+    DOUBLE_READ_AGREED = "double_read_agreed"  # both readers agreed, within rounding
+    ADJUDICATED_BY_ITORO = "adjudicated_by_itoro"  # a disagreement Itoro resolved
+
+
 class _Strict(BaseModel):
     """Base model: unknown fields are errors, so a typo in a label file
     (e.g. "unit" for "unit_as_printed") fails loudly instead of being lost."""
@@ -124,7 +131,9 @@ class PVTValue(_Strict):
     """One extracted number and everything needed to interpret and check it."""
 
     property: PVTProperty
-    value: float = Field(allow_inf_nan=False)
+    # None only for a printed value that can't be read; it must carry the
+    # "illegible" flag, so a missing number is never silent.
+    value: float | None = Field(allow_inf_nan=False)
     unit_as_printed: str | None = Field(
         default=None,
         description="unit exactly as printed; None if the report prints none (e.g. gas gravity)",
@@ -142,12 +151,20 @@ class PVTValue(_Strict):
         default_factory=list,
         description='issues noted during extraction or validation, e.g. "inequality", "ocr_uncertain"',
     )
+    label_source: LabelSource | None = Field(
+        default=None, description="final labels only: how the value was settled")
 
     @field_validator("unit_as_printed")
     @classmethod
     def _blank_unit_is_none(cls, unit: str | None) -> str | None:
         # "" and None would otherwise mean the same thing in two ways.
         return unit if unit and unit.strip() else None
+
+    @model_validator(mode="after")
+    def _null_value_is_flagged(self) -> PVTValue:
+        if self.value is None and "illegible" not in self.flags:
+            raise ValueError("value is null: add the flag 'illegible' and say why in basis")
+        return self
 
     @model_validator(mode="after")
     def _pressure_for_stepwise_tests(self) -> PVTValue:

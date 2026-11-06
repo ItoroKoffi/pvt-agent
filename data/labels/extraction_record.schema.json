@@ -10,6 +10,15 @@
       "title": "ExtractionMethod",
       "type": "string"
     },
+    "LabelSource": {
+      "description": "How a final hand label was settled (data/labels/<report_id>.json only).",
+      "enum": [
+        "double_read_agreed",
+        "adjudicated_by_itoro"
+      ],
+      "title": "LabelSource",
+      "type": "string"
+    },
     "PVTProperty": {
       "description": "Properties the system extracts. Values are the strings used in JSON.",
       "enum": [
@@ -38,8 +47,15 @@
           "$ref": "#/$defs/PVTProperty"
         },
         "value": {
-          "title": "Value",
-          "type": "number"
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
         },
         "unit_as_printed": {
           "anyOf": [
@@ -118,6 +134,18 @@
           },
           "title": "Flags",
           "type": "array"
+        },
+        "label_source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LabelSource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "final labels only: how the value was settled"
         }
       },
       "required": [

@@ -2,10 +2,14 @@
 """
 check_labels.py - validate hand-label files in data/labels/.
 
-For every data/labels/<report_id>.json (TEMPLATE.json is skipped) it checks:
+For every data/labels/*.json (TEMPLATE.json is skipped) it checks:
   - the file parses as an ExtractionRecord (pvt_agent.schema), so field
     names, enum values, finite numbers and the DL/CCE pressure rule are OK;
-  - report_id matches the file name and is listed in data/splits.json;
+  - report_id matches the file name and is listed in data/splits.json.
+    Reader files (<report_id>.reader_a.json, .reader_b.json) are named by
+    the part before the first dot;
+  - in a final label file (<report_id>.json) every value has a
+    label_source, and in a reader file none does;
   - every provenance page exists in the report (page count only, read from
     the PDF in data/ocr/; no page content is opened).
 
@@ -13,7 +17,8 @@ Also re-exports data/labels/extraction_record.schema.json from the pydantic
 model, for editor autocomplete.
 
 Usage:
-  python scripts/check_labels.py
+  python scripts/check_labels.py                      # every label file
+  python scripts/check_labels.py data/labels/X.json   # only these files
 Exit code 1 if any label file has a problem.
 """
 
@@ -46,8 +51,15 @@ def check(path: Path, splits: dict) -> list[str]:
         return [f"schema: {e['loc']}: {e['msg']}" for e in exc.errors()]
 
     problems = []
-    if rec.report_id != path.stem:
-        problems.append(f"report_id {rec.report_id!r} != file name {path.stem!r}")
+    name_id, _, kind = path.name.removesuffix(".json").partition(".")
+    if rec.report_id != name_id:
+        problems.append(f"report_id {rec.report_id!r} != file name {name_id!r}")
+    sourced = [i for i, v in enumerate(rec.values) if v.label_source is not None]
+    if not kind and len(sourced) < len(rec.values):
+        problems.append(f"{len(rec.values) - len(sourced)} values have no label_source "
+                        "(final labels come from scripts/finalize_labels.py)")
+    if kind and sourced:
+        problems.append(f"values{sourced[:5]}: label_source is only for final label files")
     if rec.report_id not in splits:
         problems.append(f"{rec.report_id!r} is not in data/splits.json")
     pdf = OCR_DIR / f"{rec.report_id}.pdf"
@@ -62,11 +74,14 @@ def check(path: Path, splits: dict) -> list[str]:
     return problems
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    """Check the given label files, or all of them; 1 if any has a problem."""
     SCHEMA_PATH.write_text(json_schema_text(), encoding="utf-8")
     splits = load_splits()
-    files = sorted(p for p in LABELS_DIR.glob("*.json")
-                   if p.name not in {"TEMPLATE.json", SCHEMA_PATH.name})
+    args = sys.argv[1:] if argv is None else argv
+    files = [Path(a) for a in args] or sorted(
+        p for p in LABELS_DIR.glob("*.json")
+        if p.name not in {"TEMPLATE.json", SCHEMA_PATH.name})
     if not files:
         print("No label files yet (data/labels/<report_id>.json).")
         return 0

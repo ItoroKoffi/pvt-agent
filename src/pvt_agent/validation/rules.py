@@ -40,7 +40,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Callable, Iterable
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from enum import StrEnum
 from functools import cached_property
 from itertools import combinations
@@ -764,9 +764,19 @@ ALL_RULES: list[Rule] = [
 def run_checks(
     record: ExtractionRecord, cfg: Thresholds = DEFAULT_THRESHOLDS, rules: list[Rule] | None = None
 ) -> ValidationReport:
-    """Run the validation rules on one record."""
-    ctx = _Ctx(record, cfg)
+    """Run the validation rules on one record.
+
+    Values with value=None (illegible) are left out of every check; result
+    indices still refer to record.values.
+    """
+    present = [i for i, v in enumerate(record.values) if v.value is not None]
+    checked = record if len(present) == len(record.values) else record.model_copy(
+        update={"values": [record.values[i] for i in present]})
+    ctx = _Ctx(checked, cfg)
     report = ValidationReport(record.report_id)
     for rule in rules or ALL_RULES:
         report.results += rule(ctx)
+    if checked is not record:
+        report.results = [replace(r, values=tuple(present[i] for i in r.values))
+                          for r in report.results]
     return report

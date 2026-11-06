@@ -1,0 +1,3971 @@
+{
+  "schema_version": "1.0",
+  "report_id": "133_07_Reservoir_fluid_study_1",
+  "wellbore": "6407/9-1",
+  "document_name": "133_07_Reservoir_fluid_study_1",
+  "lab": "Core Laboratories",
+  "report_date": "6th September 1984",
+  "fluid_type": "oil",
+  "created_by": "claude-opus-5-5 (reader A, from page PNGs)",
+  "created_at": "2026-11-06T06:46:07.701545Z",
+  "notes": "Reader A. Base pressure 14.7 psia (p.4). No illegible values. The cover letter (pp.2-3) only repeats tabulated values and is not labeled.",
+  "values": [
+    {
+      "property": "reservoir_temperature",
+      "value": 149.0,
+      "unit_as_printed": "°F",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 4,
+        "table_label": "WELL CHARACTERISTICS",
+        "raw_snippet": "Reservoir Temperature 149°F. @ Ft.",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 700.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "approximate saturation pressure of the RFT chamber sample at 60°F",
+      "sample_id": "RFS-AD-40",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 5,
+        "table_label": "SUMMATION OF DATA FROM RFT CHAMBER RFS-AD-40",
+        "raw_snippet": "Saturation pressure (bubble point) at 60°F Less than 700 psig",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "inequality_lt"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 565.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "sample 1, saturation pressure at 60°F (transfer check)",
+      "sample_id": "Cylinder J-210882-11",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 5,
+        "table_label": "AMBIENT TEMPERATURE SATURATION PRESSURES OF TRANSFERRED SAMPLES",
+        "raw_snippet": "1 J-210882-11 565 psig",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 569.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "sample 2, saturation pressure at 60°F (transfer check)",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 5,
+        "table_label": "AMBIENT TEMPERATURE SATURATION PRESSURES OF TRANSFERRED SAMPLES",
+        "raw_snippet": "2 811106 569 psig",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 567.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "sample 3, saturation pressure at 60°F (transfer check)",
+      "sample_id": "Cylinder J-210882-8",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 5,
+        "table_label": "AMBIENT TEMPERATURE SATURATION PRESSURES OF TRANSFERRED SAMPLES",
+        "raw_snippet": "3 J-210882-8 567 psig",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 353.0,
+      "unit_as_printed": "SCF per Tank Barrel At 60°F",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "per stock-tank barrel at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 5,
+        "table_label": "FLASH SEPARATION TEST OF RESERVOIR FLUID SAMPLE (CYLINDER Number 811106)",
+        "raw_snippet": "0 61 353 38.7 1.261 1.210",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 38.7,
+      "unit_as_printed": "°API",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "tank oil gravity",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 5,
+        "table_label": "FLASH SEPARATION TEST OF RESERVOIR FLUID SAMPLE (CYLINDER Number 811106)",
+        "raw_snippet": "0 61 353 38.7 1.261 1.210",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.261,
+      "unit_as_printed": null,
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "formation volume factor, single flash (approximate, per letter)",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 5,
+        "table_label": "FLASH SEPARATION TEST OF RESERVOIR FLUID SAMPLE (CYLINDER Number 811106)",
+        "raw_snippet": "0 61 353 38.7 1.261 1.210",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.21,
+      "unit_as_printed": null,
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "specific gravity of evolved gas",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 5,
+        "table_label": "FLASH SEPARATION TEST OF RESERVOIR FLUID SAMPLE (CYLINDER Number 811106)",
+        "raw_snippet": "0 61 353 38.7 1.261 1.210",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 790.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 7,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "Saturation pressure (bubble-point pressure) 790 PSIG at 149°F.",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 6.95e-6,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 5000.0,
+        "unit": "PSI"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "average from 5000 to 4000 PSI, saturated oil at reservoir temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 7,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From 5000 PSI to 4000 PSI = 6.95 x 10-6",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 7.48e-6,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 4000.0,
+        "unit": "PSI"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "average from 4000 to 3000 PSI, saturated oil at reservoir temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 7,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From 4000 PSI to 3000 PSI = 7.48 x 10-6",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 7.57e-6,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3000.0,
+        "unit": "PSI"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "average from 3000 to 2377 PSI, saturated oil at reservoir temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 7,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From 3000 PSI to 2377 PSI = 7.57 x 10-6",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 8.68e-6,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 2377.0,
+        "unit": "PSI"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "average from 2377 to 2000 PSI, saturated oil at reservoir temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 7,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From 2377 PSI to 2000 PSI = 8.68 x 10-6",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 9.42e-6,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 2000.0,
+        "unit": "PSI"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "average from 2000 to 1500 PSI, saturated oil at reservoir temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 7,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From 2000 PSI to 1500 PSI = 9.42 x 10-6",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 9.87e-6,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1500.0,
+        "unit": "PSI"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "average from 1500 to 1000 PSI, saturated oil at reservoir temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 7,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From 1500 PSI to 1000 PSI = 9.87 x 10-6",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 9.88e-6,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1000.0,
+        "unit": "PSI"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "average from 1000 to 790 PSI, saturated oil at reservoir temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 7,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From 1000 PSI to 790 PSI = 9.88 x 10-6",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 790.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "790 Saturation Pressure 1.0000",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9664,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 5000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "5000 0.9664",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9697,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 4500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "4500 0.9697",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9731,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 4000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "4000 0.9731",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9767,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "3500 0.9767",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9804,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "3000 0.9804",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9843,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 2500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "2500 0.9843",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9851,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 2377.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "2377 0.9851",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9883,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 2000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure; pressure corrected by hand: 1490 struck out, 2000 written",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "1490 (struck) 2000 0.9883",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "handwritten"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.993,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "1500 0.9930",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.994,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "1400 0.9940",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.995,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1300.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "1300 0.9950",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.996,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1200.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure; pressure corrected by hand: 1149 struck out, 1200 written",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "1149 (struck) 1200 0.9960",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "handwritten"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.997,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1100.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "1100 0.9970",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9979,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "1000 0.9979",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9988,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "900 0.9988",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9999,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 800.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "800 0.9999",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 790.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "790 1.0000",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0006,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 789.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "789 1.0006",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0012,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 788.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "788 1.0012",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0019,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 787.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "787 1.0019",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0031,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 785.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "785 1.0031",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0044,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 783.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "783 1.0044",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0141,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 768.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "768 1.0141",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0345,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 739.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "739 1.0345",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0757,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 688.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "688 1.0757",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.1573,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 609.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "609 1.1573",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.2605,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 536.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "536 1.2605",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.4249,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 454.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "454 1.4249",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.631,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 385.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "385 1.6310",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.9159,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 321.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "321 1.9159",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.3272,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 261.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "261 2.3272",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.9162,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 208.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "208 2.9162",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 3.8842,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 157.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat, barrels at indicated pressure per barrel at saturation pressure",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 8,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 149°F.",
+        "raw_snippet": "157 3.8842",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 425.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 790.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(1) cubic feet of gas at 14.7 psia and 60°F per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "790 425 1.331 1.331 0.7372",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.331,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 790.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(2) relative oil volume: barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "790 425 1.331 1.331 0.7372",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7372,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 790.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "790 425 1.331 1.331 0.7372",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 401.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(1) cubic feet of gas at 14.7 psia and 60°F per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "700 401 1.329 1.418 0.74 0.937 0.02257 0.75",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.329,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(2) relative oil volume: barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "700 401 1.329 1.418 0.74 0.937 0.02257 0.75",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.74,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "700 401 1.329 1.418 0.74 0.937 0.02257 0.75",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.937,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "deviation factor Z",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "700 401 1.329 1.418 0.74 0.937 0.02257 0.75",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.02257,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(4) cubic feet of gas at indicated pressure and temperature per cubic foot at 14.7 psia and 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "700 401 1.329 1.418 0.74 0.937 0.02257 0.75",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.75,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "incremental gas gravity",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "700 401 1.329 1.418 0.74 0.937 0.02257 0.75",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 374.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 600.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(1) cubic feet of gas at 14.7 psia and 60°F per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "600 374 1.309 1.55 0.7434 0.94 0.02633 0.762",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.309,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 600.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(2) relative oil volume: barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "600 374 1.309 1.55 0.7434 0.94 0.02633 0.762",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7434,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 600.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "600 374 1.309 1.55 0.7434 0.94 0.02633 0.762",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.94,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 600.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "deviation factor Z",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "600 374 1.309 1.55 0.7434 0.94 0.02633 0.762",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.02633,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 600.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(4) cubic feet of gas at indicated pressure and temperature per cubic foot at 14.7 psia and 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "600 374 1.309 1.55 0.7434 0.94 0.02633 0.762",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.762,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 600.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "incremental gas gravity",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "600 374 1.309 1.55 0.7434 0.94 0.02633 0.762",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 345.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(1) cubic feet of gas at 14.7 psia and 60°F per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "500 345 1.296 1.75 0.7469 0.946 0.03164 0.779",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.296,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(2) relative oil volume: barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "500 345 1.296 1.75 0.7469 0.946 0.03164 0.779",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7469,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "500 345 1.296 1.75 0.7469 0.946 0.03164 0.779",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.946,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "deviation factor Z",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "500 345 1.296 1.75 0.7469 0.946 0.03164 0.779",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.03164,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(4) cubic feet of gas at indicated pressure and temperature per cubic foot at 14.7 psia and 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "500 345 1.296 1.75 0.7469 0.946 0.03164 0.779",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.779,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "incremental gas gravity",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "500 345 1.296 1.75 0.7469 0.946 0.03164 0.779",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 315.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(1) cubic feet of gas at 14.7 psia and 60°F per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "400 315 1.283 2.055 0.7506 0.951 0.03984 0.808",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.283,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(2) relative oil volume: barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "400 315 1.283 2.055 0.7506 0.951 0.03984 0.808",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7506,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "400 315 1.283 2.055 0.7506 0.951 0.03984 0.808",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.951,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "deviation factor Z",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "400 315 1.283 2.055 0.7506 0.951 0.03984 0.808",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.03984,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(4) cubic feet of gas at indicated pressure and temperature per cubic foot at 14.7 psia and 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "400 315 1.283 2.055 0.7506 0.951 0.03984 0.808",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.808,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "incremental gas gravity",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "400 315 1.283 2.055 0.7506 0.951 0.03984 0.808",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 284.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(1) cubic feet of gas at 14.7 psia and 60°F per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "300 284 1.269 2.587 0.7542 0.959 0.05246 0.856",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.269,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(2) relative oil volume: barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "300 284 1.269 2.587 0.7542 0.959 0.05246 0.856",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7542,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "300 284 1.269 2.587 0.7542 0.959 0.05246 0.856",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.959,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "deviation factor Z",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "300 284 1.269 2.587 0.7542 0.959 0.05246 0.856",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.05246,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(4) cubic feet of gas at indicated pressure and temperature per cubic foot at 14.7 psia and 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "300 284 1.269 2.587 0.7542 0.959 0.05246 0.856",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.856,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "incremental gas gravity",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "300 284 1.269 2.587 0.7542 0.959 0.05246 0.856",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 249.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 200.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(1) cubic feet of gas at 14.7 psia and 60°F per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "200 249 1.251 3.688 0.7593 0.968 0.07762 0.945",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.251,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 200.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(2) relative oil volume: barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "200 249 1.251 3.688 0.7593 0.968 0.07762 0.945",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7593,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 200.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "200 249 1.251 3.688 0.7593 0.968 0.07762 0.945",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.968,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 200.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "deviation factor Z",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "200 249 1.251 3.688 0.7593 0.968 0.07762 0.945",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.07762,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 200.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(4) cubic feet of gas at indicated pressure and temperature per cubic foot at 14.7 psia and 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "200 249 1.251 3.688 0.7593 0.968 0.07762 0.945",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.945,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 200.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "incremental gas gravity",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "200 249 1.251 3.688 0.7593 0.968 0.07762 0.945",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 211.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(1) cubic feet of gas at 14.7 psia and 60°F per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "118 211 1.233 6.083 0.7629 0.978 0.12688 1.114",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.233,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(2) relative oil volume: barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "118 211 1.233 6.083 0.7629 0.978 0.12688 1.114",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7629,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "118 211 1.233 6.083 0.7629 0.978 0.12688 1.114",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.978,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "deviation factor Z",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "118 211 1.233 6.083 0.7629 0.978 0.12688 1.114",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.12688,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(4) cubic feet of gas at indicated pressure and temperature per cubic foot at 14.7 psia and 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "118 211 1.233 6.083 0.7629 0.978 0.12688 1.114",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.114,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "incremental gas gravity",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "118 211 1.233 6.083 0.7629 0.978 0.12688 1.114",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 186.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 77.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(1) cubic feet of gas at 14.7 psia and 60°F per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "77 186 1.214 9.072 0.7687 0.984 0.18474 1.285",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.214,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 77.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(2) relative oil volume: barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "77 186 1.214 9.072 0.7687 0.984 0.18474 1.285",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7687,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 77.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "77 186 1.214 9.072 0.7687 0.984 0.18474 1.285",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.984,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 77.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "deviation factor Z",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "77 186 1.214 9.072 0.7687 0.984 0.18474 1.285",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.18474,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 77.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(4) cubic feet of gas at indicated pressure and temperature per cubic foot at 14.7 psia and 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "77 186 1.214 9.072 0.7687 0.984 0.18474 1.285",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.285,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 77.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "incremental gas gravity",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "77 186 1.214 9.072 0.7687 0.984 0.18474 1.285",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 0.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(1) cubic feet of gas at 14.7 psia and 60°F per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "0 0 1.041 0.8131 2.13",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.041,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "(2) relative oil volume: barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "0 0 1.041 0.8131 2.13",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.8131,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "0 0 1.041 0.8131 2.13",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 2.13,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "incremental gas gravity",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "0 0 1.041 0.8131 2.13",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 35.6,
+      "unit_as_printed": "°API",
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "gravity of residual oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 9,
+        "table_label": "DIFFERENTIAL VAPORISATION AT 149°F.",
+        "raw_snippet": "Gravity of residual oil = 35.6°API @ 60°F.",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.964,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 5000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "5000 0.964",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.925,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 4500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "4500 0.925",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.886,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 4000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "4000 0.886",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.847,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 3500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "3500 0.847",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.81,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 3000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "3000 0.810",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.771,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 2500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "2500 0.771",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.761,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 2380.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "2380 0.761",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.733,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 2000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "2000 0.733",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.695,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "1500 0.695",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.672,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1200.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "1200 0.672",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.657,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "1000 0.657",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.642,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 790.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "790 0.642",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.666,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "700 0.666",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.693,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 600.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "600 0.693",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.721,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "500 0.721",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.752,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "400 0.752",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.786,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "300 0.786",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.826,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 200.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "200 0.826",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.899,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 100.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "100 0.899",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.891,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 149.0,
+        "unit": "°F"
+      },
+      "basis": "rolling ball viscosimeter, reservoir fluid",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 10,
+        "table_label": "VISCOSITY DATA AT 149°F.",
+        "raw_snippet": "0 1.891",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 37.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 450.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 450 psig to 0, first stage; (1) cu ft gas at 14.7 psia and 60°F per barrel of oil at indicated pressure and temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "450 61 37 43 1.169 0.646 +",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 43.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 450.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 450 psig to 0, first stage; (2) cu ft gas at 14.7 psia and 60°F per barrel of stock tank oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "450 61 37 43 1.169 0.646 +",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.646,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 450.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 450 psig to 0, first stage; specific gravity of flashed gas",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "450 61 37 43 1.169 0.646 +",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 274.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 450 psig to 0, stock tank stage; (1) cu ft gas at 14.7 psia and 60°F per barrel of oil at indicated pressure and temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 274 281 38.4 1.233 1.000 1.208",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 281.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 450 psig to 0, stock tank stage; (2) cu ft gas at 14.7 psia and 60°F per barrel of stock tank oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 274 281 38.4 1.233 1.000 1.208",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.208,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 450 psig to 0, stock tank stage; specific gravity of flashed gas",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 274 281 38.4 1.233 1.000 1.208",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 38.4,
+      "unit_as_printed": "°API @ 60°F.",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 450.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 450 psig to 0; stock tank gravity",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 274 281 38.4 1.233 1.000 1.208",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.233,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 450.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 450 psig to 0; Bofb (3) barrels of saturated oil at 790 psig and 149°F per barrel of stock tank oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 274 281 38.4 1.233 1.000 1.208",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 95.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 250.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 250 psig to 0, first stage; (1) cu ft gas at 14.7 psia and 60°F per barrel of oil at indicated pressure and temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "250 61 95 107 1.131 0.680 +",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 107.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 250.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 250 psig to 0, first stage; (2) cu ft gas at 14.7 psia and 60°F per barrel of stock tank oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "250 61 95 107 1.131 0.680 +",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.68,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 250.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 250 psig to 0, first stage; specific gravity of flashed gas",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "250 61 95 107 1.131 0.680 +",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 197.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 250 psig to 0, stock tank stage; (1) cu ft gas at 14.7 psia and 60°F per barrel of oil at indicated pressure and temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 197 197 39.1 1.218 1.000 1.319",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 197.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 250 psig to 0, stock tank stage; (2) cu ft gas at 14.7 psia and 60°F per barrel of stock tank oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 197 197 39.1 1.218 1.000 1.319",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.319,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 250 psig to 0, stock tank stage; specific gravity of flashed gas",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 197 197 39.1 1.218 1.000 1.319",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 39.1,
+      "unit_as_printed": "°API @ 60°F.",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 250.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 250 psig to 0; stock tank gravity",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 197 197 39.1 1.218 1.000 1.319",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.218,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 250.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 250 psig to 0; Bofb (3) barrels of saturated oil at 790 psig and 149°F per barrel of stock tank oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 197 197 39.1 1.218 1.000 1.319",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 137.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 150.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 150 psig to 0, first stage; (1) cu ft gas at 14.7 psia and 60°F per barrel of oil at indicated pressure and temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "150 61 137 151 1.103 0.737 +",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 151.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 150.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 150 psig to 0, first stage; (2) cu ft gas at 14.7 psia and 60°F per barrel of stock tank oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "150 61 137 151 1.103 0.737 +",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.737,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 150.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 150 psig to 0, first stage; specific gravity of flashed gas",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "150 61 137 151 1.103 0.737 +",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 141.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 150 psig to 0, stock tank stage; (1) cu ft gas at 14.7 psia and 60°F per barrel of oil at indicated pressure and temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 141 141 39.6 1.207 1.000 1.394",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 141.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 150 psig to 0, stock tank stage; (2) cu ft gas at 14.7 psia and 60°F per barrel of stock tank oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 141 141 39.6 1.207 1.000 1.394",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.394,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 150 psig to 0, stock tank stage; specific gravity of flashed gas",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 141 141 39.6 1.207 1.000 1.394",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 39.6,
+      "unit_as_printed": "°API @ 60°F.",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 150.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 150 psig to 0; stock tank gravity",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 141 141 39.6 1.207 1.000 1.394",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.207,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 150.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 150 psig to 0; Bofb (3) barrels of saturated oil at 790 psig and 149°F per barrel of stock tank oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 141 141 39.6 1.207 1.000 1.394",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 210.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 50.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 50 psig to 0, first stage; (1) cu ft gas at 14.7 psia and 60°F per barrel of oil at indicated pressure and temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "50 61 210 222 1.058 0.892 +",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 222.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 50.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 50 psig to 0, first stage; (2) cu ft gas at 14.7 psia and 60°F per barrel of stock tank oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "50 61 210 222 1.058 0.892 +",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.892,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 50.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 50 psig to 0, first stage; specific gravity of flashed gas",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "50 61 210 222 1.058 0.892 +",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 61.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 50 psig to 0, stock tank stage; (1) cu ft gas at 14.7 psia and 60°F per barrel of oil at indicated pressure and temperature",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 61 61 40.1 1.199 1.000 1.420",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 61.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 50 psig to 0, stock tank stage; (2) cu ft gas at 14.7 psia and 60°F per barrel of stock tank oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 61 61 40.1 1.199 1.000 1.420",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.42,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 50 psig to 0, stock tank stage; specific gravity of flashed gas",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 61 61 40.1 1.199 1.000 1.420",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 40.1,
+      "unit_as_printed": "°API @ 60°F.",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 50.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 50 psig to 0; stock tank gravity",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 61 61 40.1 1.199 1.000 1.420",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.199,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 50.0,
+        "unit": "PSI Gauge"
+      },
+      "temperature": {
+        "value": 61.0,
+        "unit": "°F"
+      },
+      "basis": "separator test 50 psig to 0; Bofb (3) barrels of saturated oil at 790 psig and 149°F per barrel of stock tank oil at 60°F",
+      "sample_id": "Cylinder 811106",
+      "provenance": {
+        "file": "133_07_Reservoir_fluid_study_1.pdf",
+        "page": 11,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "0 61 61 61 40.1 1.199 1.000 1.420",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    }
+  ]
+}
