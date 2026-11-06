@@ -19,11 +19,17 @@ are equal after rounding to the coarser of their printed precisions
 (1.45 and 1.452 agree; 1.45 and 1.46 don't) and their units are the same
 text up to case, spaces and dots.
 
+Values left unpaired get a second chance: the same property and number on
+the same page, but a different test type or pressure, is one reading with
+two conventions (e.g. "density at bubble point" with or without the
+bubble-point pressure attached), not two values.
+
 Review items (one spreadsheet row each):
-  value_disagreement  paired, values differ
-  unit_disagreement   paired, values agree, printed units differ
-  only_a / only_b     one reader found a value the other did not
-  rule_flag           an agreed value implicated in an R1-R10 error or warning
+  value_disagreement      paired, values differ
+  unit_disagreement       paired, values agree, printed units differ
+  condition_disagreement  same number and page, different test type or pressure
+  only_a / only_b         one reader found a value the other did not
+  rule_flag               an agreed value implicated in an R1-R10 error or warning
 """
 
 from __future__ import annotations
@@ -220,7 +226,8 @@ def _json_from_reply(text: str) -> Any:
 # Comparison
 # --------------------------------------------------------------------------
 
-KINDS = ("value_disagreement", "unit_disagreement", "only_a", "only_b", "rule_flag")
+KINDS = ("value_disagreement", "unit_disagreement", "condition_disagreement",
+         "only_a", "only_b", "rule_flag")
 
 
 def _decimals(x: float) -> int:
@@ -334,6 +341,20 @@ def compare(a: ExtractionRecord, b: ExtractionRecord) -> Comparison:
             items.append(Item(0, "value_disagreement", i, j))
         elif normalize_unit_text(va.unit_as_printed) != normalize_unit_text(vb.unit_as_printed):
             items.append(Item(0, "unit_disagreement", i, j))
+
+    # Second pass over the leftovers: same property, page and number, but
+    # the readers attached different conditions.
+    for i, va in enumerate(a.values):
+        if i in used_a:
+            continue
+        for j, vb in enumerate(b.values):
+            if (j not in used_b and va.property == vb.property
+                    and va.provenance.page == vb.provenance.page
+                    and va.value is not None and values_agree(va.value, vb.value)):
+                used_a.add(i)
+                used_b.add(j)
+                items.append(Item(0, "condition_disagreement", i, j))
+                break
     items += [Item(0, "only_a", i, None) for i in range(len(a.values)) if i not in used_a]
     items += [Item(0, "only_b", None, j) for j in range(len(b.values)) if j not in used_b]
 
@@ -393,6 +414,7 @@ def _page_of(a: ExtractionRecord, b: ExtractionRecord, it: Item) -> int:
 COLUMNS = [
     ("item_id", 8), ("kind", 18), ("page", 6), ("property", 22), ("test_type", 12),
     ("pressure", 14), ("reader_a", 12), ("unit_a", 14), ("reader_b", 12), ("unit_b", 14),
+    ("conditions_a", 26), ("conditions_b", 26),
     ("page_a", 7), ("page_b", 7), ("png", 48), ("table", 30), ("basis_a", 40),
     ("raw_a", 30), ("raw_b", 30), ("rule_findings", 60),
     ("correct_value", 14), ("note", 30),
@@ -401,9 +423,10 @@ ANSWER_COL = "correct_value"
 
 HOW_TO = """\
 How to answer (column correct_value; add anything else in note):
-  value_disagreement  the correct number as printed (required), or "drop".
-  unit_disagreement   the correct unit text as printed (required), or "drop".
-  only_a / only_b     "keep" (the reader's value is right), a corrected number, or "drop".
+  value_disagreement      the correct number as printed (required), or "drop".
+  unit_disagreement       "a" or "b" (whose unit is right), the correct unit text, or "drop".
+  condition_disagreement  "a" or "b" (whose test type / pressure / temperature is right), or "drop".
+  only_a / only_b         "keep" (the reader's value is right), a corrected number, or "drop".
   rule_flag           leave blank to keep the agreed value; a corrected number to change it;
                       "drop" to remove it. Most rule flags are rule limits, not label errors.
 Blank rows of the first four kinds stop finalize_labels.py until answered.
@@ -415,6 +438,13 @@ def _fmt_pressure(v: PVTValue | None) -> str:
     if v is None or v.pressure is None:
         return ""
     return f"{v.pressure.value:g} {v.pressure.unit}"
+
+
+def _fmt_conditions(v: PVTValue | None) -> str:
+    if v is None:
+        return ""
+    t = f", {v.temperature.value:g} {v.temperature.unit}" if v.temperature else ""
+    return f"{v.test_type.value}, {_fmt_pressure(v) or 'no pressure'}{t}"
 
 
 def item_row(c: Comparison, it: Item) -> dict[str, Any]:
@@ -429,6 +459,7 @@ def item_row(c: Comparison, it: Item) -> dict[str, Any]:
         "pressure": _fmt_pressure(va) or _fmt_pressure(vb),
         "reader_a": va.value if va else None, "unit_a": va.unit_as_printed if va else None,
         "reader_b": vb.value if vb else None, "unit_b": vb.unit_as_printed if vb else None,
+        "conditions_a": _fmt_conditions(va), "conditions_b": _fmt_conditions(vb),
         "page_a": va.provenance.page if va else None, "page_b": vb.provenance.page if vb else None,
         "png": png_relpath(c.report_id, page),
         "table": v.provenance.table_label, "basis_a": (va or vb).basis,
@@ -509,13 +540,13 @@ class UnresolvedError(ValueError):
 
 
 def _parse_answer(raw: Any) -> str | float | None:
-    """None (blank), "keep", "drop", or a number (commas allowed)."""
+    """None (blank), "keep", "drop", "a", "b", or a number (commas allowed)."""
     if raw is None or (isinstance(raw, str) and not raw.strip()):
         return None
     if isinstance(raw, (int, float)):
         return float(raw)
     s = str(raw).strip()
-    if s.lower() in ("keep", "drop"):
+    if s.lower() in ("keep", "drop", "a", "b"):
         return s.lower()
     try:
         return float(s.replace(",", ""))
@@ -553,7 +584,10 @@ def finalize(c: Comparison, answers: dict[int, dict[str, Any]], created_by: str)
         elif ans is None:
             unresolved.append(it.item_id)
         elif it.kind == "unit_disagreement":
-            unit = None if str(ans).lower() in ("none", "null") else str(ans)
+            if ans in ("a", "b"):
+                unit = (va if ans == "a" else vb).unit_as_printed
+            else:
+                unit = None if str(ans).lower() in ("none", "null") else str(ans)
             out.append(tag(va, LabelSource.ADJUDICATED_BY_ITORO, value=agreed_value,
                            unit_as_printed=unit))
         elif isinstance(ans, float):
@@ -564,7 +598,20 @@ def finalize(c: Comparison, answers: dict[int, dict[str, Any]], created_by: str)
         else:
             bad.append((it.item_id, f"can't use answer {ans!r}"))
 
-    # 2. Values only one reader found.
+    # 2. Same number, different conditions: the chosen reader's value as a whole.
+    for it in c.items:
+        if it.kind != "condition_disagreement":
+            continue
+        ans = _parse_answer(answers.get(it.item_id, {}).get(ANSWER_COL))
+        if ans is None:
+            unresolved.append(it.item_id)
+        elif ans in ("a", "b"):
+            out.append(tag(c.a.values[it.a] if ans == "a" else c.b.values[it.b],
+                           LabelSource.ADJUDICATED_BY_ITORO))
+        elif ans != "drop":
+            bad.append((it.item_id, f"answer 'a', 'b' or 'drop', not {ans!r}"))
+
+    # 3. Values only one reader found.
     for it in c.items:
         if it.kind not in ("only_a", "only_b"):
             continue

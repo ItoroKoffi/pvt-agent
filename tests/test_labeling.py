@@ -191,3 +191,22 @@ def test_pipeline_refuses_test_reports() -> None:
     with pytest.raises(SplitViolationError):
         L.resolve_dev_report(ids_in("test")[0])
     assert L.resolve_dev_report("6407/9-1") == "133_07_Reservoir_fluid_study_1"
+
+
+def test_same_number_with_other_conditions_is_one_item(rec) -> None:
+    # Reader B attaches a pressure to a summary value that Reader A left without one.
+    i = idx(rec, P.BUBBLE_POINT_PRESSURE, TT.CCE)
+    b = changed(rec, i, test_type=TT.UNKNOWN)
+    c = L.compare(rec, b)
+    assert kinds(c) == ["condition_disagreement"]
+    final = L.finalize(c, {1: {"correct_value": "b"}}, created_by="t")
+    v = next(v for v in final.values if v.property == P.BUBBLE_POINT_PRESSURE)
+    assert v.test_type == TT.UNKNOWN and v.label_source == LabelSource.ADJUDICATED_BY_ITORO
+
+
+def test_unit_answer_a_or_b_picks_that_readers_unit(rec) -> None:
+    i = idx(rec, P.OIL_FVF, TT.SEPARATOR)
+    c = L.compare(rec, changed(rec, i, unit_as_printed="bbl/STB"))
+    final = L.finalize(c, {1: {"correct_value": "b"}}, created_by="t")
+    assert next(v.unit_as_printed for v in final.values
+                if v.property == P.OIL_FVF and v.test_type == TT.SEPARATOR) == "bbl/STB"

@@ -1,0 +1,3214 @@
+{
+  "schema_version": "1.0",
+  "report_id": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample",
+  "wellbore": "34/10-7",
+  "document_name": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "google/gemini-4-argon (reader B, from page PNGs)",
+  "created_at": "2026-11-06T06:55:14.793173Z",
+  "notes": "Reader B, pages [4, 5, 6, 8, 10, 12, 20, 22]. Raw replies in runs/label_reader_b/.",
+  "values": [
+    {
+      "property": "bubble_point_pressure",
+      "value": 237.0,
+      "unit_as_printed": "Barg",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "at 72.8 C",
+      "sample_id": "WELL: 34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 4,
+        "table_label": "SUMMARY",
+        "raw_snippet": "Bubble point pressure 237 Barg at 72.8 C",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.673,
+      "unit_as_printed": "g/cm3",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 237.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "at bubble point",
+      "sample_id": "WELL: 34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 4,
+        "table_label": "SUMMARY",
+        "raw_snippet": "Density at bubble point 0.673 g/cm3",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.46,
+      "unit_as_printed": "cP",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 237.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "at bubble point",
+      "sample_id": "WELL: 34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 4,
+        "table_label": "SUMMARY",
+        "raw_snippet": "Viscosity at bubble point 0.460 cP",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.000195,
+      "unit_as_printed": "1/Bar",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 237.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "at bubble point",
+      "sample_id": "WELL: 34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 4,
+        "table_label": "SUMMARY",
+        "raw_snippet": "Compressibility at bubble point 1.95 x 10-4 1/Bar",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.498,
+      "unit_as_printed": "m3/Sm3 STO",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 237.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "of bubble point oil, one-stage flash; Standard condition oil: atmospheric pressure and 15 C",
+      "sample_id": "WELL: 34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 4,
+        "table_label": "SUMMARY",
+        "raw_snippet": "Flash formation volume factor of bubble point oil, one-stage flash 1.498 m3/Sm3 STO",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.452,
+      "unit_as_printed": "m3/Sm3 Resid oi",
+      "test_type": "DL",
+      "pressure": {
+        "value": 237.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "of bubble point oil; Standard condition oil: atmospheric pressure and 15 C",
+      "sample_id": "WELL: 34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 4,
+        "table_label": "SUMMARY",
+        "raw_snippet": "Differential formation volume factor of bubble point oil 1.452 m3/Sm3 Resid oi",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 168.4,
+      "unit_as_printed": "Sm3/Sm3 STO",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 237.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "of bubble point oil, (i) One-stage flash; Standard condition gas: 1 atm (1.013 bar) and 15 C; Standard condition oil: atmospheric pressure and 15 C",
+      "sample_id": "WELL: 34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 4,
+        "table_label": "SUMMARY",
+        "raw_snippet": "Gas solubility of bubble point oil (i) One-stage flash 168.4 Sm3/Sm3 STO",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 155.8,
+      "unit_as_printed": "Sm3/Sm3 Resid oi",
+      "test_type": "DL",
+      "pressure": {
+        "value": 237.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "of bubble point oil, (ii) Differential lib at 72.8 C; Standard condition gas: 1 atm (1.013 bar) and 15 C; Standard condition oil: atmospheric pressure and 15 C",
+      "sample_id": "WELL: 34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 4,
+        "table_label": "SUMMARY",
+        "raw_snippet": "Gas solubility of bubble point oil (ii) Differential lib at 72.8 C 155.8 Sm3/Sm3 Resid oi",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_pressure",
+      "value": 313.0,
+      "unit_as_printed": "bar",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "BOTTOM HOLE PRESSURE at 1774 m RKB, DST 3, Data from Flopetrol Well Testing Report 83/230/30",
+      "sample_id": "BHS S/N 44",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 5,
+        "table_label": "SAMPLING CONDITIONS",
+        "raw_snippet": "BOTTOM HOLE PRESSURE 313 bar",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 72.8,
+      "unit_as_printed": "C",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "BOTTOM HOLE TEMPERATURE at 1774 m RKB, DST 3, Data from Flopetrol Well Testing Report 83/230/30",
+      "sample_id": "BHS S/N 44",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 5,
+        "table_label": "SAMPLING CONDITIONS",
+        "raw_snippet": "BOTTOM HOLE TEMPERATURE 72.8 C",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 207.0,
+      "unit_as_printed": "Barg",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "Bubble point lab, at ambient temperature",
+      "sample_id": "8151-16",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 6,
+        "table_label": "BUBBLE POINT AT AMBIENT TEMPERATURE",
+        "raw_snippet": "Pb = 207 / Bubble point lab = 207 Barg",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 203.0,
+      "unit_as_printed": "Barg",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "Bubble point field, at ambient temperature",
+      "sample_id": "8151-16",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 6,
+        "table_label": "BUBBLE POINT AT AMBIENT TEMPERATURE",
+        "raw_snippet": "Bubble point field = 203 Barg",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 168.4,
+      "unit_as_printed": "Sm3/m3",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "SINGLE FLASH TO STOCK TANK CONDITIONS",
+      "sample_id": "34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 8,
+        "table_label": "SINGLE FLASH TO STOCK TANK CONDITIONS",
+        "raw_snippet": "GAS OIL RATIO = 168.4 Sm3/m3",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.498,
+      "unit_as_printed": "m3/Sm3",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "SINGLE FLASH TO STOCK TANK CONDITIONS",
+      "sample_id": "34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 8,
+        "table_label": "SINGLE FLASH TO STOCK TANK CONDITIONS",
+        "raw_snippet": "FORM VOL FACTOR(Bo) = 1.498 m3/Sm3",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.673,
+      "unit_as_printed": "g/cm3",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "at bubble point",
+      "sample_id": "34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 8,
+        "table_label": "SINGLE FLASH TO STOCK TANK CONDITIONS",
+        "raw_snippet": "DENSITY AT BUBBLE P = 0.673 g/cm3",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.839,
+      "unit_as_printed": "g/cm3",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "stock tank oil",
+      "sample_id": "34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 8,
+        "table_label": "SINGLE FLASH TO STOCK TANK CONDITIONS",
+        "raw_snippet": "DENSITY OF STO = 0.839 g/cm3",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.821,
+      "unit_as_printed": "air=1",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "SINGLE FLASH TO STOCK TANK CONDITIONS",
+      "sample_id": "34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 8,
+        "table_label": "SINGLE FLASH TO STOCK TANK CONDITIONS",
+        "raw_snippet": "GAS GRAVITY(air=1) = 0.821",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 72.8,
+      "unit_as_printed": "C",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9722,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 414.4,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "414.4 0.9722 1.24E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.000124,
+      "unit_as_printed": "1/BAR",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 414.4,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "414.4 0.9722 1.24E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9753,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 388.8,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "388.8 0.9753 1.34E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.000134,
+      "unit_as_printed": "1/BAR",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 388.8,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "388.8 0.9753 1.34E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9797,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 353.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "353.0 0.9797 1.49E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.000149,
+      "unit_as_printed": "1/BAR",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 353.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "353.0 0.9797 1.49E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9852,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 321.5,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "321.5 0.9852 1.62E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.000162,
+      "unit_as_printed": "1/BAR",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 321.5,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "321.5 0.9852 1.62E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9902,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 291.4,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "291.4 0.9902 1.74E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.000174,
+      "unit_as_printed": "1/BAR",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 291.4,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "291.4 0.9902 1.74E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9951,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 265.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "265.0 0.9951 1.84E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.000184,
+      "unit_as_printed": "1/BAR",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 265.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "265.0 0.9951 1.84E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9977,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 246.8,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "246.8 0.9977 1.91E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.000191,
+      "unit_as_printed": "1/BAR",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 246.8,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "246.8 0.9977 1.91E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 237.0,
+      "unit_as_printed": "BARG",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 237.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "Pb = 237.0 1.0000 1.95E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 237.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "at bubble point",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "Pb = 237.0 1.0000 1.95E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.000195,
+      "unit_as_printed": "1/BAR",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 237.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "at bubble point",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "Pb = 237.0 1.0000 1.95E-04",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0036,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 233.5,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "233.5 1.0036 4.11",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0384,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 206.4,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "206.4 1.0384 3.86",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.1077,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 172.3,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "172.3 1.1077 3.49",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.1774,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 150.2,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "150.2 1.1774 3.26",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.2641,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 131.1,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "131.1 1.2641 3.06",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.4884,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 100.8,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "100.8 1.4884 2.77",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.6256,
+      "unit_as_printed": "V/Vb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 89.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 10,
+        "table_label": "CONSTANT MASS EXPANSION AT 72.8 C",
+        "raw_snippet": "89.0 1.6256 2.66",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 72.8,
+      "unit_as_printed": "C",
+      "test_type": "DL",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.452,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 237.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bod : Volume of oil at P and T per volume of residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "237.0 1.452 155.8 0.676",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 155.8,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 237.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Rsd : Standard m3 gas per m3 residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "237.0 1.452 155.8 0.676",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.676,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 237.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "RES OIL DENSITY",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "237.0 1.452 155.8 0.676",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.408,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 211.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bod : Volume of oil at P and T per volume of residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "211.0 1.408 137.1 4.99E-03 0.686 0.873 0.0210",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 137.1,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 211.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Rsd : Standard m3 gas per m3 residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "211.0 1.408 137.1 4.99E-03 0.686 0.873 0.0210",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.00499,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 211.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bg : m3 gas at T and P per standard m3 gas",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "211.0 1.408 137.1 4.99E-03 0.686 0.873 0.0210",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.686,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 211.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "RES OIL DENSITY",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "211.0 1.408 137.1 4.99E-03 0.686 0.873 0.0210",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.873,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 211.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "211.0 1.408 137.1 4.99E-03 0.686 0.873 0.0210",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.361,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 181.5,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bod : Volume of oil at P and T per volume of residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "181.5 1.361 117.5 5.72E-03 0.698 0.860 0.0190",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 117.5,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 181.5,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Rsd : Standard m3 gas per m3 residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "181.5 1.361 117.5 5.72E-03 0.698 0.860 0.0190",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.00572,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 181.5,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bg : m3 gas at T and P per standard m3 gas",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "181.5 1.361 117.5 5.72E-03 0.698 0.860 0.0190",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.698,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 181.5,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "RES OIL DENSITY",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "181.5 1.361 117.5 5.72E-03 0.698 0.860 0.0190",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.86,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 181.5,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "181.5 1.361 117.5 5.72E-03 0.698 0.860 0.0190",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.309,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 144.4,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bod : Volume of oil at P and T per volume of residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "144.4 1.309 94.9 7.24E-03 0.711 0.868 0.0168",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 94.9,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 144.4,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Rsd : Standard m3 gas per m3 residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "144.4 1.309 94.9 7.24E-03 0.711 0.868 0.0168",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.00724,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 144.4,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bg : m3 gas at T and P per standard m3 gas",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "144.4 1.309 94.9 7.24E-03 0.711 0.868 0.0168",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.711,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 144.4,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "RES OIL DENSITY",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "144.4 1.309 94.9 7.24E-03 0.711 0.868 0.0168",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.868,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 144.4,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "144.4 1.309 94.9 7.24E-03 0.711 0.868 0.0168",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.263,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 111.3,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bod : Volume of oil at P and T per volume of residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "111.3 1.263 75.0 9.49E-03 0.724 0.879 0.0153",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 75.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 111.3,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Rsd : Standard m3 gas per m3 residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "111.3 1.263 75.0 9.49E-03 0.724 0.879 0.0153",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.00949,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 111.3,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bg : m3 gas at T and P per standard m3 gas",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "111.3 1.263 75.0 9.49E-03 0.724 0.879 0.0153",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.724,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 111.3,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "RES OIL DENSITY",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "111.3 1.263 75.0 9.49E-03 0.724 0.879 0.0153",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.879,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 111.3,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "111.3 1.263 75.0 9.49E-03 0.724 0.879 0.0153",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.224,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 81.2,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bod : Volume of oil at P and T per volume of residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "81.2 1.224 57.8 1.33E-02 0.736 0.903 0.0141",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 57.8,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 81.2,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Rsd : Standard m3 gas per m3 residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "81.2 1.224 57.8 1.33E-02 0.736 0.903 0.0141",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.0133,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 81.2,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bg : m3 gas at T and P per standard m3 gas",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "81.2 1.224 57.8 1.33E-02 0.736 0.903 0.0141",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.736,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 81.2,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "RES OIL DENSITY",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "81.2 1.224 57.8 1.33E-02 0.736 0.903 0.0141",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.903,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 81.2,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "81.2 1.224 57.8 1.33E-02 0.736 0.903 0.0141",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.184,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 51.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bod : Volume of oil at P and T per volume of residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "51.0 1.184 40.8 2.16E-02 0.749 0.926 0.0132",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 40.8,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 51.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Rsd : Standard m3 gas per m3 residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "51.0 1.184 40.8 2.16E-02 0.749 0.926 0.0132",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.0216,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 51.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bg : m3 gas at T and P per standard m3 gas",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "51.0 1.184 40.8 2.16E-02 0.749 0.926 0.0132",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.749,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 51.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "RES OIL DENSITY",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "51.0 1.184 40.8 2.16E-02 0.749 0.926 0.0132",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.926,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 51.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "51.0 1.184 40.8 2.16E-02 0.749 0.926 0.0132",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.112,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 10.6,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bod : Volume of oil at P and T per volume of residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "10.6 1.112 14.0 1.03E-01 0.771 0.989 0.0117",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 14.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 10.6,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Rsd : Standard m3 gas per m3 residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "10.6 1.112 14.0 1.03E-01 0.771 0.989 0.0117",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.103,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 10.6,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bg : m3 gas at T and P per standard m3 gas",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "10.6 1.112 14.0 1.03E-01 0.771 0.989 0.0117",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.771,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 10.6,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "RES OIL DENSITY",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "10.6 1.112 14.0 1.03E-01 0.771 0.989 0.0117",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.989,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 10.6,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "10.6 1.112 14.0 1.03E-01 0.771 0.989 0.0117",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.052,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "Bod : Volume of oil at P and T per volume of residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "0 1.052 0.794",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.794,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "RES OIL DENSITY",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "0 1.052 0.794",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "C"
+      },
+      "basis": "* AT 15 C; Bod : Volume of oil at P and T per volume of residual oil at 15 C and atm P",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "0 * 1.000 0.835",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.835,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "BARG"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "C"
+      },
+      "basis": "* AT 15 C; RES OIL DENSITY",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 12,
+        "table_label": "DIFFERENTIAL DEPLETION AT 72.8 C",
+        "raw_snippet": "0 * 1.000 0.835",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 72.8,
+      "unit_as_printed": "C",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.531,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 351.3,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "351.3 0.531",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.514,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 325.6,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "325.6 0.514",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.493,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 306.1,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "306.1 0.493",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.483,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 276.2,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "276.2 0.483",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.468,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 246.4,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "246.4 0.468",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.46,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 237.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": "at bubble point (Pb)",
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "Pb = 237.0 0.460",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.491,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 230.3,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "230.3 0.491",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.499,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 211.5,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "211.5 0.499",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.529,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 188.4,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "188.4 0.529",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.61,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 153.2,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "153.2 0.610",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.704,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 120.3,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "120.3 0.704",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.896,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 70.7,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "70.7 0.896",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.164,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 29.1,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "29.1 1.164",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.694,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 0.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 72.8,
+        "unit": "C"
+      },
+      "basis": null,
+      "sample_id": "BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 20,
+        "table_label": "VISCOSITY OF RESERVOIR FLUID AT 72.8 C",
+        "raw_snippet": "0 1.694",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 168.4,
+      "unit_as_printed": "Sm3/m3",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 0.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "C"
+      },
+      "basis": "Separator; From single flash,page 6; Std m3 gas per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "0* 15 168.4 1.498 0.839 0.821",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.498,
+      "unit_as_printed": null,
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 0.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "C"
+      },
+      "basis": "Bof : m3 bubble point oil per m3 STO at 15 C; From single flash,page 6",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "0* 15 168.4 1.498 0.839 0.821",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.839,
+      "unit_as_printed": "g/cm3",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 0.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "C"
+      },
+      "basis": "DENSITY STO; From single flash,page 6",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "0* 15 168.4 1.498 0.839 0.821",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.821,
+      "unit_as_printed": "air=1",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 0.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "C"
+      },
+      "basis": "Gas gravity: average value of total gas; From single flash,page 6",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "0* 15 168.4 1.498 0.839 0.821",
+        "extraction_method": "vision"
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 145.0,
+      "unit_as_printed": "Sm3/m3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 9.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Separator; Std m3 gas per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "9.0 42 145 7 1.45 0.836 0.732",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 7.0,
+      "unit_as_printed": "Sm3/m3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 9.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Stock tank; Std m3 gas per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "9.0 42 145 7 1.45 0.836 0.732",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.45,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 9.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Bof : m3 bubble point oil per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "9.0 42 145 7 1.45 0.836 0.732",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.836,
+      "unit_as_printed": "g/cm3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 9.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "DENSITY STO",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "9.0 42 145 7 1.45 0.836 0.732",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.732,
+      "unit_as_printed": "air=1",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 9.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Gas gravity: average value of total gas",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "9.0 42 145 7 1.45 0.836 0.732",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 127.0,
+      "unit_as_printed": "Sm3/m3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 26.5,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Separator; Std m3 gas per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "26.5 42 127 24 1.44 0.835 0.725",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 24.0,
+      "unit_as_printed": "Sm3/m3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 26.5,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Stock tank; Std m3 gas per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "26.5 42 127 24 1.44 0.835 0.725",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.44,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 26.5,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Bof : m3 bubble point oil per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "26.5 42 127 24 1.44 0.835 0.725",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.835,
+      "unit_as_printed": "g/cm3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 26.5,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "DENSITY STO",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "26.5 42 127 24 1.44 0.835 0.725",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.725,
+      "unit_as_printed": "air=1",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 26.5,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Gas gravity: average value of total gas",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "26.5 42 127 24 1.44 0.835 0.725",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 110.0,
+      "unit_as_printed": "Sm3/m3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 49.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Separator; Std m3 gas per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "49.0 42 110 43 1.45 0.837 0.739",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 43.0,
+      "unit_as_printed": "Sm3/m3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 49.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Stock tank; Std m3 gas per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "49.0 42 110 43 1.45 0.837 0.739",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.45,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 49.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Bof : m3 bubble point oil per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "49.0 42 110 43 1.45 0.837 0.739",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.837,
+      "unit_as_printed": "g/cm3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 49.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "DENSITY STO",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "49.0 42 110 43 1.45 0.837 0.739",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.739,
+      "unit_as_printed": "air=1",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 49.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Gas gravity: average value of total gas",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "49.0 42 110 43 1.45 0.837 0.739",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 92.0,
+      "unit_as_printed": "Sm3/m3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 75.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Separator; Std m3 gas per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "75.0 42 92 64 1.46 0.838 0.756",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 64.0,
+      "unit_as_printed": "Sm3/m3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 75.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Stock tank; Std m3 gas per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "75.0 42 92 64 1.46 0.838 0.756",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.46,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 75.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Bof : m3 bubble point oil per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "75.0 42 92 64 1.46 0.838 0.756",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.838,
+      "unit_as_printed": "g/cm3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 75.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "DENSITY STO",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "75.0 42 92 64 1.46 0.838 0.756",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.756,
+      "unit_as_printed": "air=1",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 75.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Gas gravity: average value of total gas",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "75.0 42 92 64 1.46 0.838 0.756",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 74.0,
+      "unit_as_printed": "Sm3/m3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 100.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Separator; Std m3 gas per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "100.0 42 74 84 1.47 0.840 0.767",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 84.0,
+      "unit_as_printed": "Sm3/m3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 100.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Stock tank; Std m3 gas per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "100.0 42 74 84 1.47 0.840 0.767",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.47,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 100.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Bof : m3 bubble point oil per m3 STO at 15 C",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "100.0 42 74 84 1.47 0.840 0.767",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.84,
+      "unit_as_printed": "g/cm3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 100.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "DENSITY STO",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "100.0 42 74 84 1.47 0.840 0.767",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.767,
+      "unit_as_printed": "air=1",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 100.0,
+        "unit": "Barg"
+      },
+      "temperature": {
+        "value": 42.0,
+        "unit": "C"
+      },
+      "basis": "Gas gravity: average value of total gas",
+      "sample_id": "WELL:34/10-7 BHS",
+      "provenance": {
+        "file": "222_34_10_7_PVT_Analysis_Of_Bottom_Hole_Sample.pdf",
+        "page": 22,
+        "table_label": "SEPARATOR TESTS OF RESERVOIR FLUID (Calculated values fom EOS simulation)",
+        "raw_snippet": "100.0 42 74 84 1.47 0.840 0.767",
+        "extraction_method": "vision"
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    }
+  ]
+}
