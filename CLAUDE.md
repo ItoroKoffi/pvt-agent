@@ -54,6 +54,7 @@ src/pvt_agent/
   llm.py                  OpenRouter client (openai SDK): chat, image messages, logging, retries
   labeling.py             double-read labels: Reader B prompt, compare, review sheet, finalize
   label_conventions.py    Itoro's labeling conventions -> pre-filled review answers
+  eval/score.py           extracted record vs labels: value/unit/recall/precision/page, per property
   validation/
     units.py              printed units -> field units; gauge/absolute; Rs/Bo basis
     correlations.py       Standing, Vasquez-Beggs, Beggs-Robinson; DL->separator correction
