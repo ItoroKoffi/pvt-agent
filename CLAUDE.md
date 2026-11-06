@@ -21,8 +21,9 @@ completeness, provenance accuracy, anomaly detection and recovery success.
 The approved proposal is `Itoro_Koffi_Proposal_CSC_7700.pdf`. It planned to
 use Volve and NLOG reports; the data source is now Sodir FactPages.
 
-Status: the data pipeline, the core package scaffold and the validation
-layer are done. The agent is not built yet.
+Status: the data pipeline, the core package scaffold, the validation
+layer, the dev labels (double read), the scorer and the agent are built.
+Baselines (direct LLM extraction, conventional RAG) are not built yet.
 
 ## THE SPLIT RULE (read this first)
 
@@ -55,6 +56,12 @@ src/pvt_agent/
   labeling.py             double-read labels: Reader B prompt, compare, review sheet, finalize
   label_conventions.py    Itoro's labeling conventions -> pre-filled review answers
   eval/score.py           extracted record vs labels: value/unit/recall/precision/page, per property
+  agent/
+    state.py              WorkingRecord: values held in Python, changed only by tools, every change logged
+    tools.py              Toolbox: search, read, extract_from_page, add/update/remove, run_checks, ...
+    prompts.py            system, task and extraction prompts (state the label conventions)
+    harness.py            tool-calling loop: step budget, cost cap, runs/<run_id>/trace.jsonl
+  run.py                  CLI: python -m pvt_agent.run --report <id> --mode eval|interactive [--final]
   validation/
     units.py              printed units -> field units; gauge/absolute; Rs/Bo basis
     correlations.py       Standing, Vasquez-Beggs, Beggs-Robinson; DL->separator correction
@@ -89,6 +96,7 @@ runs/                     LLM call logs (llm_calls.jsonl), gitignored
 source .venv/bin/activate          # Python 3.13 venv; package installed editable
 pytest                             # all tests
 python scripts/llm_smoke_test.py   # needs .env with key and both models
+python -m pvt_agent.run --report 34/10-7 --mode eval   # one agent run on a dev report
 ```
 
 ## Conventions
