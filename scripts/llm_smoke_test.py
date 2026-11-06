@@ -2,11 +2,13 @@
 """
 llm_smoke_test.py - check that the OpenRouter setup in .env works.
 
-  1. Looks up EXTRACTOR_MODEL and AGENT_MODEL in OpenRouter's model list
+  0. Prints the key's remaining balance.
+  1. Looks up the extractor and AGENT_MODEL in OpenRouter's model list
      (free, no tokens) and warns if the extractor can't take images or the
      agent can't call tools.
   2. Sends one short text message to AGENT_MODEL.
-  3. Sends one DEV-report page image to EXTRACTOR_MODEL: page 5 of the
+  3. Sends one DEV-report page image to the extractor (DEV_EXTRACTOR_MODEL,
+     or EXTRACTOR_MODEL with --final): page 5 of the
      6407/9-1 (Draugen) report, a Core Lab summary page with a flash test
      table. The page goes through PageStore, so it is rendered if missing,
      and a test report could never be sent here.
@@ -17,6 +19,7 @@ logged to runs/llm_calls.jsonl under the run id "smoke-test".
 Usage:
   python scripts/llm_smoke_test.py
   python scripts/llm_smoke_test.py --page 9      # another Draugen page
+  python scripts/llm_smoke_test.py --final       # paid final extractor
 """
 
 from __future__ import annotations
@@ -46,17 +49,21 @@ def show(label: str, result: llm.ChatResult) -> None:
 def main() -> int:
     p = argparse.ArgumentParser(description="OpenRouter smoke test.")
     p.add_argument("--page", type=int, default=5, help="Draugen page to send")
+    p.add_argument("--final", action="store_true", help="use EXTRACTOR_MODEL")
     args = p.parse_args()
     llm.set_run_id("smoke-test")
+    llm.set_final_mode(args.final)
+    llm.print_balance()
 
     try:
-        extractor, agent = llm.env("EXTRACTOR_MODEL"), llm.env("AGENT_MODEL")
+        extractor, agent = llm.extractor_model(), llm.env("AGENT_MODEL")
     except llm.LLMConfigError as exc:
         print(exc)
         return 2
 
     # 1. Capability check from the model list.
-    for role, model, need in (("EXTRACTOR_MODEL", extractor, "supports_images"),
+    extractor_role = "EXTRACTOR_MODEL" if args.final else "DEV_EXTRACTOR_MODEL"
+    for role, model, need in ((extractor_role, extractor, "supports_images"),
                               ("AGENT_MODEL", agent, "supports_tools")):
         try:
             caps = llm.model_capabilities(model)
@@ -83,8 +90,8 @@ def main() -> int:
             [llm.image_message(png, "This is one page of a 1984 reservoir fluid "
                                "lab report. In two sentences: what tables are on "
                                "this page, and what is the bubble point pressure "
-                               "printed on it, if any?")],
-            model=extractor)
+                               "printed on it, if any?")])
+        # model=None: the mode's extractor, with the development fallback.
         show(f"image: {png.name}", image)
     except llm.LLMError as exc:
         print(f"\nFAILED: {exc}")

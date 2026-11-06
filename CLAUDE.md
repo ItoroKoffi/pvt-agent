@@ -45,7 +45,7 @@ layer are done. The agent is not built yet.
 ```
 CLAUDE.md                 this file
 pyproject.toml            package metadata; `pip install -e ".[dev]"`
-.env / .env.example       OPENROUTER_API_KEY, EXTRACTOR_MODEL, AGENT_MODEL (.env is gitignored)
+.env / .env.example       OPENROUTER_API_KEY and model roles (.env is gitignored)
 src/pvt_agent/
   schema.py               pydantic models: PVTValue, Provenance, ExtractionRecord, enums
   splits.py               reads data/splits.json; dev/test lookups
@@ -101,6 +101,13 @@ The code is read in a TA code review, so clarity comes first.
 - Units are stored **as printed** (`unit_as_printed`); conversion happens in
   validation, never during extraction.
 - Every LLM call goes through `pvt_agent.llm.chat`, so it is logged and retried.
+- Models: development uses DEV_EXTRACTOR_MODEL (free; falls back to
+  EXTRACTOR_MODEL when rate-limited, logged). EXTRACTOR_MODEL is used only
+  with `--final` (`llm.set_final_mode(True)`). AGENT_MODEL runs the tool
+  loop; LABEL_CHECK_MODEL is Reader B for labels and must differ from
+  EXTRACTOR_MODEL. Reasoning effort is low by default.
+- The key has a $25 course limit: every script that makes paid calls runs
+  `llm.print_balance()` first.
 - Keep dependencies small; heavy ones (PyTorch) go in optional extras.
 - Commit after each completed step. Commit messages say what changed and why.
 

@@ -170,15 +170,63 @@ def test_image_message_is_base64_data_url(tmp_path: Path) -> None:
     assert base64.b64decode(data) == png.read_bytes()
 
 
-def test_model_defaults_by_role(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, log: Path) -> None:
+@pytest.fixture
+def models(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Path:
+    """Role models in the environment; returns a fake page PNG."""
     monkeypatch.setenv("EXTRACTOR_MODEL", "x/vision")
+    monkeypatch.setenv("DEV_EXTRACTOR_MODEL", "x/vision-free")
     monkeypatch.setenv("AGENT_MODEL", "x/agent")
+    monkeypatch.setattr(llm, "_final_mode", False)
     png = tmp_path / "p.png"
     png.write_bytes(b"\x89PNG fake")
-    client = FakeClient(completion(), completion())
+    return png
+
+
+def test_model_defaults_by_role_and_mode(models: Path, log: Path) -> None:
+    client = FakeClient(completion(), completion(), completion())
     llm.chat(TEXT, client=client, log_path=log)
-    llm.chat([llm.image_message(png)], client=client, log_path=log)
-    assert [r["model"] for r in client.requests] == ["x/agent", "x/vision"]
+    llm.chat([llm.image_message(models)], client=client, log_path=log)
+    llm.set_final_mode(True)
+    llm.chat([llm.image_message(models)], client=client, log_path=log)
+    assert [r["model"] for r in client.requests] == ["x/agent", "x/vision-free", "x/vision"]
+
+
+def test_low_reasoning_effort_by_default(log: Path) -> None:
+    client = FakeClient(completion(), completion())
+    llm.chat(TEXT, model="m/a", client=client, log_path=log)
+    llm.chat(TEXT, model="m/a", reasoning_effort=None, client=client, log_path=log)
+    assert client.requests[0]["extra_body"]["reasoning"] == {"effort": "low"}
+    assert "reasoning" not in client.requests[1]["extra_body"]
+
+
+def test_dev_extractor_falls_back_when_rate_limited(models: Path, log: Path) -> None:
+    limited = [status_error(openai.RateLimitError, 429, "rate limited")
+               for _ in range(llm.RATE_LIMIT_RETRIES_BEFORE_FALLBACK + 1)]
+    client = FakeClient(*limited, completion("from fallback"))
+    with pytest.warns(UserWarning, match="falling back to x/vision"):
+        r = llm.chat([llm.image_message(models)], client=client, log_path=log)
+    assert r.text == "from fallback"
+    assert [q["model"] for q in client.requests][-2:] == ["x/vision-free", "x/vision"]
+    lines = log_lines(log)
+    assert lines[0]["status"] == "rate_limited_fallback" and lines[0]["fallback_to"] == "x/vision"
+    assert lines[1]["fallback_from"] == "x/vision-free" and lines[1]["status"] == "ok"
+
+
+def test_final_mode_has_no_fallback(models: Path, log: Path) -> None:
+    llm.set_final_mode(True)
+    client = FakeClient(*[status_error(openai.RateLimitError, 429, "rate limited")
+                          for _ in range(3)])
+    with pytest.raises(llm.LLMError):
+        llm.chat([llm.image_message(models)], max_retries=2, client=client, log_path=log)
+    assert {q["model"] for q in client.requests} == {"x/vision"}
+
+
+def test_print_balance_reads_key_endpoint(monkeypatch: pytest.MonkeyPatch, capsys) -> None:
+    monkeypatch.setattr(llm, "key_balance", lambda: {
+        "limit": 25.0, "used": 0.56, "remaining": 24.44, "free_requests_remaining": 994})
+    llm.print_balance()
+    out = capsys.readouterr().out
+    assert "$24.44 left of $25.00" in out and "994" in out
 
 
 def test_placeholder_model_is_a_config_error(monkeypatch: pytest.MonkeyPatch) -> None:

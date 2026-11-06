@@ -3,10 +3,19 @@ Thin LLM client for OpenRouter, using the openai Python SDK.
 
 Every model call in the project goes through `chat()`, which
   - picks the model for the role, from .env, unless one is passed:
-      EXTRACTOR_MODEL  reads page images (must accept image input)
-      AGENT_MODEL      runs the tool loop (must support tool calling)
-    With model=None, a call that contains an image uses EXTRACTOR_MODEL and
-    any other call uses AGENT_MODEL;
+      DEV_EXTRACTOR_MODEL  reads page images during development (default)
+      EXTRACTOR_MODEL      reads page images in the final evaluation only
+      AGENT_MODEL          runs the tool loop (must support tool calling)
+      LABEL_CHECK_MODEL    Reader B of the double-read labels (scripts only)
+    With model=None, a call that contains an image uses the extractor for
+    the current mode (development unless set_final_mode(True), which
+    scripts do for --final) and any other call uses AGENT_MODEL;
+  - in development, falls back from DEV_EXTRACTOR_MODEL (a free,
+    rate-limited model) to EXTRACTOR_MODEL when it keeps answering 429,
+    and logs the switch;
+  - asks for low reasoning effort by default, to keep the $25 key limit
+    for output tokens that matter (OpenRouter ignores it for models that
+    don't reason);
   - retries 429 and 5xx errors with exponential backoff (honouring
     Retry-After), and also OpenRouter errors returned inside a 200 body;
   - turns "this model can't do tools / images" errors into a
@@ -18,8 +27,12 @@ Every model call in the project goes through `chat()`, which
 `image_message(png)` builds a user message with a page image as a base64
 data URL, the format OpenRouter accepts for image input.
 
+`print_balance()` prints what is left of the key's spending limit; every
+script that makes paid calls calls it first.
+
 Configuration (.env, see .env.example): OPENROUTER_API_KEY,
-EXTRACTOR_MODEL, AGENT_MODEL, and optionally PVT_RUN_ID to name a run.
+DEV_EXTRACTOR_MODEL, EXTRACTOR_MODEL, AGENT_MODEL, LABEL_CHECK_MODEL, and
+optionally PVT_RUN_ID to name a run.
 """
 
 from __future__ import annotations
@@ -52,6 +65,11 @@ RETRYABLE_STATUS = {408, 429, 500, 502, 503, 504}
 MAX_RETRIES = 5  # retries after the first attempt
 BACKOFF_BASE_S = 2.0
 BACKOFF_MAX_S = 60.0
+# Free models have tight per-minute and per-day limits. After this many
+# 429 retries the development extractor gives up and falls back, rather
+# than spending minutes in backoff.
+RATE_LIMIT_RETRIES_BEFORE_FALLBACK = 2
+DEFAULT_REASONING_EFFORT = "low"
 
 # --------------------------------------------------------------------------
 # Errors
@@ -120,6 +138,7 @@ _run_id = os.getenv("PVT_RUN_ID") or (
 
 
 def run_id() -> str:
+    """The id that groups this process's calls in the log."""
     return _run_id
 
 
@@ -127,6 +146,64 @@ def set_run_id(value: str) -> None:
     """Name the current run, e.g. "baseline-direct-dev"."""
     global _run_id
     _run_id = value
+
+
+# Development vs final evaluation. Only the final evaluation may spend
+# money on EXTRACTOR_MODEL by default; development uses the free model.
+_final_mode = False
+
+
+def set_final_mode(final: bool) -> None:
+    """Use EXTRACTOR_MODEL (True, for --final) or DEV_EXTRACTOR_MODEL (False)."""
+    global _final_mode
+    _final_mode = final
+
+
+def is_final_mode() -> bool:
+    """True after set_final_mode(True)."""
+    return _final_mode
+
+
+def extractor_model() -> str:
+    """The image-reading model for the current mode."""
+    return env("EXTRACTOR_MODEL") if _final_mode else env("DEV_EXTRACTOR_MODEL")
+
+
+# --------------------------------------------------------------------------
+# Key balance (free endpoint, no tokens)
+# --------------------------------------------------------------------------
+
+
+def key_balance() -> dict[str, Any]:
+    """The key's spending limit and usage, from OpenRouter's /key endpoint.
+
+    Returns {"limit", "used", "remaining", "free_requests_remaining"} in
+    USD (limit and remaining are None for a key without a limit).
+    """
+    resp = requests.get(f"{OPENROUTER_BASE_URL}/key", timeout=30,
+                        headers={"Authorization": f"Bearer {env('OPENROUTER_API_KEY')}"})
+    resp.raise_for_status()
+    data = resp.json().get("data", {})
+    free = data.get("free_model_daily_requests") or {}
+    return {"limit": data.get("limit"), "used": data.get("usage"),
+            "remaining": data.get("limit_remaining"),
+            "free_requests_remaining": free.get("remaining")}
+
+
+def print_balance() -> None:
+    """Print the remaining balance; never fails the calling script."""
+    try:
+        b = key_balance()
+    except (requests.RequestException, LLMConfigError, ValueError) as exc:
+        print(f"OpenRouter balance: unavailable ({exc})")
+        return
+    if b["remaining"] is None:
+        print(f"OpenRouter balance: no key limit; ${b['used']:.2f} used")
+    else:
+        print(f"OpenRouter balance: ${b['remaining']:.2f} left of ${b['limit']:.2f} "
+              f"(${b['used']:.2f} used)")
+    if b["free_requests_remaining"] is not None:
+        print(f"  free-model requests left today: {b['free_requests_remaining']}")
 
 
 # --------------------------------------------------------------------------
@@ -223,19 +300,28 @@ def chat(
     *,
     max_tokens: int | None = None,
     tool_choice: str | dict[str, Any] | None = None,
+    reasoning_effort: str | None = DEFAULT_REASONING_EFFORT,
+    fallback_model: str | None = None,
     max_retries: int = MAX_RETRIES,
     client: Any = None,
     log_path: Path | None = None,
+    _fallback_from: str | None = None,
 ) -> ChatResult:
     """Send a chat completion request through OpenRouter.
 
     Args:
         messages: OpenAI-format messages (use image_message() for pages).
         tools: OpenAI-format tool definitions, or None.
-        model: OpenRouter model id; None picks EXTRACTOR_MODEL for calls
-            with images, else AGENT_MODEL.
+        model: OpenRouter model id; None picks the extractor for the
+            current mode for calls with images, else AGENT_MODEL. In
+            development mode a None model also sets fallback_model to
+            EXTRACTOR_MODEL.
         temperature: 0 by default, for repeatable extraction.
         max_tokens, tool_choice: passed through when given.
+        reasoning_effort: "low" by default; None leaves it to the model.
+        fallback_model: model to switch to when this one keeps answering
+            429 (after RATE_LIMIT_RETRIES_BEFORE_FALLBACK retries). The
+            switch is logged and warned about.
         max_retries: retries for 429/5xx before giving up.
         client, log_path: for tests; default to the shared client and
             runs/llm_calls.jsonl.
@@ -249,15 +335,25 @@ def chat(
     """
     n_images = _count_images(messages)
     if model is None:
-        model = env("EXTRACTOR_MODEL") if n_images else env("AGENT_MODEL")
+        if n_images:
+            model = extractor_model()
+            if not _final_mode and fallback_model is None:
+                fallback_model = env("EXTRACTOR_MODEL")
+        else:
+            model = env("AGENT_MODEL")
+    if fallback_model == model:
+        fallback_model = None
     client = client or get_client()
 
+    # Ask OpenRouter to include token counts and cost in `usage`.
+    extra_body: dict[str, Any] = {"usage": {"include": True}}
+    if reasoning_effort is not None:
+        extra_body["reasoning"] = {"effort": reasoning_effort}
     request: dict[str, Any] = {
         "model": model,
         "messages": messages,
         "temperature": temperature,
-        # Ask OpenRouter to include token counts and cost in `usage`.
-        "extra_body": {"usage": {"include": True}},
+        "extra_body": extra_body,
     }
     if tools:
         request["tools"] = tools
@@ -270,7 +366,21 @@ def chat(
     log = {"run_id": run_id(), "call_id": call_id, "model": model,
            "n_messages": len(messages), "n_images": n_images,
            "n_tools": len(tools or [])}
+    if _fallback_from:
+        log["fallback_from"] = _fallback_from
     start = time.monotonic()
+
+    def fall_back(exc: Exception, attempt: int) -> ChatResult:
+        # The free development model is rate-limited: record that, then
+        # repeat the same request on the fallback model.
+        _write_log(log | _failure(exc, attempt, start) | {
+            "status": "rate_limited_fallback", "fallback_to": fallback_model}, log_path)
+        warnings.warn(f"{model} is rate-limited; falling back to {fallback_model}",
+                      stacklevel=3)
+        return chat(messages, tools, fallback_model, temperature, max_tokens=max_tokens,
+                    tool_choice=tool_choice, reasoning_effort=reasoning_effort,
+                    max_retries=max_retries, client=client, log_path=log_path,
+                    _fallback_from=model)
 
     for attempt in range(max_retries + 1):
         try:
@@ -278,12 +388,18 @@ def chat(
             _raise_for_body_error(response, model, bool(tools), n_images > 0)
             result = _parse(response, model)
         except _Retryable as exc:
+            if (fallback_model and exc.status == 429
+                    and attempt >= RATE_LIMIT_RETRIES_BEFORE_FALLBACK):
+                return fall_back(exc, attempt)
             if attempt < max_retries:
                 time.sleep(_backoff(attempt, exc.retry_after))
                 continue
             _write_log(log | _failure(exc, attempt, start), log_path)
             raise LLMError(f"{model}: gave up after {attempt + 1} attempts: {exc}") from exc
         except openai.APIStatusError as exc:
+            if (fallback_model and exc.status_code == 429
+                    and attempt >= RATE_LIMIT_RETRIES_BEFORE_FALLBACK):
+                return fall_back(exc, attempt)
             if exc.status_code in RETRYABLE_STATUS and attempt < max_retries:
                 time.sleep(_backoff(attempt, _retry_after(exc)))
                 continue
@@ -331,9 +447,11 @@ class _Retryable(Exception):
     """An error OpenRouter returned inside an HTTP 200 body that is worth
     retrying (it does this when an upstream provider fails mid-request)."""
 
-    def __init__(self, message: str, retry_after: float | None = None) -> None:
+    def __init__(self, message: str, retry_after: float | None = None,
+                 status: int | None = None) -> None:
         super().__init__(message)
         self.retry_after = retry_after
+        self.status = status
 
 
 def _raise_for_body_error(response: Any, model: str, has_tools: bool, has_images: bool) -> None:
@@ -346,7 +464,7 @@ def _raise_for_body_error(response: Any, model: str, has_tools: bool, has_images
     message = error.get("message", str(error)) if isinstance(error, dict) else str(error)
     code = error.get("code") if isinstance(error, dict) else None
     if isinstance(code, int) and code in RETRYABLE_STATUS:
-        raise _Retryable(f"{model}: provider error {code}: {message}")
+        raise _Retryable(f"{model}: provider error {code}: {message}", status=code)
     raise _capability_error(message, model, has_tools, has_images) or LLMError(
         f"{model}: provider error {code}: {message}")
 
