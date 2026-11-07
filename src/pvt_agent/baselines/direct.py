@@ -1,5 +1,6 @@
 """
-Baseline 1: direct LLM extraction from the report's OCR text.
+Baseline 1: direct LLM extraction from the report's OCR text, named
+"direct (OCR text only)" in all output (NAME).
 
     python -m pvt_agent.baselines.direct --report 34/10-7 [--final]
 
@@ -21,7 +22,10 @@ Values are recorded with extraction_method "ocr_text": the model saw only
 the text layer.
 
 Output: runs/direct-<timestamp>/record.json, summary.json (calls, tokens,
-cost) and score.json when the report has final labels.
+cost, truncated_chunks: calls cut off at the token cap) and score.json when
+the report has final labels; score.json also scores the labels on the
+completed chunks only ("completed_chunks"), so recall can be read both
+overall and where the model gave an answer.
 """
 
 from __future__ import annotations
@@ -31,6 +35,7 @@ from pvt_agent.baselines.common import MULTI_PAGE_NOTE, BaselineRun, CallLog, cl
 from pvt_agent.schema import ExtractionMethod, PVTValue
 
 CHUNK_PAGES = 4  # pages per call; fixed, see the module docstring
+NAME = "direct (OCR text only)"
 
 TEXT_ONLY_NOTE = """\
 There is no page image in this request: the OCR text below is all you
@@ -46,7 +51,7 @@ def chunks(n_pages: int, size: int = CHUNK_PAGES) -> list[list[int]]:
 
 def run_direct(report_id: str, store) -> list[PVTValue]:
     """Extract every value of a report from its OCR text; see the module docstring."""
-    run = BaselineRun("direct", report_id)
+    run = BaselineRun("direct", report_id, name=NAME)
     texts = store.texts(report_id)
     log = CallLog()
     values: list[PVTValue] = []
@@ -57,13 +62,18 @@ def run_direct(report_id: str, store) -> list[PVTValue]:
         prompt = f"{EXTRACTION_PROMPT}\n{MULTI_PAGE_NOTE}\n{TEXT_ONLY_NOTE}\n{body}"
         dropped += merge(values, extract([{"role": "user", "content": prompt}], report_id, pages,
                                          ExtractionMethod.OCR_TEXT, log))
+    done = [c for c in log.calls if not c["error"]]
     run.finish(values, log, {"chunks": len(groups), "chunk_pages": CHUNK_PAGES,
-                             "duplicates_dropped": dropped})
+                             "truncated_chunks": sum(c["finish_reason"] == "length"
+                                                     for c in log.calls),
+                             "completed_chunks": len(done), "duplicates_dropped": dropped},
+               completed_pages=[p for c in done for p in c["pages"]])
     return values
 
 
 def main() -> None:
-    report_id, store = cli("direct", "Direct LLM extraction baseline (OCR text, 4-page chunks).")
+    report_id, store = cli("direct", "Direct LLM extraction baseline (OCR text, 4-page chunks).",
+                           name=NAME)
     run_direct(report_id, store)
 
 

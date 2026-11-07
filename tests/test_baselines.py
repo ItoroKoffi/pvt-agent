@@ -111,6 +111,25 @@ def test_direct_merges_chunks_and_counts_values_without_a_page(store, monkeypatc
     assert len(values) == 11 and values[-1].provenance.page is None
     summary = json.loads(next(common.RUNS_DIR.glob("direct-*/summary.json")).read_text())
     assert summary["chunks"] == 2 and summary["no_valid_page"] == 1
+    assert summary["system"] == "direct (OCR text only)" and summary["truncated_chunks"] == 0
+
+
+def test_direct_reports_cut_off_chunks_and_recall_on_completed_ones(store, monkeypatch) -> None:
+    monkeypatch.setattr(store, "texts", lambda rid: PAGES * 2)  # chunks 1-4 and 5-6
+    labels = store.png.parent / "labels.json"
+    gold = common.parse_multi_page(json.dumps({"values": on_page(dl_page(), 2) + on_page(
+        dl_page(), 6)}), REPORT, [2, 6], ExtractionMethod.VISION)
+    common.ExtractionRecord(report_id=REPORT, created_by="t", values=gold).save(labels)
+    monkeypatch.setattr(common, "final_path", lambda rid: labels)
+    cut = llm.ChatResult(text="", tool_calls=[], model="m", finish_reason="length")
+    monkeypatch.setattr(llm, "chat", fake_chat([on_page(dl_page(), 2), cut], []))
+    direct.run_direct(REPORT, store)
+    run_dir = next(common.RUNS_DIR.glob("direct-*"))
+    summary = json.loads((run_dir / "summary.json").read_text())
+    assert summary["truncated_chunks"] == 1 and summary["completed_chunks"] == 1
+    s = json.loads((run_dir / "score.json").read_text())
+    assert s["completeness"] == 0.5 and s["completed_chunks"]["completeness"] == 1.0
+    assert s["completed_chunks"]["pages"] == [1, 2, 3, 4]
 
 
 def test_a_cut_off_reply_gives_no_values_and_no_retry(store, monkeypatch) -> None:

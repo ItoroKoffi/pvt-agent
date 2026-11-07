@@ -79,6 +79,7 @@ class CallLog:
             return sum(c[key] or 0 for c in self.calls)
         return {"calls": len(self.calls), "failed_calls": sum(bool(c["error"]) for c in self.calls),
                 "no_valid_page": int(total("no_valid_page")),
+                "truncated_calls": sum(c["finish_reason"] == "length" for c in self.calls),
                 "prompt_tokens": int(total("prompt_tokens")),
                 "completion_tokens": int(total("completion_tokens")),
                 "cost_usd": round(total("cost"), 6),
@@ -187,46 +188,67 @@ def _json_text(text: str) -> str:
 class BaselineRun:
     """One baseline run on one report: its folder and how it ends."""
 
-    system: str  # "direct" | "rag"
+    system: str  # "direct" | "rag": the run folder prefix
     report_id: str
+    name: str = ""  # the name in all output; defaults to `system`
     run_id: str = ""
     run_dir: Path = Path()
 
     def __post_init__(self) -> None:
+        self.name = self.name or self.system
         self.run_id = f"{self.system}-{datetime.now():%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:4]}"
         self.run_dir = RUNS_DIR / self.run_id
         self.run_dir.mkdir(parents=True, exist_ok=True)
         llm.set_run_id(self.run_id)
         llm.set_reply_log(self.run_dir / "replies.jsonl")
 
-    def finish(self, values: list[PVTValue], log: CallLog, details: dict[str, Any]) -> ExtractionRecord:
-        """Write record.json, summary.json and (if labels exist) score.json."""
+    def finish(self, values: list[PVTValue], log: CallLog, details: dict[str, Any],
+               completed_pages: list[int] | None = None) -> ExtractionRecord:
+        """Write record.json, summary.json and (if labels exist) score.json.
+
+        completed_pages: the pages of the calls that returned an answer.
+        When given, score.json also has "completed_chunks", the score
+        against the labels on those pages only, so a cut-off call doesn't
+        hide how well the completed ones read.
+        """
         info = load_splits().get(self.report_id)  # None only for test doubles
         record = ExtractionRecord(
             report_id=self.report_id, wellbore=info.wellbore if info else None,
             document_name=info.document_name if info else None,
-            created_by=f"baseline-{self.system} ({llm.extractor_model()})",
+            created_by=f"baseline {self.name} ({llm.extractor_model()})",
             notes=f"run {self.run_id}", values=values)
         record.save(self.run_dir / "record.json")
-        summary = {"run_id": self.run_id, "system": self.system, "report_id": self.report_id,
+        summary = {"run_id": self.run_id, "system": self.name, "report_id": self.report_id,
                    "values": len(values), "final_mode": llm.is_final_mode(),
                    "extractor_configured": llm.extractor_model(), **log.totals(), **details,
                    "call_log": log.calls}
         (self.run_dir / "summary.json").write_text(json.dumps(summary, indent=2))
         llm.set_reply_log(None)
-        print(f"{self.system}: {len(values)} values, {summary['calls']} calls "
-              f"({summary['failed_calls']} failed), {summary['no_valid_page']} without a valid page, "
+        print(f"{self.name}: {len(values)} values, {summary['calls']} calls "
+              f"({summary['failed_calls']} failed, {summary['truncated_calls']} cut off), "
+              f"{summary['no_valid_page']} without a valid page, "
               f"${summary['cost_usd']:.4f}, "
               f"{summary['prompt_tokens']} + {summary['completion_tokens']} tokens -> {self.run_dir}")
         labels = final_path(self.report_id)
         if labels.exists():
-            s = score(record, ExtractionRecord.load(labels))
-            (self.run_dir / "score.json").write_text(json.dumps(s.summary(), indent=2))
+            gold = ExtractionRecord.load(labels)
+            s = score(record, gold)
+            out = s.summary() | {"system": self.name}
             print(s.table())
+            if completed_pages is not None:
+                pages = set(completed_pages)
+                part = gold.model_copy(update={"values": [
+                    v for v in gold.values if v.provenance.page in pages]})
+                c = score(record, part).overall.metrics()
+                out["completed_chunks"] = {"pages": sorted(pages), **c}
+                print(f"recall: {s.overall.completeness or 0:.1%} overall, "
+                      f"{c['completeness'] or 0:.1%} on completed chunks "
+                      f"({c['gold']} of {s.overall.gold} labeled values are on them)")
+            (self.run_dir / "score.json").write_text(json.dumps(out, indent=2))
         return record
 
 
-def cli(system: str, description: str) -> tuple[str, PageStore]:
+def cli(system: str, description: str, name: str | None = None) -> tuple[str, PageStore]:
     """Parse --report / --final / --allow-test, apply the split rule and the
     mode, print the balance; returns the report_id and a PageStore."""
     p = argparse.ArgumentParser(description=description)
@@ -238,5 +260,5 @@ def cli(system: str, description: str) -> tuple[str, PageStore]:
     rid = resolve_report(args.report, args.allow_test)
     llm.set_final_mode(args.final)
     llm.print_balance()
-    print(f"baseline {system}, extractor {llm.extractor_model()}")
+    print(f"baseline {name or system}, extractor {llm.extractor_model()}")
     return rid, PageStore(allow_test=args.allow_test)
