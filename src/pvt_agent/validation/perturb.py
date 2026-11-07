@@ -17,10 +17,21 @@ indices to choose your own.
     broken_dl_trend           two adjacent DL Bo values swapped          -> R3
     dl_corrected_mixup        corrected-to-separator rows labelled DL    -> R10
     conflicting_duplicate     a second bubble point, 8% different        -> R9
+
+Single-value corruptors (VALUE_CORRUPTORS, used by eval.perturb_eval on
+the extractor's candidates as they come back) change one value and return
+None when the value has nothing for them to change:
+
+    decimal_shift             the number x10 or /10
+    digit_swap                two adjacent, different digits swapped (0.767 -> 0.776)
+    unit_swap                 the unit of another property read on the same page
+    gauge_absolute_mixup      psig <-> psia (barg <-> bara) on the value or its row pressure
+    dl_corrected_mixup        DL <-> CORRECTED_TO_SEPARATOR
 """
 
 from __future__ import annotations
 
+import random
 from collections.abc import Callable
 from dataclasses import dataclass
 
@@ -167,6 +178,84 @@ def conflicting_duplicate(record: ExtractionRecord, i: int | None = None, rel_ch
     return rec, Injection("conflicting_duplicate", "R9", (i, j),
                           f"added {src.property.value} {src.value * (1 + rel_change):g} "
                           f"next to {src.value:g}")
+
+
+# -- single-value corruptors ------------------------------------------------------
+
+GAUGE_SWAP = {"psig": "psia", "psia": "psig", "barg": "bara", "bara": "barg"}
+
+
+def corrupt_decimal_shift(v: PVTValue, rng: random.Random, page_values: list[PVTValue]):
+    """The number x10 or /10 (a misplaced decimal point)."""
+    if not v.value:
+        return None
+    factor = rng.choice([10.0, 0.1])
+    return v.model_copy(update={"value": v.value * factor}), f"{v.value:g} -> {v.value * factor:g}"
+
+
+def corrupt_digit_swap(v: PVTValue, rng: random.Random, page_values: list[PVTValue]):
+    """Two adjacent, different digits of the printed number swapped."""
+    if v.value is None:
+        return None
+    text = f"{v.value:g}"
+    if "e" in text:
+        return None
+    first = next(i for i, ch in enumerate(text) if ch.isdigit())
+    # A zero swapped into the leading place (600 -> 060) is a decimal
+    # shift, which has its own corruptor; don't make one here.
+    spots = [i for i in range(len(text) - 1)
+             if text[i].isdigit() and text[i + 1].isdigit() and text[i] != text[i + 1]
+             and not (i == first and text[i + 1] == "0")]
+    if not spots:
+        return None
+    i = rng.choice(spots)
+    new = text[:i] + text[i + 1] + text[i] + text[i + 2:]
+    return v.model_copy(update={"value": float(new)}), f"{text} -> {new}"
+
+
+def corrupt_unit_swap(v: PVTValue, rng: random.Random, page_values: list[PVTValue]):
+    """The unit of another property on the same page (a column-header mix-up)."""
+    if not v.unit_as_printed:
+        return None
+    others = sorted({o.unit_as_printed for o in page_values if o.property != v.property
+                     and o.unit_as_printed and o.unit_as_printed != v.unit_as_printed})
+    if not others:
+        return None
+    unit = rng.choice(others)
+    return v.model_copy(update={"unit_as_printed": unit}), f"unit {v.unit_as_printed} -> {unit}"
+
+
+def corrupt_gauge_absolute_mixup(v: PVTValue, rng: random.Random, page_values: list[PVTValue]):
+    """psig <-> psia on the value's own unit or, failing that, its row pressure."""
+    unit = (v.unit_as_printed or "").lower()
+    if unit in GAUGE_SWAP:
+        return (v.model_copy(update={"unit_as_printed": GAUGE_SWAP[unit]}),
+                f"unit {v.unit_as_printed} -> {GAUGE_SWAP[unit]}")
+    if v.pressure and v.pressure.unit.lower() in GAUGE_SWAP:
+        new = GAUGE_SWAP[v.pressure.unit.lower()]
+        return (v.model_copy(update={"pressure": v.pressure.model_copy(update={"unit": new})}),
+                f"row pressure unit {v.pressure.unit} -> {new}")
+    return None
+
+
+def corrupt_dl_corrected_mixup(v: PVTValue, rng: random.Random, page_values: list[PVTValue]):
+    """DL <-> CORRECTED_TO_SEPARATOR (the DL table read as the corrected one, or back)."""
+    swap = {TT.DL: TT.CORRECTED_TO_SEPARATOR, TT.CORRECTED_TO_SEPARATOR: TT.DL}
+    if v.test_type not in swap:
+        return None
+    return (v.model_copy(update={"test_type": swap[v.test_type]}),
+            f"test type {v.test_type.value} -> {swap[v.test_type].value}")
+
+
+ValueCorruptor = Callable[[PVTValue, random.Random, list[PVTValue]], tuple[PVTValue, str] | None]
+
+VALUE_CORRUPTORS: dict[str, ValueCorruptor] = {
+    "decimal_shift": corrupt_decimal_shift,
+    "digit_swap": corrupt_digit_swap,
+    "unit_swap": corrupt_unit_swap,
+    "gauge_absolute_mixup": corrupt_gauge_absolute_mixup,
+    "dl_corrected_mixup": corrupt_dl_corrected_mixup,
+}
 
 
 INJECTORS: dict[str, Injector] = {

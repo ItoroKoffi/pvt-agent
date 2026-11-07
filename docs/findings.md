@@ -125,3 +125,29 @@ directly follows a "Page N" text label, with its OCR text after it, and
 a value whose reply names no valid page gets page null (scored as wrong
 provenance), never a guessed page. Each run counts these
 (`no_valid_page` in summary.json).
+
+## Error-injection evaluation: dev check
+
+`eval/perturb_eval.py`, run once on 6407/9-1 (seed 7, share 0.1, `--final`)
+only to check that it works; the numbers for the report come from the
+test set. Corrupted values are chosen by a hash of each value, so the share
+is 10% in expectation: over the 284 dev label values seeds 7-11 select
+8-14%, and on this report seed 7 corrupted 24 of 157 first-read candidates
+(15%).
+
+| System | Corrupted | Detected | Recovered | Clean values named by a check | Cost |
+|---|---|---|---|---|---|
+| Agent | 24 (20 added) | 11 of 20 | 7 of 23 | 25 of 144 | $0.026 |
+| Agent, no recovery | 24 (23 added) | 13 of 23 | 0 of 23 | 11 of 117 | $0.029 |
+| RAG record | 11 | 8 of 11 | - | 19 of 151 | $0 |
+| Direct record | 1 | 1 of 1 | - | 2 of 7 | $0 |
+
+What the run showed about the setup (not to be tuned on):
+- A psig/psia swap on a *row pressure* is caught by no rule (0 of 6 in
+  the agent run): R1's gauge check compares bubble-point anchors only.
+- DL/corrected basis swaps were caught once in 4 (R10).
+- The agent run used all 30 steps (forced submit, 26 read_page_text
+  calls). Several detected corruptions were flagged "unresolved" or left
+  as warnings instead of being reread: recovery here is limited by the
+  step budget as much as by detection.
+- No false fixes: the agent changed none of the correct values.

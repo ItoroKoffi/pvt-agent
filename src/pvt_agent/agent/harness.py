@@ -113,6 +113,7 @@ def run_agent(
     ask_fn: Callable[[str], str] = input,
     runs_dir: Path = RUNS_DIR,
     run_id: str | None = None,
+    toolbox_factory: Callable[..., Toolbox] = Toolbox,
 ) -> RunResult:
     """Run the agent on one report and return the result.
 
@@ -125,6 +126,9 @@ def run_agent(
         chat_fn: llm.chat, or a scripted fake for tests (agent and extractor).
         ask_fn: how ask_user reaches a person in interactive mode.
         runs_dir, run_id: where the trace goes (runs/<run_id>/).
+        toolbox_factory: builds the Toolbox (same arguments); the error-
+            injection evaluation (eval.perturb_eval) passes one that
+            corrupts extractions. The agent's prompts and loop are the same.
     """
     cfg = config or RunConfig()
     run_id = run_id or f"agent-{datetime.now():%Y%m%d-%H%M%S}-{uuid.uuid4().hex[:4]}"
@@ -134,8 +138,8 @@ def run_agent(
     llm.set_reply_log(run_dir / "replies.jsonl")  # logging only: every raw model reply
 
     record = WorkingRecord(report_id, wellbore, document_name)
-    tools = Toolbox(report_id, store, record, cfg.mode, chat_fn=chat_fn, ask_fn=ask_fn,
-                    on_event=lambda kind, payload: trace.write(kind, **payload))
+    tools = toolbox_factory(report_id, store, record, cfg.mode, chat_fn=chat_fn, ask_fn=ask_fn,
+                            on_event=lambda kind, payload: trace.write(kind, **payload))
     messages: list[dict[str, Any]] = [
         {"role": "system", "content": SYSTEM_PROMPT},
         {"role": "user", "content": TASK_PROMPT.format(
