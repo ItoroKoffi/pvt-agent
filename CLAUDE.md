@@ -58,7 +58,8 @@ src/pvt_agent/
   eval/score.py           extracted record vs labels: value/unit/recall/precision/page, per property
   agent/
     state.py              WorkingRecord: values held in Python, changed only by tools, every change logged
-    tools.py              Toolbox: search, read, extract_from_page, add/update/remove, run_checks, ...
+    tools.py              Toolbox: page_index, search, read, extract_from_page, add/update/remove, run_checks, ...
+    coverage.py           page index from OCR text: headings, table pages, PVT terms (coverage before submit)
     prompts.py            system, task and extraction prompts (state the label conventions)
     harness.py            tool-calling loop: step budget, cost cap, runs/<run_id>/trace.jsonl
   run.py                  CLI: python -m pvt_agent.run --report <id> --mode eval|interactive [--final]

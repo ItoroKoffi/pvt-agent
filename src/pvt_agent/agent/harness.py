@@ -50,9 +50,10 @@ WARN_STEPS_LEFT = 3
 COMPACT_MIN_CHARS = 400  # tool results shorter than this are never summarised
 FINAL_STEPS_MESSAGE = (
     "{left} steps left. Stop extracting. In your next reply: run_checks. In the reply after "
-    "it: update_value to add 'unresolved: <why>' flags to any remaining errors, then submit, "
-    "in that one reply (tool calls in one reply run in order; edits that only change flags "
-    "need no new run_checks).")
+    "it: update_value to add 'unresolved: <why>' flags to any remaining errors, skip_page "
+    "(with the reason, e.g. 'out of steps') for each table page still to do: {todo}, then "
+    "submit, all in that one reply (tool calls in one reply run in order; flag edits and "
+    "skip_page need no new run_checks).")
 TRACE_TEXT_LIMIT = 20000  # characters of one tool result kept in the trace
 
 
@@ -194,7 +195,8 @@ def run_agent(
             break
         left = cfg.max_steps - steps
         if left == WARN_STEPS_LEFT:
-            warn = {"role": "user", "content": FINAL_STEPS_MESSAGE.format(left=left)}
+            warn = {"role": "user", "content": FINAL_STEPS_MESSAGE.format(
+                left=left, todo=tools.todo_pages() or "none")}
             messages.append(warn)
             trace.write("message", step=steps, message=warn)
 
@@ -210,6 +212,8 @@ def run_agent(
                "extractor_cost_usd": round(tools.cost, 6), "values": len(record),
                "record_changes": len(record.log), "tool_counts": tool_counts,
                "rereads": {p: n - 1 for p, n in sorted(tools.extractions.items()) if n > 1},
+               "pages_extracted": sorted(tools.extractions), "pages_skipped": tools.skipped,
+               "table_pages_todo": tools.todo_pages(),
                "compacted_chars": compacted_chars,
                "escalations": tools.escalations}
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2))

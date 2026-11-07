@@ -9,6 +9,9 @@ returns {"error": "..."} instead of raising, so the model can read the
 problem and try again.
 
 Tools:
+  page_index(only_todo)             every page's heading, table yes/no, PVT terms
+                                    and whether it was extracted or skipped
+  skip_page(page, reason)           a table page deliberately not extracted
   search_report(query, k)           BM25 page search over the OCR text
   read_page_text(page)              OCR text of one page
   extract_from_page(page, focus, target)
@@ -24,6 +27,7 @@ Tools:
   convert_units, correlation_estimate, correct_dl_to_separator
   ask_user(question)                a person (interactive) or an escalation (eval)
   submit(notes)                     end the run, after checks on the final record
+                                    and once every table page is extracted or skipped
 
 list_values is not in the original tool list: without it the model would
 have to remember ids from earlier tool results to update a value.
@@ -52,6 +56,7 @@ from dataclasses import asdict
 from typing import Any, Literal
 
 from pvt_agent import llm
+from pvt_agent.agent.coverage import PageInfo, index_pages
 from pvt_agent.agent.prompts import (
     EXTRACTION_FOCUS,
     EXTRACTION_PROMPT,
@@ -115,6 +120,8 @@ class Toolbox:
         self.added_as: dict[str, str] = {}  # candidate id -> value id it became
         self._next_candidate = 1
         self.extractions: dict[int, int] = {}  # page -> extract_from_page calls
+        self.skipped: dict[int, str] = {}  # page -> reason, from skip_page
+        self._pages: list[PageInfo] | None = None  # page_index, built on first use
         self.checked_version: int | None = None  # record version of the last run_checks
         self.flagged: set[str] = set()  # value ids named by the last run_checks
         # For is_used: the harness sets `step` before each agent call.
@@ -143,6 +150,51 @@ class Toolbox:
             return {"error": str(exc)}
 
     # -- finding ------------------------------------------------------------------
+
+    def tool_page_index(self, only_todo: bool = False) -> dict[str, Any]:
+        rows = []
+        for p in self.page_infos():
+            if not p.has_targets and not (only_todo is False and p.page in self.extractions):
+                continue
+            status = self._page_status(p.page)
+            if only_todo and status != "todo":
+                continue
+            rows.append({"page": p.page, "status": status, "terms": list(p.terms),
+                         "numbers": p.numbers, "heading": p.heading})
+        others = [p.page for p in self.page_infos() if not p.has_targets
+                  and p.page not in self.extractions]
+        out: dict[str, Any] = {"table_pages": rows, "todo": self.todo_pages()}
+        if not only_todo:
+            out["other_pages"] = (f"{len(others)} pages without a PVT table in their OCR text "
+                                  f"(prose, plots, blank): {others}")
+        return out
+
+    def tool_skip_page(self, page: int, reason: str) -> dict[str, Any]:
+        page = int(page)
+        if not reason or not reason.strip():
+            return {"error": "give a reason, e.g. 'gas composition only'"}
+        if not 1 <= page <= len(self.page_infos()):
+            return {"error": f"pages are 1-{len(self.page_infos())}"}
+        self.skipped[page] = reason.strip()
+        return {"skipped": page, "todo": self.todo_pages()}
+
+    def page_infos(self) -> list[PageInfo]:
+        """The page index (agent.coverage), built once per run."""
+        if self._pages is None:
+            self._pages = index_pages(self.store.texts(self.report_id))
+        return self._pages
+
+    def todo_pages(self) -> list[int]:
+        """Table pages with PVT terms that were neither extracted nor skipped."""
+        return [p.page for p in self.page_infos()
+                if p.has_targets and self._page_status(p.page) == "todo"]
+
+    def _page_status(self, page: int) -> str:
+        if page in self.extractions:
+            return "extracted"
+        if page in self.skipped:
+            return f"skipped: {self.skipped[page]}"
+        return "todo"
 
     def tool_search_report(self, query: str, k: int = 5) -> dict[str, Any]:
         hits = self.retriever.search(self.report_id, query, k=min(int(k), 10))
@@ -359,6 +411,11 @@ class Toolbox:
         if unflagged:
             return {"error": "these errors need an 'unresolved: <why>' flag on one of their "
                              "values (update_value flags) or a fix", "errors": unflagged}
+        todo = self.todo_pages()
+        if todo:
+            return {"error": f"table pages {todo} were neither extracted nor skipped: "
+                    "extract_from_page each, or skip_page(page, reason) if it holds no target "
+                    "values (see page_index for their headings)"}
         self.submitted = True
         self.notes = notes
         return {"submitted": True, "values": len(self.record)}
@@ -396,7 +453,7 @@ class Toolbox:
                            for line in result["candidates"])
         if name == "run_checks":
             return self.checked_at > at_step
-        if name == "list_values":
+        if name in ("list_values", "page_index"):
             return age >= 2
         return False
 
@@ -444,6 +501,10 @@ class Toolbox:
             return (f"[used] run_checks (an earlier version of the record): {result['errors']} "
                     f"errors, {result['warnings']} warnings by rule {rules}; run_checks again "
                     "for current findings")
+        if name == "page_index":
+            todo = self.todo_pages()
+            return (f"[used] page_index: {len(result['table_pages'])} table pages; "
+                    f"todo now: {todo or 'none'}; call page_index again for headings")
         if name == "list_values":
             return f"[used] list_values {args or ''}: {result['count']} values; list again if needed"
         return f"[used] {name}: " + json.dumps(result, default=str)[:300]
@@ -490,6 +551,14 @@ def _fn(name: str, description: str, properties: dict[str, Any],
 _REASON = {"type": "string", "description": "why (logged with the change)"}
 
 TOOL_SPECS: list[dict[str, Any]] = [
+    _fn("page_index", "Every page that looks like a PVT table (from its OCR text): heading, "
+        "kinds of data it mentions, and status extracted / skipped / todo. Use it first to "
+        "plan, and before submit to find table pages not yet handled.",
+        {"only_todo": {"type": "boolean", "default": False,
+                       "description": "list only the pages still to do"}}),
+    _fn("skip_page", "Mark a table page as deliberately not extracted (e.g. composition, "
+        "plot, prose), with the reason. submit needs every table page extracted or skipped.",
+        {"page": {"type": "integer"}, "reason": {"type": "string"}}, ["page", "reason"]),
     _fn("search_report", "BM25 search over the report's OCR text; returns pages with snippets.",
         {"query": {"type": "string"}, "k": {"type": "integer", "default": 5}}, ["query"]),
     _fn("read_page_text", "OCR text of one page (1-based). Noisy; the image is the authority.",
@@ -536,8 +605,8 @@ TOOL_SPECS: list[dict[str, Any]] = [
          "pb_psia": {"type": "number"}}, ["bofb", "rsfb"]),
     _fn("ask_user", "Ask the engineer a short, specific question about a real ambiguity.",
         {"question": {"type": "string"}}, ["question"]),
-    _fn("submit", "Finish. Only after run_checks on the final record (flag-only edits may "
-        "follow it); every remaining error needs an 'unresolved: <why>' flag on one of its "
-        "values.",
+    _fn("submit", "Finish. Only after run_checks on the final record (flag-only edits and "
+        "skip_page may follow it); every remaining error needs an 'unresolved: <why>' flag on "
+        "one of its values, and every table page must be extracted or skipped.",
         {"notes": {"type": "string"}}),
 ]

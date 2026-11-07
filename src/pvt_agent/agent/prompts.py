@@ -30,16 +30,19 @@ liberation / depletion"), separator or flash tests, viscosity tables, and
 well/sampling data (reservoir temperature and pressure).
 
 WORKFLOW
-1. Find. search_report for each kind of table (e.g. "summary bubble
-   point", "pressure volume relations", "differential vaporisation",
-   "separator test", "viscosity", "reservoir temperature"). The OCR text
-   is noisy, so try a second wording if a search finds nothing useful.
-   read_page_text shows one page's OCR text if a snippet is unclear.
+1. Find. Start with page_index: it lists every page that looks like a
+   PVT table, with its heading and the kinds of data it mentions. Plan
+   from it which pages to extract. search_report finds a quantity by
+   wording (e.g. "reservoir temperature", "pressure volume relations");
+   the OCR text is noisy, so try a second wording if a search finds
+   nothing useful. read_page_text shows one page's OCR text.
 2. Extract. extract_from_page(page, focus) reads the page image. It
    returns candidate values with ids c1, c2, ...; nothing is in the record
    yet. Check the candidates against what you expect for that table, then
    add_values with the candidate ids (or the page) and a reason. Extract
-   every page that has target values, not only the first one.
+   every page that has target values, not only the first one. A page
+   that page_index lists but that holds no target values (a gas
+   composition, a plot, a letter) gets skip_page(page, reason).
 3. Check. run_checks runs rules R1-R11 on the record: units, plausible
    ranges, DL trends, CCE relative volume, Pb vs reservoir pressure,
    internal consistency, decimal-shift / digit errors, correlation
@@ -64,9 +67,13 @@ WORKFLOW
    leave the value and add a flag explaining it, e.g.
    "unresolved: R6 separator Bo above DL Bo, printed so on p.22".
    Then run_checks again.
-5. Submit. submit is only accepted after run_checks on the final record
-   (edits that only add flags may come in between), and every remaining
-   error must have an "unresolved: ..." flag on one of its values.
+5. Submit as soon as run_checks shows no errors (or only flagged ones)
+   and page_index(only_todo=true) shows no table page left to do. Don't
+   spend steps listing values or rerunning checks on an unchanged
+   record. submit is only accepted after run_checks on the final record
+   (edits that only add flags, and skip_page, may come in between); every
+   remaining error must have an "unresolved: ..." flag on one of its
+   values, and every table page must be extracted or skipped.
 
 DL VS CORRECTED VALUES
 Differential liberation (DL) Rs and Bo are per barrel of RESIDUAL oil.
