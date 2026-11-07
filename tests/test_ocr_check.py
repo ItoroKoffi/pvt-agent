@@ -107,3 +107,13 @@ def test_r11_needs_ocr_and_vision_readings(record) -> None:
     findings = run_checks(record, manual_only, rules=[r11_ocr_cross_check],
                           ocr=lambda page: "").results
     assert findings == []
+
+
+def test_a_value_without_a_page_is_not_cross_checked(record) -> None:
+    # Baseline output may have page None (schema.Provenance); there is no
+    # OCR text to compare it with, and the other pages are checked as usual.
+    rec = record.model_copy(deep=True)
+    rec.values[0].provenance.page = None
+    assert r11(rec, ocr_of(record)) == []
+    rec.values[1] = rec.values[1].model_copy(update={"value": rec.values[1].value + 1})
+    assert [f.values for f in r11(rec, ocr_of(record))] == [(1,)]

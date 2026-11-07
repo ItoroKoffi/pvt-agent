@@ -93,6 +93,12 @@ Only baseline output uses it; the agent always sets a page, and
 `scripts/check_labels.py` now refuses a label value without one. The
 scorer counts a null page as wrong provenance (it is in no gold page set).
 
+**2026-11-07: R11 skips values without a page (crash fix).** With
+`Provenance.page` nullable, R11 crashed on a baseline record holding such
+a value (it sorts values by page). It now leaves those values out: there
+is no page text to compare them with. Agent records always have pages, so
+R11 gives the same results on them as before; no threshold changed.
+
 ## Baseline changes (after the first dev runs)
 
 These fix how the baselines were built, not their scores. Both were found

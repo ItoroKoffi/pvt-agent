@@ -828,7 +828,9 @@ def r11_ocr_cross_check(ctx: _Ctx) -> list[CheckResult]:
 
     by_page: dict[int, list[int]] = defaultdict(list)
     for i, v in enumerate(ctx.v):
-        if v.provenance.extraction_method.value in ctx.cfg.r11_methods:
+        # A value without a page (baseline output only, schema.Provenance)
+        # has no OCR text to compare with: skipped, as R11 can't say anything.
+        if v.provenance.page is not None and v.provenance.extraction_method.value in ctx.cfg.r11_methods:
             by_page[v.provenance.page].append(i)
     out = []
     for page, idxs in sorted(by_page.items()):
