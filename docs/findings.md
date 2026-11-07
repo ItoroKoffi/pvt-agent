@@ -54,3 +54,30 @@ unchecked, the few warnings are false alarms, and the one real misread
 seen on dev passes, because the OCR made the same mistake. R11 is left
 as it is (tuning round 2). Its value on the test reports will show in the
 anomaly-detection metric.
+
+## Confirmation runs before the freeze
+
+Three eval runs per dev report, `--final` (nemotron extractor, no
+fallback), at commit 721c976. All six submitted, so the agent was frozen
+at tag `agent-freeze-v1`.
+
+| Report | Run | Steps | Submit | Value | Unit | Recall | Precision | Page | Cost |
+|---|---|---|---|---|---|---|---|---|---|
+| 34/10-7 | 1 | 30 | own | 99.2% | 100% | 96.0% | 98.4% | 100% | $0.019 |
+| 34/10-7 | 2 | 29 | own | 95.7% | 98.3% | 92.1% | 87.9% | 100% | $0.021 |
+| 34/10-7 | 3 | 30 | forced (9 warnings left) | 99.2% | 100% | 96.8% | 92.4% | 100% | $0.016 |
+| 6407/9-1 | 1 | 29 | own | 95.2% | 94.6% | 93.0% | 99.3% | 100% | $0.021 |
+| 6407/9-1 | 2 | 28 | own | 95.5% | 71.3% | 99.4% | 96.9% | 100% | $0.021 |
+| 6407/9-1 | 3 | 30 | own | 100% | 100% | 98.1% | 98.7% | 100% | $0.024 |
+
+Run-to-run spread is large for the same setup: precision on 34/10-7
+ranges from 88% to 98%, and unit accuracy on 6407/9-1 from 71% to 100%. The
+test-set comparison should be read with that spread in mind.
+
+## Bug fixes after the freeze
+
+After `agent-freeze-v1` only documented bug fixes may change the agent's
+prompts, rules, thresholds or conventions (CLAUDE.md, the freeze rule).
+Each one goes here: date, commit, what was wrong, what changed.
+
+None so far.

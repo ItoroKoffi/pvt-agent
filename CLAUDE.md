@@ -41,6 +41,16 @@ Baselines (direct LLM extraction, conventional RAG) are not built yet.
   (test) were read during data preparation to record `pvt_pages`. Don't
   tune anything on what those pages look like.
 
+## THE FREEZE RULE
+
+The agent was frozen at git tag `agent-freeze-v1`, after three
+confirmation runs per dev report that all submitted. From this tag on,
+prompts, validation rules, thresholds and labeling conventions **don't
+change**. The only exceptions are documented bug fixes, and each one is
+listed in `docs/findings.md` under "Bug fixes after the freeze". The
+baselines are built against the frozen setup: the same extractor model,
+extraction prompt and scorer.
+
 ## Layout
 
 ```
