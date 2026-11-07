@@ -350,13 +350,17 @@ def baseline_metrics(record: ExtractionRecord, corruptor: Corruptor, store: Page
 # --------------------------------------------------------------------------
 
 
-def table(metrics: dict[str, Any]) -> str:
-    """The per-type metrics as fixed-width text."""
+def table(metrics: dict[str, Any], settings: dict[str, Any]) -> str:
+    """The per-type metrics as fixed-width text, headed by the realised
+    corrupted share (the hash makes the nominal share an expectation only)."""
     def pct(x: float | None) -> str:
         return "    -" if x is None else f"{100 * x:5.0f}"
 
     head = f"{'type':<22}{'n':>4}{'added':>6}{'det':>5}{'det%':>6}{'score':>6}{'rec':>5}{'rec%':>6}"
-    rows = [head, "-" * len(head)]
+    share = settings.get("realised_share")
+    rows = [f"corrupted {settings['corrupted']} of {settings['values_offered']} values offered: "
+            f"realised share {'-' if share is None else f'{share:.1%}'} "
+            f"(nominal {settings['share']:.0%}, seed {settings['seed']})", head, "-" * len(head)]
     tot: dict[str, int] = defaultdict(int)
     for name, t in metrics["by_type"].items():
         for k in ("n", "added", "detected", "scorable", "recovered"):
@@ -433,7 +437,7 @@ def main(argv: list[str] | None = None) -> int:
            "corruptions": [asdict(c) for c in corruptor.done]}
     (run_dir / "perturb.json").write_text(json.dumps(out, indent=2))
     print(json.dumps(settings))
-    print(table(metrics))
+    print(table(metrics, settings))
     print(f"-> {run_dir / 'perturb.json'}")
     return 0
 

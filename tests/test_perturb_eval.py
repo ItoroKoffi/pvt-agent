@@ -156,3 +156,10 @@ def test_baseline_records_get_the_same_corruption_and_one_check() -> None:
     page = values(items)
     assert [agent_side.maybe_corrupt(v, page).corrupted for v in page] == \
         [v.model_dump(mode="json") for v in corrupted.values[:10]]
+
+
+def test_every_table_states_the_realised_share() -> None:
+    m = {"by_type": {}, "clean_values_added": 0, "clean_values_named_by_checks": 0}
+    text = pe.table(m, {"corrupted": 3, "values_offered": 20, "realised_share": 0.15,
+                        "share": 0.1, "seed": 7})
+    assert text.splitlines()[0].startswith("corrupted 3 of 20 values offered: realised share 15.0%")

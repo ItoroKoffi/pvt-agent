@@ -149,12 +149,12 @@ is 10% in expectation: over the 284 dev label values seeds 7-11 select
 8-14%, and on this report seed 7 corrupted 24 of 157 first-read candidates
 (15%).
 
-| System | Corrupted | Detected | Recovered | Clean values named by a check | Cost |
+| System | Corrupted (realised share) | Detected | Recovered | Clean values named by a check | Cost |
 |---|---|---|---|---|---|
-| Agent | 24 (20 added) | 11 of 20 | 7 of 23 | 25 of 144 | $0.026 |
-| Agent, no recovery | 24 (23 added) | 13 of 23 | 0 of 23 | 11 of 117 | $0.029 |
-| RAG record | 11 | 8 of 11 | - | 19 of 151 | $0 |
-| Direct record | 1 | 1 of 1 | - | 2 of 7 | $0 |
+| Agent | 24 of 157 (15.3%), 20 added | 11 of 20 | 7 of 23 | 25 of 144 | $0.026 |
+| Agent, no recovery | 24 of 141 (17.0%), 23 added | 13 of 23 | 0 of 23 | 11 of 117 | $0.029 |
+| RAG record | 11 of 69 (15.9%) | 8 of 11 | - | 19 of 151 | $0 |
+| Direct record | 1 of 8 (12.5%) | 1 of 1 | - | 2 of 7 | $0 |
 
 What the run showed about the setup (not to be tuned on):
 - A psig/psia swap on a *row pressure* is caught by no rule (0 of 6 in
