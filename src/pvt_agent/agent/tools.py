@@ -431,7 +431,7 @@ class Toolbox:
         out: dict[str, str] = {}
         for c in cids:
             v = self.candidates[c]
-            match = next((vid for vid, r in free.items() if _same_value(v, r)), None)
+            match = next((vid for vid, r in free.items() if same_value(v, r)), None)
             if match:
                 out[c] = match
                 del free[match]
@@ -658,7 +658,7 @@ def _same_row(a: PVTValue, b: PVTValue) -> bool:
     return a.pressure is None or _same_pressure(b, a.pressure.value)
 
 
-def _same_value(a: PVTValue, b: PVTValue) -> bool:
+def same_value(a: PVTValue, b: PVTValue) -> bool:
     """add_values duplicate key: property, test type, page, row pressure and
     number. Units are not compared: two readings of one page may spell the
     same printed unit differently ("PSI Gauge" / "psig")."""

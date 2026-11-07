@@ -13,6 +13,11 @@ written to runs/<run_id>/trace.jsonl, so a run can be replayed and read
 line by line. The run also saves record.json (the working record as an
 ExtractionRecord, submitted or not) and summary.json.
 
+Forced submit. If the step budget runs out before an accepted submit, the
+harness calls submit itself once; summary.json records forced_submit and
+its result, and the run counts as submitted only if that submit is
+accepted (it runs the same checks as the agent's own).
+
 Budgets. A step is one AGENT_MODEL call. The cost cap covers the agent's
 calls and the extractor calls made by extract_from_page; it is checked
 before each step, so a run can overshoot it by at most one step. With
@@ -73,7 +78,7 @@ class RunResult:
     """What run_agent returns."""
 
     run_id: str
-    status: str  # "submitted" | "step_budget" | "cost_cap"
+    status: str  # "submitted" (by the agent, or forced at the budget) | "step_budget" | "cost_cap"
     steps: int
     cost: float  # USD: agent + extractor
     record: ExtractionRecord
@@ -202,13 +207,29 @@ def run_agent(
             messages.append(warn)
             trace.write("message", step=steps, message=warn)
 
+    # The step budget ran out before the agent's own submit was accepted:
+    # submit on its behalf. submit runs the checks itself, so this succeeds
+    # only if the record would have been accepted anyway (no unflagged
+    # errors, every table page handled); summary.json says it was forced.
+    # (Confirmation run 34/10-7: the agent never called submit in its last
+    # three steps.)
+    forced: dict[str, Any] | None = None
+    if status == "step_budget":
+        forced = tools.call("submit", {"notes": "forced by the harness at the step budget"})
+        trace.write("forced_submit", step=steps, result=forced)
+        if tools.submitted:
+            status = "submitted"
+
     total = agent_cost + tools.cost
     final = record.to_record(created_by=f"pvt-agent ({cfg.model or llm.env('AGENT_MODEL')})",
                              notes=f"run {run_id}, status {status}"
                                    + (f"; agent notes: {tools.notes}" if tools.notes else ""))
     final.save(run_dir / "record.json")
     summary = {"run_id": run_id, "report_id": report_id, "status": status,
-               "submitted": status == "submitted", "hit_step_budget": status == "step_budget",
+               "submitted": status == "submitted",
+               "hit_step_budget": steps >= cfg.max_steps and forced is not None,
+               "forced_submit": forced is not None,
+               "forced_submit_result": forced,
                "steps": steps, "max_steps": cfg.max_steps,
                "cost_usd": round(total, 6), "agent_cost_usd": round(agent_cost, 6),
                "extractor_cost_usd": round(tools.cost, 6), "values": len(record),

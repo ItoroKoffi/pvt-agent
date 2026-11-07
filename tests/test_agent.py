@@ -205,6 +205,38 @@ def test_step_budget_stops_the_run(store, tmp_path) -> None:
     assert len(warned) == 1
 
 
+def test_harness_submits_when_the_budget_runs_out(store, tmp_path) -> None:
+    fake = FakeLLM([
+        [("extract_from_page", {"page": 2}), ("add_values", {"page": 2, "reason": "DL"})],
+    ], pages=[dl_page()])  # then searches until the budget is used up
+    r = run(store, fake, tmp_path, max_steps=4)
+    summary = json.loads((r.run_dir / "summary.json").read_text())
+    assert r.status == "submitted" and summary["submitted"] is True
+    assert summary["forced_submit"] is True and summary["forced_submit_result"]["submitted"]
+    assert summary["hit_step_budget"] is True and r.steps == 4
+    assert [e["type"] for e in trace(r)].count("forced_submit") == 1
+
+
+def test_a_forced_submit_is_still_checked(store, tmp_path) -> None:
+    fake = FakeLLM([
+        [("extract_from_page", {"page": 2}), ("add_values", {"page": 2, "reason": "DL"})],
+    ], pages=[dl_page(shift_at=1000)])  # Rs 3000: an unflagged R7 error
+    r = run(store, fake, tmp_path, max_steps=4)
+    summary = json.loads((r.run_dir / "summary.json").read_text())
+    assert r.status == "step_budget" and summary["submitted"] is False
+    assert summary["forced_submit"] is True and "unresolved" in summary["forced_submit_result"]["error"]
+
+
+def test_an_own_submit_is_not_forced(store, tmp_path) -> None:
+    fake = FakeLLM([
+        [("extract_from_page", {"page": 2}), ("add_values", {"page": 2, "reason": "DL"})],
+        [("submit", {})],
+    ], pages=[dl_page()])
+    r = run(store, fake, tmp_path, max_steps=4)
+    summary = json.loads((r.run_dir / "summary.json").read_text())
+    assert summary["submitted"] is True and summary["forced_submit"] is False
+
+
 def test_final_steps_message_and_summary(store, tmp_path) -> None:
     r = run(store, FakeLLM([]), tmp_path, max_steps=5)
     warn = next(e["message"]["content"] for e in trace(r) if e["type"] == "message"
