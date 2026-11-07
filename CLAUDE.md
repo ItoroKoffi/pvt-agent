@@ -22,8 +22,9 @@ The approved proposal is `Itoro_Koffi_Proposal_CSC_7700.pdf`. It planned to
 use Volve and NLOG reports; the data source is now Sodir FactPages.
 
 Status: the data pipeline, the core package scaffold, the validation
-layer, the dev labels (double read), the scorer and the agent are built.
-Baselines (direct LLM extraction, conventional RAG) are not built yet.
+layer, the dev labels (double read), the scorer, the agent (frozen at
+`agent-freeze-v1`) and the two baselines (direct LLM extraction,
+conventional RAG) are built. The final test-set evaluation has not run yet.
 
 ## THE SPLIT RULE (read this first)
 
@@ -66,6 +67,10 @@ src/pvt_agent/
   labeling.py             double-read labels: Reader B prompt, compare, review sheet, finalize
   label_conventions.py    Itoro's labeling conventions -> pre-filled review answers
   eval/score.py           extracted record vs labels: value/unit/recall/precision/page, per property
+  baselines/
+    common.py             shared extractor call, multi-page replies, run folder, summary, CLI
+    direct.py             direct LLM extraction: all OCR text in one call (chunked if too long)
+    rag.py                conventional RAG: BM25 top-k pages per property group, images + OCR
   agent/
     state.py              WorkingRecord: values held in Python, changed only by tools, every change logged
     tools.py              Toolbox: page_index, search, read, extract_from_page, add/update/remove, run_checks, ...
@@ -110,6 +115,8 @@ source .venv/bin/activate          # Python 3.13 venv; package installed editabl
 pytest                             # all tests
 python scripts/llm_smoke_test.py   # needs .env with key and both models
 python -m pvt_agent.run --report 34/10-7 --mode eval   # one agent run on a dev report
+python -m pvt_agent.baselines.direct --report 34/10-7 --final   # direct-extraction baseline
+python -m pvt_agent.baselines.rag --report 34/10-7 --final      # conventional RAG baseline
 ```
 
 ## Conventions

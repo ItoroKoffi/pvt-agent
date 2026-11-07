@@ -1,0 +1,117 @@
+"""The two baselines with a scripted fake extractor: no network, no report data."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+from test_agent import dl_page, value
+
+from pvt_agent import llm
+from pvt_agent.baselines import common, direct, rag
+from pvt_agent.schema import ExtractionMethod
+
+REPORT = "FAKE_REPORT"
+PAGES = ["SUMMARY bubble point pressure 2500 psig reservoir temperature 200 F",
+         "DIFFERENTIAL LIBERATION solution gas oil ratio relative oil volume " + "1 2 3 " * 10,
+         "OIL VISCOSITY centipoise pressure"]
+
+
+class Store:
+    def __init__(self, png: Path) -> None:
+        self.png = png
+
+    def texts(self, report_id: str) -> list[str]:
+        return PAGES
+
+    def text(self, report_id: str, page: int) -> str:
+        return PAGES[page - 1]
+
+    def page_count(self, report_id: str) -> int:
+        return len(PAGES)
+
+    def image_path(self, report_id: str, page: int) -> Path:
+        return self.png
+
+
+@pytest.fixture
+def store(tmp_path: Path, monkeypatch) -> Store:
+    monkeypatch.setattr(common, "RUNS_DIR", tmp_path / "runs")
+    monkeypatch.setenv("DEV_EXTRACTOR_MODEL", "fake/extractor")
+    png = tmp_path / "p.png"
+    png.write_bytes(b"\x89PNG\r\n\x1a\n")
+    return Store(png)
+
+
+def fake_chat(replies: list, seen: list):
+    """llm.chat stand-in: records each request, returns the next reply
+    (a list of value dicts, or a ChatResult as is)."""
+    def chat(messages, model=None, **kw) -> llm.ChatResult:
+        seen.append({"messages": messages, "model": model, **kw})
+        reply = replies.pop(0)
+        if isinstance(reply, llm.ChatResult):
+            return reply
+        return llm.ChatResult(text=json.dumps({"values": reply}), tool_calls=[], model=model,
+                              finish_reason="stop", cost=0.001, prompt_tokens=100,
+                              completion_tokens=50)
+    return chat
+
+
+def on_page(values: list[dict], page: int) -> list[dict]:
+    return [v | {"page": page} for v in values]
+
+
+def test_chunks_split_only_when_the_text_is_too_long() -> None:
+    assert direct.chunks(["a" * 10] * 5) == [[1, 2, 3, 4, 5]]
+    assert direct.chunks(["a" * 50] * 5, max_chars=150) == [[1, 2], [3, 4], [5]]
+
+
+def test_multi_page_reply_keeps_each_value_on_its_page() -> None:
+    items = on_page([value("solution_gor", 600, "scf/bbl", "DL", 2, 2500)], 2) + [
+        value("reservoir_temperature", 200, "°F", "UNKNOWN", 1) | {"page": 99}]
+    vals = common.parse_multi_page(json.dumps({"values": items}), REPORT, [1, 2],
+                                   ExtractionMethod.OCR_TEXT)
+    assert [v.provenance.page for v in vals] == [2, 1]  # page 99 is not in the call: first page
+    assert {v.provenance.extraction_method for v in vals} == {ExtractionMethod.OCR_TEXT}
+
+
+def test_direct_sends_all_pages_in_one_text_call(store, monkeypatch) -> None:
+    seen: list = []
+    monkeypatch.setattr(llm, "chat", fake_chat([on_page(dl_page(), 2)], seen))
+    values = direct.run_direct(REPORT, store)
+    assert len(seen) == 1 and len(values) == 10
+    prompt = seen[0]["messages"][0]["content"]
+    assert isinstance(prompt, str)  # text only, no image
+    assert all(f"=== PAGE {p} ===" in prompt for p in (1, 2, 3))
+    assert seen[0]["model"] == "fake/extractor" and seen[0]["max_tokens"] == 40_000
+    run_dir = next((common.RUNS_DIR).glob("direct-*"))
+    summary = json.loads((run_dir / "summary.json").read_text())
+    assert summary["calls"] == 1 and summary["cost_usd"] == 0.001 and summary["values"] == 10
+    assert (run_dir / "record.json").exists()
+
+
+def test_a_cut_off_reply_gives_no_values_and_no_retry(store, monkeypatch) -> None:
+    seen: list = []
+    cut = llm.ChatResult(text="", tool_calls=[], model="m", finish_reason="length")
+    monkeypatch.setattr(llm, "chat", fake_chat([cut], seen))
+    assert direct.run_direct(REPORT, store) == [] and len(seen) == 1
+    summary = json.loads(next(common.RUNS_DIR.glob("direct-*/summary.json")).read_text())
+    assert summary["failed_calls"] == 1
+
+
+def test_rag_merges_groups_and_drops_repeats(store, monkeypatch) -> None:
+    monkeypatch.setattr(rag, "QUERIES", {"DL": "differential liberation", "again": "solution gas"})
+    # Two groups retrieve the DL page and read the same 10 values; the
+    # second call also repeats one number twice in one row (kept).
+    twice = [value("solution_gor", 197, None, "SEPARATOR", 2, 0, "per sep bbl"),
+             value("solution_gor", 197, None, "SEPARATOR", 2, 0, "per STB")]
+    seen: list = []
+    monkeypatch.setattr(llm, "chat", fake_chat([on_page(dl_page(), 2),
+                                                on_page(dl_page() + twice, 2)], seen))
+    merged = rag.run_rag(REPORT, store)
+    assert len(seen) == 2 and len(merged) == 12
+    content = seen[0]["messages"][0]["content"]
+    assert any(part.get("type") == "image_url" for part in content)
+    summary = json.loads(next(common.RUNS_DIR.glob("rag-*/summary.json")).read_text())
+    assert summary["retrieved_pages"]["DL"][0] == 2
