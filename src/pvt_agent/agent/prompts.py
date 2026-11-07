@@ -107,11 +107,14 @@ LABEL CONVENTIONS (the record must follow them)
   UNKNOWN.
 - A wireline formation-tester sample (RFT, MDT, FMT) is not a DST: its
   values take the test run on it in the lab (FLASH, CCE, ...), and a
-  saturation pressure checked at ambient temperature is UNKNOWN.
+  lab saturation pressure checked at ambient temperature is UNKNOWN. A
+  value the page calls a field (wellsite) measurement stays DST, also
+  when printed in an ambient-temperature table.
 - Separator tests: a stage's GOR and gas gravity carry that stage's
   pressure and temperature (the stock-tank stage at 0 too); stock-tank
   gravity and the test's Bo (Bofb) carry the FIRST-stage pressure, even
-  when printed in the stock-tank row.
+  when printed in the stock-tank row. Exception: a row marked as a single
+  flash (often with a footnote mark) is FLASH, not SEPARATOR.
 - relative_volume is CCE only. DL "relative total volume" is not a target.
 - The separator "volume factor" (separator oil per STB) is not oil_fvf.
 - A footnote that restates a measured bubble point is not a new value.
@@ -202,8 +205,9 @@ Rules:
   bottom-hole temperature, not from a table title such as "AT 72.8 C".
 - Separator tests: every value carries a stage pressure and temperature.
   Each stage's GOR and gas gravity: that stage's row (the stock-tank
-  stage, at 0 psig or 0 bar, is a stage too; a row marked as a single
-  flash is FLASH, see above). Stock-tank gravity and the test's Bo
+  stage, at 0 psig or 0 bar, is a stage too). Exception: a row marked as
+  coming from a single flash (often with a footnote mark such as "0*")
+  is FLASH, not SEPARATOR, with its own pressure and temperature. Stock-tank gravity and the test's Bo
   (Bofb) are results of the whole test: give them the FIRST-stage
   pressure (the pressure the test is named by) and that stage's
   temperature, even when they are printed in the stock-tank row. The
@@ -216,8 +220,10 @@ Rules:
   is test_type CCE. Only a summary line that names no test is UNKNOWN.
 - Wireline formation-tester samples (RFT, MDT, FMT chambers) are not DST.
   Their values take the lab test run on them (a flash of the chamber
-  fluid is FLASH); a saturation pressure checked at ambient temperature
-  is UNKNOWN, like any ambient check. DST is only a field measurement.
+  fluid is FLASH); a lab saturation pressure checked at ambient
+  temperature is UNKNOWN, like any ambient check. DST is only a field
+  measurement, and a value the page calls a field (wellsite) value stays
+  DST even when it is printed in an ambient-temperature table.
 - Compressibility over an interval: the interval in "basis", its upper
   pressure in "pressure".
 - Leave out: compositions, molecular weights, Y-function, DL relative

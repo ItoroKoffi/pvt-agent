@@ -130,7 +130,9 @@ FLASH, and a saturation pressure checked at ambient temperature is
 UNKNOWN, like any ambient-temperature check (6407/9-1 p.5, "summation of
 data from RFT chamber": the < 700 psig bubble point at 60 °F is UNKNOWN,
 the flash values are FLASH). DST is only for a measurement made in the
-field. Written down 2026-11-06 (agent tuning round 2).
+field. A value the report calls a field (wellsite) value stays DST even
+when it is printed in an ambient-temperature table (34/10-7 p.6: field
+203 Barg is DST, lab 207 Barg is UNKNOWN). Written down 2026-11-06 (agent tuning round 2).
 
 ## How the code applies them
 
