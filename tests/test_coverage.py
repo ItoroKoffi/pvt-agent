@@ -11,9 +11,10 @@ from pathlib import Path
 
 import pytest
 
+from pvt_agent import llm
 from pvt_agent.agent.coverage import TABLE_MIN_NUMBERS, index_pages
 from pvt_agent.agent.state import WorkingRecord
-from pvt_agent.agent.tools import Toolbox
+from pvt_agent.agent.tools import MAX_EXTRACTOR_TOKENS, Toolbox
 from test_agent import FakeLLM, dl_page, value
 
 LETTERHEAD = "CORE TESTING LABS\nReservoir Fluid Division\n"
@@ -90,7 +91,7 @@ def test_submit_needs_every_table_page_extracted_or_skipped(toolbox) -> None:
     assert "error" in tb.call("skip_page", {"page": 2, "reason": " "})
     assert tb.call("skip_page", {"page": 2, "reason": "checked: duplicate of p.1"})["todo"] == []
     assert tb.call("page_index", {"only_todo": True})["table_pages"] == []
-    assert tb.call("submit", {}) == {"submitted": True, "values": 1}  # skip_page needs no recheck
+    assert tb.call("submit", {})["submitted"] is True
 
 
 # -- re-extraction and duplicates ---------------------------------------------------------
@@ -163,3 +164,40 @@ def test_page_text_reads_are_capped_until_the_page_is_extracted(toolbox) -> None
     tb.call("extract_from_page", {"page": 2})
     assert "text" in tb.call("read_page_text", {"page": 2})  # allowed again after extraction
     assert tb.pending_by_page() == {2: 10}
+
+
+def test_a_cut_off_extraction_fails_and_may_be_retried_once(toolbox, tmp_path) -> None:
+    calls = []
+
+    def runaway(messages, model=None, **kw) -> llm.ChatResult:
+        calls.append(kw)
+        return llm.ChatResult(text="", tool_calls=[], model="m", finish_reason="length")
+    tb = toolbox()
+    tb.chat_fn = runaway
+    first = tb.call("extract_from_page", {"page": 2})
+    assert "retry this page once" in first["error"] and 2 not in tb.extractions
+    assert calls[0]["max_tokens"] == MAX_EXTRACTOR_TOKENS
+    assert "skip_page(2" in tb.call("extract_from_page", {"page": 2})["error"]
+    assert "already failed 2 times" in tb.call("extract_from_page", {"page": 2})["error"]
+    assert len(calls) == 2 and tb.todo_pages() == [2]  # a failed page is still to do
+
+
+def test_an_llm_error_is_a_failed_extraction(toolbox) -> None:
+    def rate_limited(messages, model=None, **kw) -> llm.ChatResult:
+        raise llm.LLMError("m: gave up after 6 attempts: 429")
+    tb = toolbox()
+    tb.chat_fn = rate_limited
+    assert "extractor call failed" in tb.call("extract_from_page", {"page": 2})["error"]
+
+
+def test_listing_an_unchanged_record_again_is_short(toolbox) -> None:
+    tb = toolbox(pages=[dl_page()])
+    tb.call("extract_from_page", {"page": 2})
+    tb.call("add_values", {"page": 2, "reason": "DL"})
+    tb.step = 5
+    assert tb.call("list_values", {"page": 2})["count"] == 10
+    tb.step = 6
+    assert "no changes since step 5" in tb.call("list_values", {"page": 2})["unchanged"]
+    assert tb.call("list_values", {})["count"] == 10  # other arguments: a new listing
+    tb.call("update_value", {"value_id": "v1", "changes": {"value": 601}, "reason": "x"})
+    assert tb.call("list_values", {"page": 2})["count"] == 10  # the record changed

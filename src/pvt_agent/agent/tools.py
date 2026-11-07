@@ -27,7 +27,7 @@ Tools:
   run_checks()                      R1-R11, findings by value id
   convert_units, correlation_estimate, correct_dl_to_separator
   ask_user(question)                a person (interactive) or an escalation (eval)
-  submit(notes)                     end the run, after checks on the final record
+  submit(notes)                     end the run; it runs the checks itself (no unflagged errors)
                                     and once every table page is extracted or skipped
 
 list_values is not in the original tool list: without it the model would
@@ -51,6 +51,11 @@ add_values skips a candidate that repeats a value already in the record.
 by page, and 89 remove_value calls followed. Replacing every pending
 candidate instead lost 25 values on 34/10-7, when a focused reread of the
 viscosity column replaced the full reading of the DL table.)
+
+Failed extractions. An extractor reply that is empty, cut off at
+MAX_EXTRACTOR_TOKENS, not JSON, or an LLM error is a failed extraction:
+it is logged, the page does not count as extracted, and the agent may
+retry it once; after a second failure it is told to skip the page.
 
 Page text. read_page_text of a page is refused after MAX_TEXT_READS reads
 since that page was last extracted (dev run 6407/9-1, round 2: 21 steps
@@ -100,6 +105,12 @@ OCR_HINT_CHARS = 4000  # extract_from_page: OCR hint sent with the image
 MAX_FINDINGS = 40  # run_checks: errors/warnings returned to the model
 MAX_REREADS = 2  # extract_from_page: rereads per page without a check naming the value
 MAX_TEXT_READS = 2  # read_page_text: reads of a page since it was last extracted
+# extract_from_page: completion-token cap per extractor call (reasoning
+# included). The largest dev call that returned an answer used 28k; calls
+# that ran on to the 131k model limit returned nothing (3 of 22 Mistral
+# calls and 1 nemotron call in tuning round 2) and cost up to $0.31 each.
+MAX_EXTRACTOR_TOKENS = 40_000
+MAX_FAILED_EXTRACTIONS = 2  # per page: a failed extraction may be retried once
 PENDING_LINES = 8  # summarize: candidates not yet added, shown in full up to this many
 OLD_AFTER_STEPS = 4  # is_used: any result this many steps old counts as used
 HEADING_CHARS = 120  # summarize: start of a page's OCR text kept as its heading
@@ -143,8 +154,9 @@ class Toolbox:
         self.extractions: dict[int, int] = {}  # page -> extract_from_page calls
         self.skipped: dict[int, str] = {}  # page -> reason, from skip_page
         self.text_reads: dict[int, int] = {}  # page -> read_page_text calls since extraction
+        self.failed: dict[int, int] = {}  # page -> failed extractions
+        self._listed: dict[tuple[Any, Any], tuple[int, int]] = {}  # list_values args -> (version, step)
         self._pages: list[PageInfo] | None = None  # page_index, built on first use
-        self.checked_version: int | None = None  # record version of the last run_checks
         self.flagged: set[str] = set()  # value ids named by the last run_checks
         # For is_used: the harness sets `step` before each agent call.
         self.step = 0
@@ -154,6 +166,7 @@ class Toolbox:
         self.escalations: list[str] = []
         self.notes: str | None = None  # from submit
         self.cost = 0.0  # extractor cost, USD (the harness adds the agent's own)
+        self.extractor_models: set[str] = set()  # model ids the extractor replies named
 
     # -- dispatch ---------------------------------------------------------------
 
@@ -252,6 +265,9 @@ class Toolbox:
             return {"error": f"p.{page} was already read once and reread {rereads - 1} times. "
                     "Another reread needs a target naming a value from the last run_checks, "
                     'e.g. target {"value_id": "v12"}; otherwise flag the doubt and move on.'}
+        if self.failed.get(page, 0) >= MAX_FAILED_EXTRACTIONS:
+            return {"error": f"extraction of p.{page} already failed {self.failed[page]} times; "
+                    f'skip_page({page}, "extraction failed") and move on'}
         prompt = EXTRACTION_PROMPT
         if focus:
             prompt += "\n" + EXTRACTION_FOCUS.format(focus=focus)
@@ -262,20 +278,28 @@ class Toolbox:
         # model=None: the extractor for the current mode (DEV_EXTRACTOR_MODEL,
         # falling back to EXTRACTOR_MODEL when rate-limited; EXTRACTOR_MODEL
         # with --final). See llm.chat.
-        result = self.chat_fn([llm.image_message(png, prompt)], model=None,
-                              response_format={"type": "json_object"})
+        try:
+            result = self.chat_fn([llm.image_message(png, prompt)], model=None,
+                                  max_tokens=MAX_EXTRACTOR_TOKENS,
+                                  response_format={"type": "json_object"})
+        except llm.LLMError as exc:  # e.g. rate limits in final mode, which has no fallback
+            return self._failed_extraction(page, f"the extractor call failed: {exc}"[:200])
         self.cost += result.cost or 0.0
-        self.extractions[page] = rereads + 1
-        self.extracted_at[page] = self.step
-        self.text_reads[page] = 0
+        self.extractor_models.add(result.model)
         self.on_event("extractor_call", {
             "page": page, "focus": focus, "target": target, "model": result.model,
             "prompt_tokens": result.prompt_tokens, "completion_tokens": result.completion_tokens,
-            "cost": result.cost, "reply": result.text})
+            "finish_reason": result.finish_reason, "cost": result.cost, "reply": result.text})
+        if result.finish_reason == "length" or not (result.text or "").strip():
+            return self._failed_extraction(
+                page, f"the reply was empty or cut off at {MAX_EXTRACTOR_TOKENS} tokens")
         try:
             values, rejects = parse_reader_b_reply(result.text or "", self.report_id, page)
         except json.JSONDecodeError as exc:
-            return {"error": f"extractor reply was not JSON ({exc}); try again or another page"}
+            return self._failed_extraction(page, f"the reply was not JSON ({exc})")
+        self.extractions[page] = rereads + 1
+        self.extracted_at[page] = self.step
+        self.text_reads[page] = 0
         # The prompt asks for the target only; the filter makes sure, so a
         # reread never floods the context with the whole page again.
         dropped = 0
@@ -320,6 +344,16 @@ class Toolbox:
                 [f"{len(not_cce)} DL relative_volume values left out: relative_volume is CCE "
                  "only, and DL relative total volume is not a target"] if not_cce else [])
         return out
+
+    def _failed_extraction(self, page: int, why: str) -> dict[str, Any]:
+        """Log a failed extraction of `page` and tell the agent what it may do."""
+        self.failed[page] = self.failed.get(page, 0) + 1
+        self.on_event("extraction_failed", {"page": page, "why": why, "failures": self.failed[page]})
+        if self.failed[page] < MAX_FAILED_EXTRACTIONS:
+            return {"error": f"extraction of p.{page} failed: {why}. Nothing was read; you may "
+                    "retry this page once (a narrower focus helps)."}
+        return {"error": f"extraction of p.{page} failed again: {why}. "
+                f'skip_page({page}, "extraction failed") and move on.'}
 
     @staticmethod
     def _new_ids(lines: list[str]) -> set[str]:
@@ -412,6 +446,12 @@ class Toolbox:
         return {"removed": value_id, "record_size": len(self.record)}
 
     def tool_list_values(self, page: int | None = None, property: str | None = None) -> dict[str, Any]:
+        # Dev runs (round 2) spent up to 7 steps listing an unchanged record.
+        key = (page, property)
+        if key in self._listed and self._listed[key][0] == self.record.version:
+            return {"unchanged": f"no changes since step {self._listed[key][1]}, when you listed "
+                    "these values; act on them (update, run_checks, submit) instead of listing"}
+        self._listed[key] = (self.record.version, self.step)
         lines = [describe(vid, self.record.get(vid)) for vid in self.record.ids()
                  if (page is None or self.record.get(vid).provenance.page == int(page))
                  and (property is None or self.record.get(vid).property.value == property)]
@@ -422,7 +462,6 @@ class Toolbox:
     def tool_run_checks(self) -> dict[str, Any]:
         ids = self.record.ids()
         report = run_checks(self.record.to_record(created_by="pvt-agent (working)"), ocr=self._ocr)
-        self.checked_version = self.record.version
         self.checked_at = self.step
         findings = [{"rule": r.rule_id, "severity": r.severity.value, "message": r.message,
                      "values": [ids[i] for i in r.values], "action": r.suggested_action.value}
@@ -488,8 +527,11 @@ class Toolbox:
     def tool_submit(self, notes: str | None = None) -> dict[str, Any]:
         if len(self.record) == 0:
             return {"error": "the record is empty"}
-        if self.checked_version is None or not self._only_flags_changed_since(self.checked_version):
-            return {"error": "run_checks on the final record first (the record changed since)"}
+        # submit runs the checks itself on the record as it is now, so an
+        # edit after the last run_checks can't slip through unchecked. (It
+        # used to require a run_checks after the last edit: both round-2
+        # dev runs made a last fix in the submitting reply and were refused
+        # with no step left, although the checks would have passed.)
         ids = self.record.ids()
         report = run_checks(self.record.to_record(created_by="pvt-agent (working)"), ocr=self._ocr)
         unflagged = []
@@ -507,18 +549,8 @@ class Toolbox:
                     "values (see page_index for their headings)"}
         self.submitted = True
         self.notes = notes
-        return {"submitted": True, "values": len(self.record)}
-
-
-    def _only_flags_changed_since(self, version: int) -> bool:
-        """True if every change after `version` only edited flags. No rule
-        reads a value's flags, so such edits leave the checks unchanged and
-        the model can flag and submit in one reply (submit re-runs the
-        checks anyway)."""
-        def without_flags(d: dict[str, Any] | None) -> dict[str, Any] | None:
-            return None if d is None else {k: v for k, v in d.items() if k != "flags"}
-        return all(c.action == "update" and without_flags(c.before) == without_flags(c.after)
-                   for c in self.record.log[version:])
+        return {"submitted": True, "values": len(self.record),
+                "warnings_left": len(report.warnings)}
 
     def _ocr(self, page: int) -> str:
         """OCR text of a page, for rule R11."""
@@ -718,8 +750,8 @@ TOOL_SPECS: list[dict[str, Any]] = [
          "pb_psia": {"type": "number"}}, ["bofb", "rsfb"]),
     _fn("ask_user", "Ask the engineer a short, specific question about a real ambiguity.",
         {"question": {"type": "string"}}, ["question"]),
-    _fn("submit", "Finish. Only after run_checks on the final record (flag-only edits and "
-        "skip_page may follow it); every remaining error needs an 'unresolved: <why>' flag on "
-        "one of its values, and every table page must be extracted or skipped.",
+    _fn("submit", "Finish. submit runs the checks itself on the current record: every "
+        "remaining error needs an 'unresolved: <why>' flag on one of its values, and every "
+        "table page must be extracted or skipped.",
         {"notes": {"type": "string"}}),
 ]

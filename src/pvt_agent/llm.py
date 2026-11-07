@@ -12,7 +12,8 @@ Every model call in the project goes through `chat()`, which
     scripts do for --final) and any other call uses AGENT_MODEL;
   - in development, falls back from DEV_EXTRACTOR_MODEL (a free,
     rate-limited model) to EXTRACTOR_MODEL when it keeps answering 429,
-    and logs the switch;
+    and logs the switch; final mode never falls back (and with the
+    frozen setup both are the same model, so development doesn't either);
   - asks for low reasoning effort by default, to keep the $25 key limit
     for output tokens that matter (OpenRouter ignores it for models that
     don't reason);
@@ -343,7 +344,8 @@ def chat(
                 fallback_model = env("EXTRACTOR_MODEL")
         else:
             model = env("AGENT_MODEL")
-    if fallback_model == model:
+    if fallback_model == model or (_final_mode and n_images):
+        # The final evaluation reads every page with one model: no fallback.
         fallback_model = None
     client = client or get_client()
 

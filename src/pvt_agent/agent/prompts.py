@@ -70,10 +70,10 @@ WORKFLOW
 5. Submit as soon as run_checks shows no errors (or only flagged ones)
    and page_index(only_todo=true) shows no table page left to do. Don't
    spend steps listing values or rerunning checks on an unchanged
-   record. submit is only accepted after run_checks on the final record
-   (edits that only add flags, and skip_page, may come in between); every
-   remaining error must have an "unresolved: ..." flag on one of its
-   values, and every table page must be extracted or skipped.
+   record. submit runs the checks itself on the record as it is: it is
+   accepted when every remaining error has an "unresolved: ..." flag on
+   one of its values and every table page is extracted or skipped;
+   otherwise it lists what is missing.
 
 DL VS CORRECTED VALUES
 Differential liberation (DL) Rs and Bo are per barrel of RESIDUAL oil.
@@ -129,7 +129,8 @@ LABEL CONVENTIONS (the record must follow them)
 BUDGET
 You have a limited number of steps and a cost cap. Do not re-extract a
 page without a reason: a page can be reread twice, and after that only
-with a target that run_checks named. Several tool calls in one reply run
+with a target that run_checks named. A failed extraction (empty or cut-off
+reply) may be retried once; then skip the page. Several tool calls in one reply run
 in order in one step, so batch them (e.g. several update_value calls, then
 run_checks, then submit). Tool results you have already acted on are
 replaced by one-line summaries (a page's text once you have extracted

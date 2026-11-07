@@ -51,11 +51,10 @@ COMPACT_MIN_CHARS = 400  # tool results shorter than this are never summarised
 FINAL_STEPS_MESSAGE = (
     "{left} steps left. Stop extracting. Candidates not added yet, by page: {pending}; they "
     "are lost unless added. In your next reply: add_values for the ones to keep, then "
-    "run_checks. In the reply after "
-    "it: update_value to add 'unresolved: <why>' flags to any remaining errors, skip_page "
-    "(with the reason, e.g. 'out of steps') for each table page still to do: {todo}, then "
-    "submit, all in that one reply (tool calls in one reply run in order; flag edits and "
-    "skip_page need no new run_checks).")
+    "run_checks. In the reply after it: update_value to add 'unresolved: <why>' flags to any "
+    "remaining errors, skip_page (with the reason, e.g. 'out of steps') for each table page "
+    "still to do: {todo}, then submit, all in that one reply (tool calls in one reply run in "
+    "order; submit runs the checks itself).")
 TRACE_TEXT_LIMIT = 20000  # characters of one tool result kept in the trace
 
 
@@ -218,7 +217,12 @@ def run_agent(
                "pages_extracted": sorted(tools.extractions), "pages_skipped": tools.skipped,
                "table_pages_todo": tools.todo_pages(),
                "compacted_chars": compacted_chars,
-               "escalations": tools.escalations}
+               "escalations": tools.escalations,
+               # Exact model ids: what .env asked for and what the replies named.
+               "models": {"agent": cfg.model or llm.env("AGENT_MODEL"),
+                          "extractor_configured": llm.extractor_model(),
+                          "extractor_used": sorted(tools.extractor_models),
+                          "final_mode": llm.is_final_mode()}}
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2))
     trace.write("run_end", **summary)
     return RunResult(run_id, status, steps, total, final, run_dir, tools.escalations, tool_counts)

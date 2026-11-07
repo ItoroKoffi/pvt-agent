@@ -119,11 +119,16 @@ The code is read in a TA code review, so clarity comes first.
 - Units are stored **as printed** (`unit_as_printed`); conversion happens in
   validation, never during extraction.
 - Every LLM call goes through `pvt_agent.llm.chat`, so it is logged and retried.
-- Models: development uses DEV_EXTRACTOR_MODEL (free; falls back to
-  EXTRACTOR_MODEL when rate-limited, logged). EXTRACTOR_MODEL is used only
-  with `--final` (`llm.set_final_mode(True)`). AGENT_MODEL runs the tool
-  loop; LABEL_CHECK_MODEL is Reader B for labels and must differ from
-  EXTRACTOR_MODEL. Reasoning effort is low by default.
+- Models: the extractor is `nvidia/nemotron-3.5-super-vl:free` in both
+  development (DEV_EXTRACTOR_MODEL) and the final evaluation
+  (EXTRACTOR_MODEL, `--final`, `llm.set_final_mode(True)`). Final mode never
+  falls back to another model; a rate-limited call fails and counts as a
+  failed extraction. Mistral Large was the planned final extractor and was
+  dropped in tuning round 2 (runaway replies; docs/findings.md). AGENT_MODEL
+  (`qwen/qwen3.8-flash`) runs the tool loop; LABEL_CHECK_MODEL is Reader B
+  for labels and must differ from EXTRACTOR_MODEL. Each run's summary.json
+  records the exact model ids. Reasoning effort is low by default;
+  extractor calls are capped at 40k completion tokens.
 - The key has a $25 course limit: every script that makes paid calls runs
   `llm.print_balance()` first.
 - Keep dependencies small; heavy ones (PyTorch) go in optional extras.

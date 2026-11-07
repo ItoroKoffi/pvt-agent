@@ -235,21 +235,18 @@ def test_used_tool_results_are_compacted(store, tmp_path) -> None:
                     "c3->v3, c4->v4, c5->v5, c6->v6, c7->v7, c8->v8, c9->v9, c10->v10)")
 
 
-def test_flag_only_edits_may_come_between_checks_and_submit(store, tmp_path) -> None:
-    flag = ("update_value", {"value_id": "v7", "changes": {"flags": ["unresolved: printed so"]},
-                             "reason": "page prints 3000"})
+def test_submit_runs_the_checks_itself(store, tmp_path) -> None:
     fake = FakeLLM([
         [("extract_from_page", {"page": 2}), ("add_values", {"page": 2, "reason": "DL"})],
-        [("run_checks", {})],
-        [("update_value", {"value_id": "v1", "changes": {"value": 601}, "reason": "x"}),
-         ("submit", {})],                               # refused: a value changed
-        [("run_checks", {})],
-        [flag, ("submit", {})],                         # accepted: only flags changed
+        [("submit", {})],                               # refused: R7 on v7, no run_checks needed
+        [("update_value", {"value_id": "v7", "changes": {"value": 300}, "reason": "re-read"}),
+         ("submit", {})],                               # accepted: the fix needs no run_checks
     ], pages=[dl_page(shift_at=1000)])
     r = run(store, fake, tmp_path)
     submits = [json.loads(e["result"]) for e in trace(r)
                if e["type"] == "tool_call" and e["name"] == "submit"]
-    assert "run_checks" in submits[0]["error"] and submits[1]["submitted"] is True
+    assert "unresolved" in submits[0]["error"] and "v7" in str(submits[0]["errors"])
+    assert submits[1]["submitted"] is True and r.status == "submitted"
 
 
 def test_rereads_are_capped_unless_a_check_names_the_value(store, tmp_path) -> None:
@@ -280,22 +277,23 @@ def test_cost_cap_stops_the_run(store, tmp_path) -> None:
 # -- submit rules --------------------------------------------------------------------------
 
 
-def test_submit_needs_checks_and_flags_on_remaining_errors(store, tmp_path) -> None:
+def test_submit_needs_flags_on_remaining_errors(store, tmp_path) -> None:
+    flag = ("update_value", {"value_id": "v7", "changes": {"flags": ["unresolved: printed so"]},
+                             "reason": "page prints 3000"})
     fake = FakeLLM([
         [("extract_from_page", {"page": 2}), ("add_values", {"page": 2, "reason": "DL"})],
-        [("submit", {})],                               # refused: no run_checks yet
         [("run_checks", {})],
         [("submit", {})],                               # refused: unflagged error
-        [("update_value", {"value_id": "v7", "changes": {"flags": ["unresolved: printed so"]},
-                           "reason": "page prints 3000"})],
-        [("run_checks", {})],
-        [("submit", {})],
+        [flag, ("submit", {})],                         # accepted
     ], pages=[dl_page(shift_at=1000)])
     r = run(store, fake, tmp_path)
     submits = [json.loads(e["result"]) for e in trace(r)
                if e["type"] == "tool_call" and e["name"] == "submit"]
-    assert "run_checks" in submits[0]["error"] and "unresolved" in submits[1]["error"]
-    assert submits[2] == {"submitted": True, "values": 10} and r.status == "submitted"
+    assert "unresolved" in submits[0]["error"]
+    assert submits[1]["submitted"] is True and submits[1]["values"] == 10
+    assert r.status == "submitted"
+    models = json.loads((r.run_dir / "summary.json").read_text())["models"]
+    assert models["agent"] == "fake/agent-model" and models["extractor_used"] == ["fake-extractor"]
 
 
 def test_bad_tool_calls_return_errors_not_exceptions(store, tmp_path) -> None:
