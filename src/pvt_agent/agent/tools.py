@@ -20,7 +20,8 @@ Tools:
                                     in the record); a target (value id,
                                     property and/or row pressure) returns
                                     only those values
-  add_values(candidate_ids | page)  candidates -> working record
+  add_values(candidate_ids | page)  candidates -> working record (duplicates of
+                                    values already there are skipped)
   update_value / remove_value       change the record by value id
   list_values(page, property)       look at the record
   run_checks()                      R1-R11, findings by value id
@@ -36,6 +37,18 @@ Rereads. A page may be extracted once and reread MAX_REREADS more times.
 After that a reread is refused unless its target is a value that the last
 run_checks named (dev run 34/10-7: four rereads of one page to settle
 single digits used a fifth of the step budget).
+
+Coverage. page_index lists the pages that look like PVT tables
+(agent.coverage). submit is refused while one of them is neither
+extracted nor skipped with a reason (dev tuning round 1: the 34/10-7 run
+never extracted two pages that hold target values).
+
+Re-extraction and duplicates. A new reading of a page replaces the
+candidates of the earlier reading that were not added yet (all of them,
+or for a targeted reread those inside the target), and add_values skips a
+candidate that repeats a value already in the record (dev run 6407/9-1:
+pp.8 and 9 were read twice, both readings were added by page, and 89
+remove_value calls followed).
 
 Compaction. Once the model has acted on a tool result (is_used), the
 harness swaps it for summarize(...), a one-line summary that keeps what
@@ -251,6 +264,18 @@ class Toolbox:
         if want:
             kept = [v for v in values if want.matches(v)]
             dropped, values = len(values) - len(kept), kept
+        # CCE relative volume only. A DL "relative total volume" column is
+        # easy to take for it and is not a target (CONVENTIONS.md,
+        # dl_relative_total_volume); the prompt says so, but the dev
+        # extractor still sent 9 such values on 6407/9-1 p.9.
+        not_cce = [v for v in values if v.property == P.RELATIVE_VOLUME and v.test_type == TT.DL]
+        values = [v for v in values if v not in not_cce]
+        # This reading replaces the earlier one's candidates (in its scope)
+        # that were not added, so add_values by page can't add both.
+        replaced = [c for c, v in self.candidates.items() if v.provenance.page == page
+                    and (want is None or want.matches(v))]
+        for c in replaced:
+            del self.candidates[c]
         lines = []
         for v in values:
             cid = f"c{self._next_candidate}"
@@ -264,8 +289,13 @@ class Toolbox:
             out["target"] = want.text
             if dropped:
                 out["outside_target"] = f"{dropped} other values left out"
-        if rejects:
-            out["rejected"] = [r.error[:160] for r in rejects]
+        if replaced:
+            out["replaced"] = (f"{len(replaced)} candidates of the earlier reading of p.{page} "
+                               f"were dropped ({', '.join(replaced)}); add from this one")
+        if rejects or not_cce:
+            out["rejected"] = [r.error[:160] for r in rejects] + (
+                [f"{len(not_cce)} DL relative_volume values left out: relative_volume is CCE "
+                 "only, and DL relative total volume is not a target"] if not_cce else [])
         return out
 
     def _target(self, page: int, target: dict[str, Any]) -> _Target:
@@ -308,11 +338,36 @@ class Toolbox:
         unknown = [c for c in ids if c not in self.candidates]
         if unknown:
             return {"error": f"unknown or already added candidates: {unknown}"}
-        new = self.record.add([self.candidates[c] for c in ids], reason)
-        for c, vid in zip(ids, new):
+        duplicates = self._duplicates(ids)
+        fresh = [c for c in ids if c not in duplicates]
+        new = self.record.add([self.candidates[c] for c in fresh], reason) if fresh else []
+        for c, vid in [*zip(fresh, new), *duplicates.items()]:
             del self.candidates[c]
             self.added_as[c] = vid
-        return {"added": dict(zip(ids, new)), "record_size": len(self.record)}
+        out: dict[str, Any] = {"added": dict(zip(fresh, new)), "record_size": len(self.record)}
+        if duplicates:
+            out["duplicates_skipped"] = {c: f"same as {vid}" for c, vid in duplicates.items()}
+        return out
+
+    def _duplicates(self, cids: list[str]) -> dict[str, str]:
+        """Candidates that repeat a record value: candidate id -> value id.
+
+        Same property, test type, row pressure, page and number. The number
+        is part of the key because one table row can hold two values of one
+        property (6407/9-1 p.11: GOR per separator barrel and per stock-tank
+        barrel; four tests each with a 0 psig gas gravity). Each record
+        value absorbs at most one candidate, so a row printing 197 twice
+        stays two values when its page is read again.
+        """
+        free = {vid: self.record.get(vid) for vid in self.record.ids()}
+        out: dict[str, str] = {}
+        for c in cids:
+            v = self.candidates[c]
+            match = next((vid for vid, r in free.items() if _same_value(v, r)), None)
+            if match:
+                out[c] = match
+                del free[match]
+        return out
 
     def tool_update_value(self, value_id: str, changes: dict[str, Any], reason: str) -> dict[str, Any]:
         v = self.record.update(value_id, changes, reason)
@@ -528,6 +583,19 @@ class _Target:
                 and (self.pressure is None or _same_pressure(v, self.pressure)))
 
 
+def _same_value(a: PVTValue, b: PVTValue) -> bool:
+    """add_values duplicate key: property, test type, page, row pressure and
+    number. Units are not compared: two readings of one page may spell the
+    same printed unit differently ("PSI Gauge" / "psig")."""
+    if (a.property, a.test_type, a.provenance.page) != (b.property, b.test_type, b.provenance.page):
+        return False
+    if (a.pressure is None) != (b.pressure is None):
+        return False
+    if a.pressure is not None and not _same_pressure(b, a.pressure.value):
+        return False
+    return a.value == b.value
+
+
 def _same_pressure(v: PVTValue, pressure: float) -> bool:
     """True if v's printed row pressure is `pressure` (same printed units, so a
     plain number comparison; the tolerance absorbs 87.0 vs 87)."""
@@ -575,7 +643,9 @@ TOOL_SPECS: list[dict[str, Any]] = [
                     "properties": {"value_id": {"type": "string"},
                                    "property": {"type": "string"},
                                    "pressure": {"type": "number"}}}}, ["page"]),
-    _fn("add_values", "Add extracted candidates to the record, by id or all from a page.",
+    _fn("add_values", "Add extracted candidates to the record, by id or all from a page. "
+        "A candidate repeating a record value (same property, test type, pressure, page and "
+        "number) is skipped.",
         {"candidate_ids": {"type": "array", "items": {"type": "string"}},
          "page": {"type": "integer"}, "reason": _REASON}, ["reason"]),
     _fn("update_value", "Change fields of one record value. Editable: property, value, "
