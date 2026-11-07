@@ -76,6 +76,15 @@ def test_multi_page_reply_keeps_each_value_on_its_page() -> None:
     assert {v.provenance.extraction_method for v in vals} == {ExtractionMethod.OCR_TEXT}
 
 
+def test_image_positions_map_to_pdf_pages() -> None:
+    items = [value("solution_gor", 600, "scf/bbl", "DL", 2, 2500) | {"image": 2, "page": 5},
+             value("reservoir_temperature", 200, "°F", "UNKNOWN", 1) | {"image": 4}]
+    vals = common.parse_multi_page(json.dumps({"values": items}), REPORT, [9, 12, 3],
+                                   ExtractionMethod.VISION, by_image=True)
+    # image 2 is p.12 whatever page number the scan prints; there is no image 4
+    assert [v.provenance.page for v in vals] == [12, None]
+
+
 def test_direct_sends_all_pages_in_one_text_call(store, monkeypatch) -> None:
     seen: list = []
     monkeypatch.setattr(llm, "chat", fake_chat([on_page(dl_page(), 2)], seen))
@@ -120,12 +129,15 @@ def test_rag_merges_groups_and_drops_repeats(store, monkeypatch) -> None:
     twice = [value("solution_gor", 197, None, "SEPARATOR", 2, 0, "per sep bbl"),
              value("solution_gor", 197, None, "SEPARATOR", 2, 0, "per STB")]
     seen: list = []
-    monkeypatch.setattr(llm, "chat", fake_chat([on_page(dl_page(), 2),
-                                                on_page(dl_page() + twice, 2)], seen))
+    def on_image(values: list[dict]) -> list[dict]:
+        return [v | {"image": 1} for v in values]  # the DL page is the first image of both calls
+    monkeypatch.setattr(llm, "chat", fake_chat([on_image(dl_page()),
+                                                on_image(dl_page() + twice)], seen))
     merged = rag.run_rag(REPORT, store)
     assert len(seen) == 2 and len(merged) == 12
     content = seen[0]["messages"][0]["content"]
     images = [i for i, part in enumerate(content) if part.get("type") == "image_url"]
-    assert images and all(content[i - 1]["text"].startswith("Page ") for i in images)
+    assert images and all(content[i - 1]["text"].startswith("Image ") for i in images)
+    assert "Ignore any page number printed on the scans" in " ".join(content[0]["text"].split())
     summary = json.loads(next(common.RUNS_DIR.glob("rag-*/summary.json")).read_text())
     assert summary["retrieved_pages"]["DL"][0] == 2

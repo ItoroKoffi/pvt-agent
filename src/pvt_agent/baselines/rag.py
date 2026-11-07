@@ -10,11 +10,15 @@ the agent's extraction prompt. The groups' values are merged and
 deduplicated (common.merge: a page retrieved for two groups is read
 twice). No checks, no retries, no second retrieval.
 
-Page labels. Each image comes right after a "Page N" text label, and its
-OCR text after the image, so the model can tell which image is which
-page. (First dev run: the page number was only in a marker above the OCR
-text, and in each failing call every value went to the call's first page.)
-A value whose reply names no valid page gets page None (common).
+Page labels. Each image comes right after an "Image i of k" text label,
+and its OCR text after the image. The model gives each value's image
+position (common.IMAGE_NOTE), which the code maps to the PDF page, and is
+told to ignore the page numbers printed on the scans. (First dev run: the
+page number was only in a marker above the OCR text, and in several calls
+every value went to the call's first page. Second run, with "Page N"
+labels: in two calls on 6407/9-1 the model gave the page number printed
+on the scan, which is not the PDF's; docs/findings.md.) A value with no
+valid image position gets page None (common).
 
 The queries name each group in the words the dev reports and the older
 test names use (CLAUDE.md); they were written once and not tuned for score.
@@ -28,7 +32,7 @@ from __future__ import annotations
 from pvt_agent import llm
 from pvt_agent.agent.prompts import EXTRACTION_PROMPT, OCR_HINT
 from pvt_agent.agent.tools import OCR_HINT_CHARS
-from pvt_agent.baselines.common import MULTI_PAGE_NOTE, BaselineRun, CallLog, cli, extract, merge
+from pvt_agent.baselines.common import IMAGE_NOTE, BaselineRun, CallLog, cli, extract, merge
 from pvt_agent.retrieval import Retriever
 from pvt_agent.schema import ExtractionMethod, PVTValue
 
@@ -63,14 +67,16 @@ def run_rag(report_id: str, store) -> list[PVTValue]:
         retrieved[group] = pages
         if not pages:
             continue
-        content: list[dict] = [{"type": "text", "text": f"{EXTRACTION_PROMPT}\n{MULTI_PAGE_NOTE}"}]
-        for p in pages:
+        k = len(pages)
+        content: list[dict] = [{"type": "text",
+                                "text": f"{EXTRACTION_PROMPT}\n{IMAGE_NOTE.format(k=k)}"}]
+        for i, p in enumerate(pages, start=1):
             ocr = OCR_HINT.format(ocr=store.text(report_id, p)[:OCR_HINT_CHARS])
-            content += [{"type": "text", "text": f"Page {p}"},
+            content += [{"type": "text", "text": f"Image {i} of {k}"},
                         llm.image_part(store.image_path(report_id, p)),
-                        {"type": "text", "text": f"Page {p}, {ocr}"}]
+                        {"type": "text", "text": f"Image {i}, {ocr}"}]
         dropped += merge(merged, extract([{"role": "user", "content": content}], report_id,
-                                         pages, ExtractionMethod.VISION, log))
+                                         pages, ExtractionMethod.VISION, log, by_image=True))
     run.finish(merged, log, {"k": K, "retrieved_pages": retrieved,
                              "duplicates_dropped": dropped})
     return merged

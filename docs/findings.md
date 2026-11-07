@@ -126,6 +126,20 @@ a value whose reply names no valid page gets page null (scored as wrong
 provenance), never a guessed page. Each run counts these
 (`no_valid_page` in summary.json).
 
+**RAG, second fix: image positions, not page numbers.** The scans print
+their own page numbers, and these differ from the PDF's: on 6407/9-1, PDF
+p.7 prints "Page 4", p.8 "Page 5", p.9 "Page 6", p.10 "Page 7", p.11
+"Page 8" (the report's numbering starts after its cover pages). With a
+"Page N" label before each image, the extractor gave the printed number in
+two of the five calls on 6407/9-1, for every value of those calls: 97 of
+162 values got page null (page accuracy 41%). That is a real-world
+property of these reports, not a model quirk: a page number in a reply is
+ambiguous between the PDF and the print. Now each image is labelled
+"Image i of k", the model gives each value's image position (1..k), the
+code maps that to the PDF page, and the prompt says to ignore page numbers
+printed on the scans. The agent is not affected: its extractor sees one
+page per call and never names a page.
+
 ## Error-injection evaluation: dev check
 
 `eval/perturb_eval.py`, run once on 6407/9-1 (seed 7, share 0.1, `--final`)

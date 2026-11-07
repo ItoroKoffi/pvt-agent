@@ -45,6 +45,18 @@ marked with its 1-based page number. Add "page": <that number> to every
 value, the page on which the value is printed.
 """
 
+# For calls with page images (RAG). The model names each value's image by
+# its position in the call, and the code maps that to the PDF page: the
+# scans print their own page numbers, which differ from the PDF's (6407/9-1
+# p.8 prints "Page 5"), and asking for a page number got the printed one.
+IMAGE_NOTE = """\
+This request shows {k} page images of the report, labelled Image 1 to
+Image {k} in the order they appear. Add "image": <that number> to every
+value: the image on which the value is printed. Ignore any page number
+printed on the scans; that is the report's own numbering and is not used
+here.
+"""
+
 
 @dataclass
 class CallLog:
@@ -74,8 +86,11 @@ class CallLog:
 
 
 def extract(messages: list[dict[str, Any]], report_id: str, pages: list[int],
-            method: ExtractionMethod, log: CallLog) -> list[PVTValue]:
+            method: ExtractionMethod, log: CallLog, by_image: bool = False) -> list[PVTValue]:
     """One extractor call over `pages`; returns its values (none if it failed).
+
+    by_image: the reply names each value's image position (IMAGE_NOTE)
+    instead of its page number (MULTI_PAGE_NOTE).
 
     A failed call (LLM error, empty or cut-off reply, no JSON) is logged and
     gives no values: the baselines don't retry.
@@ -90,7 +105,7 @@ def extract(messages: list[dict[str, Any]], report_id: str, pages: list[int],
         log.add(result, pages, error=f"empty or cut off at {MAX_EXTRACTOR_TOKENS} tokens")
         return []
     try:
-        values = parse_multi_page(result.text or "", report_id, pages, method)
+        values = parse_multi_page(result.text or "", report_id, pages, method, by_image)
     except json.JSONDecodeError as exc:
         log.add(result, pages, error=f"not JSON: {exc}")
         return []
@@ -120,10 +135,13 @@ def merge(merged: list[PVTValue], new: list[PVTValue]) -> int:
 
 
 def parse_multi_page(text: str, report_id: str, pages: list[int],
-                     method: ExtractionMethod) -> list[PVTValue]:
+                     method: ExtractionMethod, by_image: bool = False) -> list[PVTValue]:
     """Values of a multi-page reply, each on the page the model named.
 
-    A value whose page is missing or not among `pages` gets page None: it
+    With by_image, each item names its image position 1..len(pages)
+    ("image"), mapped here to pages[position - 1]; otherwise it names the
+    page ("page"). A value whose page is missing or not among `pages`
+    (or whose image position is out of range) gets page None: it
     is kept (its number may be right) but its provenance is unknown, never
     guessed. (Dev RAG run, before this: every value of such a call went to
     the call's first page, a quarter of all values on both dev reports.)
@@ -137,10 +155,14 @@ def parse_multi_page(text: str, report_id: str, pages: list[int],
         if not isinstance(item, dict):
             continue
         try:
-            page: int | None = int(item.get("page"))
-        except (TypeError, ValueError):
-            page = None
-        page = page if page in pages else None
+            n = int(item.pop("image") if by_image else item.get("page"))
+        except (TypeError, ValueError, KeyError):
+            n = None
+        if by_image:
+            page = pages[n - 1] if n is not None and 1 <= n <= len(pages) else None
+            item.pop("page", None)
+        else:
+            page = n if n in pages else None
         # parse_reader_b_reply needs a page; the call's first page stands in
         # and is replaced by None right after.
         values, _rejects = parse_reader_b_reply(json.dumps({"values": [item]}), report_id,
