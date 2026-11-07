@@ -3,11 +3,19 @@ Baseline 1: direct LLM extraction from the report's OCR text.
 
     python -m pvt_agent.baselines.direct --report 34/10-7 [--final]
 
-The OCR text of every page, each marked "=== PAGE n ===", goes to the
-extractor in one call with the agent's extraction prompt; the reply's
-values are the record. No page images, no retrieval, no tools, no checks,
-no retries. The report is split into page chunks only when its text is
-longer than MAX_CHARS, so that prompt plus reply fit the model's context.
+The report's OCR text goes to the extractor in fixed chunks of
+CHUNK_PAGES consecutive pages, each page marked "=== PAGE n ===", with the
+agent's extraction prompt; the replies' values are merged and
+deduplicated (common.merge). No page images, no retrieval, no tools, no
+checks, no retries.
+
+Why chunks. The first version sent the whole report in one call. Its
+input fit easily (about 10k tokens on both dev reports), but the reply
+did not: the extractor spent 26-30k of the 40k-token cap (the agent's,
+kept the same here) on reasoning and was cut off while writing 126-158
+values, so both dev runs returned nothing. A chunk of 4 pages is what
+the agent's extractor does per page, times four. The size was fixed once
+at 4 and is not tuned (docs/findings.md).
 
 Values are recorded with extraction_method "ocr_text": the model saw only
 the text layer.
@@ -19,14 +27,10 @@ cost) and score.json when the report has final labels.
 from __future__ import annotations
 
 from pvt_agent.agent.prompts import EXTRACTION_PROMPT
-from pvt_agent.baselines.common import MULTI_PAGE_NOTE, BaselineRun, CallLog, cli, extract
+from pvt_agent.baselines.common import MULTI_PAGE_NOTE, BaselineRun, CallLog, cli, extract, merge
 from pvt_agent.schema import ExtractionMethod, PVTValue
 
-# Characters of OCR text per call. Noisy OCR runs at roughly 3-4
-# characters per token, so 200k characters is about 60k tokens: with the
-# prompt and the 40k-token reply cap that stays inside a 128k context.
-# The dev reports (22 and 16 pages) fit in one call.
-MAX_CHARS = 200_000
+CHUNK_PAGES = 4  # pages per call; fixed, see the module docstring
 
 TEXT_ONLY_NOTE = """\
 There is no page image in this request: the OCR text below is all you
@@ -34,19 +38,10 @@ have. Transcribe from it, keeping its numbers as they are.
 """
 
 
-def chunks(texts: list[str], max_chars: int = MAX_CHARS) -> list[list[int]]:
-    """Consecutive 1-based page groups whose marked text fits max_chars.
-    A page longer than max_chars on its own is a chunk by itself."""
-    out: list[list[int]] = [[]]
-    size = 0
-    for page, text in enumerate(texts, start=1):
-        n = len(text) + 20  # the page marker
-        if out[-1] and size + n > max_chars:
-            out.append([])
-            size = 0
-        out[-1].append(page)
-        size += n
-    return out
+def chunks(n_pages: int, size: int = CHUNK_PAGES) -> list[list[int]]:
+    """Consecutive 1-based page groups of `size` pages (the last may be shorter)."""
+    return [list(range(start, min(start + size, n_pages + 1)))
+            for start in range(1, n_pages + 1, size)]
 
 
 def run_direct(report_id: str, store) -> list[PVTValue]:
@@ -55,18 +50,20 @@ def run_direct(report_id: str, store) -> list[PVTValue]:
     texts = store.texts(report_id)
     log = CallLog()
     values: list[PVTValue] = []
-    groups = chunks(texts)
+    groups = chunks(len(texts))
+    dropped = 0
     for pages in groups:
         body = "\n".join(f"=== PAGE {p} ===\n{texts[p - 1]}" for p in pages)
         prompt = f"{EXTRACTION_PROMPT}\n{MULTI_PAGE_NOTE}\n{TEXT_ONLY_NOTE}\n{body}"
-        values += extract([{"role": "user", "content": prompt}], report_id, pages,
-                          ExtractionMethod.OCR_TEXT, log)
-    run.finish(values, log, {"chunks": len(groups), "max_chars": MAX_CHARS})
+        dropped += merge(values, extract([{"role": "user", "content": prompt}], report_id, pages,
+                                         ExtractionMethod.OCR_TEXT, log))
+    run.finish(values, log, {"chunks": len(groups), "chunk_pages": CHUNK_PAGES,
+                             "duplicates_dropped": dropped})
     return values
 
 
 def main() -> None:
-    report_id, store = cli("direct", "Direct LLM extraction baseline (OCR text, one call).")
+    report_id, store = cli("direct", "Direct LLM extraction baseline (OCR text, 4-page chunks).")
     run_direct(report_id, store)
 
 

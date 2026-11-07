@@ -233,3 +233,18 @@ def test_placeholder_model_is_a_config_error(monkeypatch: pytest.MonkeyPatch) ->
     monkeypatch.setenv("AGENT_MODEL", "provider/tool-calling-model-id")
     with pytest.raises(llm.LLMConfigError, match="AGENT_MODEL"):
         llm.chat(TEXT, client=FakeClient())
+
+
+def test_raw_replies_go_to_the_run_reply_log(tmp_path: Path, log: Path) -> None:
+    replies = tmp_path / "run" / "replies.jsonl"
+    llm.set_reply_log(replies)
+    try:
+        llm.chat([{"role": "user", "content": "x"}], model="m", client=FakeClient(completion("raw")),
+                 log_path=log)
+    finally:
+        llm.set_reply_log(None)
+    llm.chat([{"role": "user", "content": "x"}], model="m", client=FakeClient(completion("off")),
+             log_path=log)
+    saved = log_lines(replies)
+    assert [r["text"] for r in saved] == ["raw"] and saved[0]["model"]
+    assert "raw" not in log.read_text()  # the shared log still has no reply text

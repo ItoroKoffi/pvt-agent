@@ -23,7 +23,14 @@ Every model call in the project goes through `chat()`, which
     ModelCapabilityError that names the model and the missing feature;
   - appends one JSON line per call to runs/llm_calls.jsonl: run id, model,
     tokens, cost (if OpenRouter returns it), latency, status. Prompts and
-    replies are NOT logged, which keeps the log small and free of report text.
+    replies are NOT in that shared log, which keeps it small and free of
+    report text;
+  - saves every raw reply (text, reasoning, tool calls) to the current
+    run's replies.jsonl once a run has called set_reply_log(path) (the
+    agent harness and the baselines do), so a failed or odd extraction can
+    be read afterwards. Runs on test reports save test-report text there
+    too: under the split rule those files are opened only by the final
+    evaluation.
 
 `image_message(png)` builds a user message with a page image as a base64
 data URL, the format OpenRouter accepts for image input.
@@ -152,6 +159,25 @@ def set_run_id(value: str) -> None:
 # Development vs final evaluation. Only the final evaluation may spend
 # money on EXTRACTOR_MODEL by default; development uses the free model.
 _final_mode = False
+
+
+_reply_log: Path | None = None
+
+
+def set_reply_log(path: Path | None) -> None:
+    """Save every raw reply from now on to `path` (JSON lines); None stops it."""
+    global _reply_log
+    _reply_log = path
+
+
+def _save_reply(result: ChatResult) -> None:
+    if _reply_log is None:
+        return
+    _write_log({"run_id": result.run_id, "call_id": result.call_id, "model": result.model,
+                "finish_reason": result.finish_reason, "text": result.text,
+                "reasoning": result.reasoning,
+                "tool_calls": [{"name": c.name, "arguments": c.raw_arguments}
+                               for c in result.tool_calls]}, _reply_log)
 
 
 def set_final_mode(final: bool) -> None:
@@ -434,6 +460,7 @@ def chat(
             "finish_reason": result.finish_reason,
             "truncated_empty": result.truncated_empty,
         }, log_path)
+        _save_reply(result)
         if result.truncated_empty:
             warnings.warn(
                 f"{model}: hit max_tokens={max_tokens} before writing an answer "

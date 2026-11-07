@@ -121,7 +121,11 @@ class Provenance(_Strict):
     """Where a value was found. Enough to reopen the exact page and check it."""
 
     file: str = Field(min_length=1, description="PDF file name, e.g. 133_07_Reservoir_fluid_study_1.pdf")
-    page: int = Field(ge=1, description="1-based page number")
+    # None only in baseline output whose multi-page reply named no valid
+    # page (baselines.common.parse_multi_page): the value is kept, and the
+    # scorer counts its provenance as wrong. The agent and the labels always
+    # give a page.
+    page: int | None = Field(ge=1, description="1-based page number; null if unknown")
     table_label: str | None = Field(default=None, description="table title or number as printed")
     raw_snippet: str = Field(min_length=1, description="text the value was read from, as printed/OCR'd")
     extraction_method: ExtractionMethod

@@ -11,7 +11,8 @@ The agent loop: a plain tool-calling loop over pvt_agent.llm.chat.
 No framework: every message, tool call, result and record change is
 written to runs/<run_id>/trace.jsonl, so a run can be replayed and read
 line by line. The run also saves record.json (the working record as an
-ExtractionRecord, submitted or not) and summary.json.
+ExtractionRecord, submitted or not), summary.json and replies.jsonl (every
+raw reply of the agent model and the extractor, via llm.set_reply_log).
 
 Forced submit. If the step budget runs out before an accepted submit, the
 harness calls submit itself once; summary.json records forced_submit and
@@ -130,6 +131,7 @@ def run_agent(
     run_dir = runs_dir / run_id
     trace = Trace(run_dir / "trace.jsonl")
     llm.set_run_id(run_id)
+    llm.set_reply_log(run_dir / "replies.jsonl")  # logging only: every raw model reply
 
     record = WorkingRecord(report_id, wellbore, document_name)
     tools = Toolbox(report_id, store, record, cfg.mode, chat_fn=chat_fn, ask_fn=ask_fn,
@@ -246,4 +248,5 @@ def run_agent(
                           "final_mode": llm.is_final_mode()}}
     (run_dir / "summary.json").write_text(json.dumps(summary, indent=2))
     trace.write("run_end", **summary)
+    llm.set_reply_log(None)
     return RunResult(run_id, status, steps, total, final, run_dir, tools.escalations, tool_counts)

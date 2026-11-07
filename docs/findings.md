@@ -80,4 +80,42 @@ After `agent-freeze-v1` only documented bug fixes may change the agent's
 prompts, rules, thresholds or conventions (CLAUDE.md, the freeze rule).
 Each one goes here: date, commit, what was wrong, what changed.
 
-None so far.
+**2026-11-07: raw replies saved (logging only).** Every raw model reply,
+from the agent model and the extractor, is now saved to
+`runs/<run_id>/replies.jsonl` (`llm.set_reply_log`, set by the harness and
+the baselines). The extractor replies were already in trace.jsonl; the
+agent model's tool-call arguments were too, but no reply of a baseline
+was kept, so the cut-off direct runs below could not be read. Nothing the
+agent sees or does changes: same prompts, rules, thresholds, conventions.
+
+**2026-11-07: `Provenance.page` may be null.** Needed by the RAG fix below.
+Only baseline output uses it; the agent always sets a page, and
+`scripts/check_labels.py` now refuses a label value without one. The
+scorer counts a null page as wrong provenance (it is in no gold page set).
+
+## Baseline changes (after the first dev runs)
+
+These fix how the baselines were built, not their scores. Both were found
+on the first dev run of each (2026-11-07, at tag agent-freeze-v1) and
+changed once; nothing was tried against the scores.
+
+**Direct: fixed 4-page chunks.** The first version sent the whole OCR text
+in one call. The input was small (about 10k tokens on either dev report),
+but the reply did not fit the 40k-token cap it shares with the agent's
+extractor: 26-30k tokens went to reasoning and the JSON was cut off, so
+both runs returned 0 values. That measured the token cap, not direct
+extraction. Now the text goes in chunks of 4 consecutive pages, with the
+same model, prompt and cap; the chunks' values are merged and
+deduplicated. The chunk size was set once at 4 and won't be adjusted.
+
+**RAG: a "Page N" label before each image; no page guessing.** The first
+version put the page number in a marker above each page's OCR text, with
+the image after the OCR text. In several calls every value came back on
+the call's first page, and a value with no valid page was also *put* on
+the first page by the parser. That was a quarter of the values on both
+dev reports (page accuracy 75-77%): on 34/10-7 the CCE table of p.10 was
+recorded on p.2, on 6407/9-1 the tables of pp.7-8 on p.3. Now each image
+directly follows a "Page N" text label, with its OCR text after it, and
+a value whose reply names no valid page gets page null (scored as wrong
+provenance), never a guessed page. Each run counts these
+(`no_valid_page` in summary.json).

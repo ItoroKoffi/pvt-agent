@@ -7,13 +7,14 @@ For each property group in QUERIES, BM25 (retrieval.Retriever, the same
 index the agent's search_report uses) retrieves the top K pages. Those
 page images, each with its OCR text, go to the extractor in one call with
 the agent's extraction prompt. The groups' values are merged and
-deduplicated. No checks, no retries, no second retrieval.
+deduplicated (common.merge: a page retrieved for two groups is read
+twice). No checks, no retries, no second retrieval.
 
-Deduplication: a page retrieved for two groups is read twice, so a value
-from a later group is dropped when an earlier group already gave the same
-property, test type, page, row pressure and number (agent.tools.same_value,
-the key add_values uses). Equal values within one call are kept: one row
-may print the same number twice (two GOR bases).
+Page labels. Each image comes right after a "Page N" text label, and its
+OCR text after the image, so the model can tell which image is which
+page. (First dev run: the page number was only in a marker above the OCR
+text, and in each failing call every value went to the call's first page.)
+A value whose reply names no valid page gets page None (common).
 
 The queries name each group in the words the dev reports and the older
 test names use (CLAUDE.md); they were written once and not tuned for score.
@@ -26,8 +27,8 @@ from __future__ import annotations
 
 from pvt_agent import llm
 from pvt_agent.agent.prompts import EXTRACTION_PROMPT, OCR_HINT
-from pvt_agent.agent.tools import OCR_HINT_CHARS, same_value
-from pvt_agent.baselines.common import MULTI_PAGE_NOTE, BaselineRun, CallLog, cli, extract
+from pvt_agent.agent.tools import OCR_HINT_CHARS
+from pvt_agent.baselines.common import MULTI_PAGE_NOTE, BaselineRun, CallLog, cli, extract, merge
 from pvt_agent.retrieval import Retriever
 from pvt_agent.schema import ExtractionMethod, PVTValue
 
@@ -56,6 +57,7 @@ def run_rag(report_id: str, store) -> list[PVTValue]:
     log = CallLog()
     merged: list[PVTValue] = []
     retrieved: dict[str, list[int]] = {}
+    dropped = 0
     for group, query in QUERIES.items():
         pages = [h.page for h in retriever.search(report_id, query, k=K)]
         retrieved[group] = pages
@@ -64,18 +66,13 @@ def run_rag(report_id: str, store) -> list[PVTValue]:
         content: list[dict] = [{"type": "text", "text": f"{EXTRACTION_PROMPT}\n{MULTI_PAGE_NOTE}"}]
         for p in pages:
             ocr = OCR_HINT.format(ocr=store.text(report_id, p)[:OCR_HINT_CHARS])
-            content += [{"type": "text", "text": f"=== PAGE {p} ===\n{ocr}"},
-                        llm.image_part(store.image_path(report_id, p))]
-        values = extract([{"role": "user", "content": content}], report_id, pages,
-                         ExtractionMethod.VISION, log)
-        earlier = list(merged)
-        for v in values:
-            match = next((m for m in earlier if same_value(v, m)), None)
-            if match is None:
-                merged.append(v)
-            else:
-                earlier.remove(match)  # each earlier value absorbs one repeat
-    run.finish(merged, log, {"k": K, "retrieved_pages": retrieved})
+            content += [{"type": "text", "text": f"Page {p}"},
+                        llm.image_part(store.image_path(report_id, p)),
+                        {"type": "text", "text": f"Page {p}, {ocr}"}]
+        dropped += merge(merged, extract([{"role": "user", "content": content}], report_id,
+                                         pages, ExtractionMethod.VISION, log))
+    run.finish(merged, log, {"k": K, "retrieved_pages": retrieved,
+                             "duplicates_dropped": dropped})
     return merged
 
 

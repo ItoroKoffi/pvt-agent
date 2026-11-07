@@ -10,8 +10,9 @@ For every data/labels/*.json (TEMPLATE.json is skipped) it checks:
     the part before the first dot;
   - in a final label file (<report_id>.json) every value has a
     label_source, and in a reader file none does;
-  - every provenance page exists in the report (page count only, read from
-    the PDF in data/ocr/; no page content is opened).
+  - every value has a provenance page (the schema allows none only for
+    baseline output), and that page exists in the report (page count
+    only, read from the PDF in data/ocr/; no page content is opened).
 
 Also re-exports data/labels/extraction_record.schema.json from the pydantic
 model, for editor autocomplete.
@@ -60,6 +61,9 @@ def check(path: Path, splits: dict) -> list[str]:
                         "(final labels come from scripts/finalize_labels.py)")
     if kind and sourced:
         problems.append(f"values{sourced[:5]}: label_source is only for final label files")
+    unpaged = [i for i, v in enumerate(rec.values) if v.provenance.page is None]
+    if unpaged:
+        problems.append(f"values{unpaged[:5]}: no provenance page (labels always need one)")
     if rec.report_id not in splits:
         problems.append(f"{rec.report_id!r} is not in data/splits.json")
     pdf = OCR_DIR / f"{rec.report_id}.pdf"
@@ -67,7 +71,7 @@ def check(path: Path, splits: dict) -> list[str]:
         with pymupdf.open(pdf) as doc:
             n = doc.page_count
         for i, v in enumerate(rec.values):
-            if v.provenance.page > n:
+            if v.provenance.page is not None and v.provenance.page > n:
                 problems.append(f"values[{i}]: page {v.provenance.page} > {n} pages")
     else:
         problems.append(f"{pdf.name} not in data/ocr/; page numbers not checked")

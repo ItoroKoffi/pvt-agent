@@ -62,9 +62,9 @@ def on_page(values: list[dict], page: int) -> list[dict]:
     return [v | {"page": page} for v in values]
 
 
-def test_chunks_split_only_when_the_text_is_too_long() -> None:
-    assert direct.chunks(["a" * 10] * 5) == [[1, 2, 3, 4, 5]]
-    assert direct.chunks(["a" * 50] * 5, max_chars=150) == [[1, 2], [3, 4], [5]]
+def test_chunks_are_fixed_four_page_groups() -> None:
+    assert direct.chunks(3) == [[1, 2, 3]]
+    assert direct.chunks(9) == [[1, 2, 3, 4], [5, 6, 7, 8], [9]]
 
 
 def test_multi_page_reply_keeps_each_value_on_its_page() -> None:
@@ -72,7 +72,7 @@ def test_multi_page_reply_keeps_each_value_on_its_page() -> None:
         value("reservoir_temperature", 200, "°F", "UNKNOWN", 1) | {"page": 99}]
     vals = common.parse_multi_page(json.dumps({"values": items}), REPORT, [1, 2],
                                    ExtractionMethod.OCR_TEXT)
-    assert [v.provenance.page for v in vals] == [2, 1]  # page 99 is not in the call: first page
+    assert [v.provenance.page for v in vals] == [2, None]  # page 99 is not in the call: unknown
     assert {v.provenance.extraction_method for v in vals} == {ExtractionMethod.OCR_TEXT}
 
 
@@ -88,7 +88,20 @@ def test_direct_sends_all_pages_in_one_text_call(store, monkeypatch) -> None:
     run_dir = next((common.RUNS_DIR).glob("direct-*"))
     summary = json.loads((run_dir / "summary.json").read_text())
     assert summary["calls"] == 1 and summary["cost_usd"] == 0.001 and summary["values"] == 10
+    assert summary["chunk_pages"] == 4 and summary["no_valid_page"] == 0
     assert (run_dir / "record.json").exists()
+
+
+def test_direct_merges_chunks_and_counts_values_without_a_page(store, monkeypatch) -> None:
+    monkeypatch.setattr(store, "texts", lambda rid: PAGES * 2)  # 6 pages: chunks 1-4 and 5-6
+    seen: list = []
+    no_page = [value("reservoir_temperature", 200, "°F", "UNKNOWN", 1)]  # no "page" field
+    monkeypatch.setattr(llm, "chat", fake_chat([on_page(dl_page(), 2), no_page], seen))
+    values = direct.run_direct(REPORT, store)
+    assert len(seen) == 2 and "=== PAGE 5 ===" in seen[1]["messages"][0]["content"]
+    assert len(values) == 11 and values[-1].provenance.page is None
+    summary = json.loads(next(common.RUNS_DIR.glob("direct-*/summary.json")).read_text())
+    assert summary["chunks"] == 2 and summary["no_valid_page"] == 1
 
 
 def test_a_cut_off_reply_gives_no_values_and_no_retry(store, monkeypatch) -> None:
@@ -112,6 +125,7 @@ def test_rag_merges_groups_and_drops_repeats(store, monkeypatch) -> None:
     merged = rag.run_rag(REPORT, store)
     assert len(seen) == 2 and len(merged) == 12
     content = seen[0]["messages"][0]["content"]
-    assert any(part.get("type") == "image_url" for part in content)
+    images = [i for i, part in enumerate(content) if part.get("type") == "image_url"]
+    assert images and all(content[i - 1]["text"].startswith("Page ") for i in images)
     summary = json.loads(next(common.RUNS_DIR.glob("rag-*/summary.json")).read_text())
     assert summary["retrieved_pages"]["DL"][0] == 2

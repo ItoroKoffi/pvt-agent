@@ -11,8 +11,12 @@ no tools, no validation checks, no retries, no recovery.
 
 One addition is needed because a baseline call covers several pages while
 the agent's extractor sees one: MULTI_PAGE_NOTE asks for a "page" field on
-every value. Provenance file and method are still set here, not by the
-model.
+every value. A value whose page is missing or not one of the call's pages
+is kept with page None, which the scorer counts as wrong provenance; each
+run counts these (no_valid_page in summary.json). Provenance file and
+method are still set here, not by the model.
+
+Every raw extractor reply is saved to the run folder (replies.jsonl).
 """
 
 from __future__ import annotations
@@ -26,7 +30,7 @@ from pathlib import Path
 from typing import Any
 
 from pvt_agent import llm
-from pvt_agent.agent.tools import MAX_EXTRACTOR_TOKENS
+from pvt_agent.agent.tools import MAX_EXTRACTOR_TOKENS, same_value
 from pvt_agent.eval.score import score
 from pvt_agent.labeling import final_path, parse_reader_b_reply
 from pvt_agent.pages import PageStore
@@ -49,9 +53,9 @@ class CallLog:
     calls: list[dict[str, Any]] = field(default_factory=list)
 
     def add(self, result: llm.ChatResult | None, pages: list[int], error: str | None = None,
-            values: int = 0) -> None:
+            values: int = 0, no_valid_page: int = 0) -> None:
         self.calls.append({
-            "pages": pages, "values": values, "error": error,
+            "pages": pages, "values": values, "no_valid_page": no_valid_page, "error": error,
             "model": result.model if result else None,
             "prompt_tokens": result.prompt_tokens if result else None,
             "completion_tokens": result.completion_tokens if result else None,
@@ -62,6 +66,7 @@ class CallLog:
         def total(key: str) -> float:
             return sum(c[key] or 0 for c in self.calls)
         return {"calls": len(self.calls), "failed_calls": sum(bool(c["error"]) for c in self.calls),
+                "no_valid_page": int(total("no_valid_page")),
                 "prompt_tokens": int(total("prompt_tokens")),
                 "completion_tokens": int(total("completion_tokens")),
                 "cost_usd": round(total("cost"), 6),
@@ -89,17 +94,41 @@ def extract(messages: list[dict[str, Any]], report_id: str, pages: list[int],
     except json.JSONDecodeError as exc:
         log.add(result, pages, error=f"not JSON: {exc}")
         return []
-    log.add(result, pages, values=len(values))
+    log.add(result, pages, values=len(values),
+            no_valid_page=sum(v.provenance.page is None for v in values))
     return values
+
+
+def merge(merged: list[PVTValue], new: list[PVTValue]) -> int:
+    """Append the values of one call to `merged`, dropping repeats of
+    values from earlier calls; returns how many were dropped.
+
+    A repeat has the same property, test type, page, row pressure and
+    number (agent.tools.same_value, the key add_values uses), and each
+    earlier value absorbs at most one repeat. Equal values within one call
+    are kept: one row may print the same number twice (two GOR bases).
+    """
+    earlier, dropped = list(merged), 0
+    for v in new:
+        match = next((m for m in earlier if same_value(v, m)), None)
+        if match is None:
+            merged.append(v)
+        else:
+            earlier.remove(match)
+            dropped += 1
+    return dropped
 
 
 def parse_multi_page(text: str, report_id: str, pages: list[int],
                      method: ExtractionMethod) -> list[PVTValue]:
     """Values of a multi-page reply, each on the page the model named.
 
-    A value whose page is missing or not among `pages` goes to the first
-    page (a single-page call needs no page field). Items that fail the
-    schema are dropped, as parse_reader_b_reply reports them.
+    A value whose page is missing or not among `pages` gets page None: it
+    is kept (its number may be right) but its provenance is unknown, never
+    guessed. (Dev RAG run, before this: every value of such a call went to
+    the call's first page, a quarter of all values on both dev reports.)
+    Items that fail the schema are dropped, as parse_reader_b_reply
+    reports them.
     """
     data = json.loads(_json_text(text))
     items = data.get("values", []) if isinstance(data, dict) else data
@@ -108,13 +137,17 @@ def parse_multi_page(text: str, report_id: str, pages: list[int],
         if not isinstance(item, dict):
             continue
         try:
-            page = int(item.get("page"))
+            page: int | None = int(item.get("page"))
         except (TypeError, ValueError):
-            page = pages[0]
-        page = page if page in pages else pages[0]
-        values, _rejects = parse_reader_b_reply(json.dumps({"values": [item]}), report_id, page)
+            page = None
+        page = page if page in pages else None
+        # parse_reader_b_reply needs a page; the call's first page stands in
+        # and is replaced by None right after.
+        values, _rejects = parse_reader_b_reply(json.dumps({"values": [item]}), report_id,
+                                                page or pages[0])
         for v in values:
             v.provenance.extraction_method = method
+            v.provenance.page = page
         out += values
     return out
 
@@ -142,6 +175,7 @@ class BaselineRun:
         self.run_dir = RUNS_DIR / self.run_id
         self.run_dir.mkdir(parents=True, exist_ok=True)
         llm.set_run_id(self.run_id)
+        llm.set_reply_log(self.run_dir / "replies.jsonl")
 
     def finish(self, values: list[PVTValue], log: CallLog, details: dict[str, Any]) -> ExtractionRecord:
         """Write record.json, summary.json and (if labels exist) score.json."""
@@ -157,8 +191,10 @@ class BaselineRun:
                    "extractor_configured": llm.extractor_model(), **log.totals(), **details,
                    "call_log": log.calls}
         (self.run_dir / "summary.json").write_text(json.dumps(summary, indent=2))
+        llm.set_reply_log(None)
         print(f"{self.system}: {len(values)} values, {summary['calls']} calls "
-              f"({summary['failed_calls']} failed), ${summary['cost_usd']:.4f}, "
+              f"({summary['failed_calls']} failed), {summary['no_valid_page']} without a valid page, "
+              f"${summary['cost_usd']:.4f}, "
               f"{summary['prompt_tokens']} + {summary['completion_tokens']} tokens -> {self.run_dir}")
         labels = final_path(self.report_id)
         if labels.exists():
