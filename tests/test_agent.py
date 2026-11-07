@@ -210,6 +210,7 @@ def test_final_steps_message_and_summary(store, tmp_path) -> None:
     warn = next(e["message"]["content"] for e in trace(r) if e["type"] == "message"
                 and "steps left" in str(e["message"]))
     assert "Stop extracting" in warn and "run_checks" in warn and "submit" in warn
+    assert "not added yet, by page: none" in warn
     summary = json.loads((r.run_dir / "summary.json").read_text())
     assert summary["submitted"] is False and summary["hit_step_budget"] is True
     assert summary["steps"] == summary["max_steps"] == 5

@@ -49,7 +49,9 @@ DEFAULT_MAX_COST = 0.50  # USD per run
 WARN_STEPS_LEFT = 3
 COMPACT_MIN_CHARS = 400  # tool results shorter than this are never summarised
 FINAL_STEPS_MESSAGE = (
-    "{left} steps left. Stop extracting. In your next reply: run_checks. In the reply after "
+    "{left} steps left. Stop extracting. Candidates not added yet, by page: {pending}; they "
+    "are lost unless added. In your next reply: add_values for the ones to keep, then "
+    "run_checks. In the reply after "
     "it: update_value to add 'unresolved: <why>' flags to any remaining errors, skip_page "
     "(with the reason, e.g. 'out of steps') for each table page still to do: {todo}, then "
     "submit, all in that one reply (tool calls in one reply run in order; flag edits and "
@@ -196,7 +198,8 @@ def run_agent(
         left = cfg.max_steps - steps
         if left == WARN_STEPS_LEFT:
             warn = {"role": "user", "content": FINAL_STEPS_MESSAGE.format(
-                left=left, todo=tools.todo_pages() or "none")}
+                left=left, todo=tools.todo_pages() or "none",
+                pending=tools.pending_by_page() or "none")}
             messages.append(warn)
             trace.write("message", step=steps, message=warn)
 

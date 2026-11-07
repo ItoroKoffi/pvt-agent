@@ -101,7 +101,7 @@ def test_reextraction_replaces_candidates_not_yet_added(toolbox) -> None:
     first = tb.call("extract_from_page", {"page": 2})
     second = tb.call("extract_from_page", {"page": 2})
     assert len(first["candidates"]) == len(second["candidates"]) == 10
-    assert "10 candidates of the earlier reading" in second["replaced"]
+    assert "10 pending candidates of an earlier reading" in second["replaced"]
     added = tb.call("add_values", {"page": 2, "reason": "DL"})
     assert len(added["added"]) == 10 and set(added["added"]) == {f"c{i}" for i in range(11, 21)}
 
@@ -142,3 +142,24 @@ def test_page_index_result_is_compacted_to_the_current_todo(toolbox) -> None:
     result = tb.call("page_index", {})
     tb.skipped[2] = "composition"
     assert "todo now: none" in tb.summarize("page_index", {}, json.loads(json.dumps(result)))
+
+
+def test_a_focused_partial_reading_keeps_the_other_candidates(toolbox) -> None:
+    rs_only = [v for v in dl_page() if v["property"] == "solution_gor"]
+    tb = toolbox(pages=[dl_page(), rs_only])
+    tb.call("extract_from_page", {"page": 2})
+    second = tb.call("extract_from_page", {"page": 2, "focus": "the Rs column"})
+    assert "5 pending candidates" in second["replaced"]  # the 5 Rs values, read again
+    assert second["still_pending"].startswith("5 earlier candidates")  # Bo stays
+    assert len(tb.call("add_values", {"page": 2, "reason": "DL"})["added"]) == 10
+
+
+def test_page_text_reads_are_capped_until_the_page_is_extracted(toolbox) -> None:
+    tb = toolbox(pages=[dl_page()])
+    assert "text" in tb.call("read_page_text", {"page": 2})
+    assert "text" in tb.call("read_page_text", {"page": 2})
+    refused = tb.call("read_page_text", {"page": 2})
+    assert "DIFFERENTIAL VAPORIZATION" in refused["error"] and "skip_page(2" in refused["error"]
+    tb.call("extract_from_page", {"page": 2})
+    assert "text" in tb.call("read_page_text", {"page": 2})  # allowed again after extraction
+    assert tb.pending_by_page() == {2: 10}

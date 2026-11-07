@@ -116,6 +116,8 @@ LABEL CONVENTIONS (the record must follow them)
   when printed in the stock-tank row. Exception: a row marked as a single
   flash (often with a footnote mark) is FLASH, not SEPARATOR.
 - relative_volume is CCE only. DL "relative total volume" is not a target.
+- An oil_viscosity below 0.1 cP is gas viscosity (a DL table often has a
+  gas-viscosity column), which is not a target: remove such values.
 - The separator "volume factor" (separator oil per STB) is not oil_fvf.
 - A footnote that restates a measured bubble point is not a new value.
 - DL residual-oil gravity or density: oil_density, test_type DL, basis
@@ -226,6 +228,9 @@ Rules:
   DST even when it is printed in an ambient-temperature table.
 - Compressibility over an interval: the interval in "basis", its upper
   pressure in "pressure".
+- Gas viscosity is not oil_viscosity. A DL table may print a gas
+  viscosity column (values around 0.01-0.03 cP) next to the oil columns:
+  leave it out; oil viscosity is at least about 0.1 cP.
 - Leave out: compositions, molecular weights, Y-function, DL relative
   total volume, gas viscosity, specific volume, thermal expansion, pump readings,
   sample volumes, prose that only repeats a table number.

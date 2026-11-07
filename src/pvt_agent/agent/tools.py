@@ -44,11 +44,18 @@ extracted nor skipped with a reason (dev tuning round 1: the 34/10-7 run
 never extracted two pages that hold target values).
 
 Re-extraction and duplicates. A new reading of a page replaces the
-candidates of the earlier reading that were not added yet (all of them,
-or for a targeted reread those inside the target), and add_values skips a
-candidate that repeats a value already in the record (dev run 6407/9-1:
-pp.8 and 9 were read twice, both readings were added by page, and 89
-remove_value calls followed).
+earlier candidates of that page that were not added yet and that it read
+again (same property and row pressure); candidates it did not cover stay.
+add_values skips a candidate that repeats a value already in the record.
+(Dev run 6407/9-1: pp.8 and 9 were read twice, both readings were added
+by page, and 89 remove_value calls followed. Replacing every pending
+candidate instead lost 25 values on 34/10-7, when a focused reread of the
+viscosity column replaced the full reading of the DL table.)
+
+Page text. read_page_text of a page is refused after MAX_TEXT_READS reads
+since that page was last extracted (dev run 6407/9-1, round 2: 21 steps
+of read_page_text on the same pages, re-read as their texts were
+compacted, before the first extraction).
 
 Compaction. Once the model has acted on a tool result (is_used), the
 harness swaps it for summarize(...), a one-line summary that keeps what
@@ -92,6 +99,7 @@ PAGE_TEXT_CHARS = 5000  # read_page_text: enough for a dense table page
 OCR_HINT_CHARS = 4000  # extract_from_page: OCR hint sent with the image
 MAX_FINDINGS = 40  # run_checks: errors/warnings returned to the model
 MAX_REREADS = 2  # extract_from_page: rereads per page without a check naming the value
+MAX_TEXT_READS = 2  # read_page_text: reads of a page since it was last extracted
 PENDING_LINES = 8  # summarize: candidates not yet added, shown in full up to this many
 OLD_AFTER_STEPS = 4  # is_used: any result this many steps old counts as used
 HEADING_CHARS = 120  # summarize: start of a page's OCR text kept as its heading
@@ -134,6 +142,7 @@ class Toolbox:
         self._next_candidate = 1
         self.extractions: dict[int, int] = {}  # page -> extract_from_page calls
         self.skipped: dict[int, str] = {}  # page -> reason, from skip_page
+        self.text_reads: dict[int, int] = {}  # page -> read_page_text calls since extraction
         self._pages: list[PageInfo] | None = None  # page_index, built on first use
         self.checked_version: int | None = None  # record version of the last run_checks
         self.flagged: set[str] = set()  # value ids named by the last run_checks
@@ -215,7 +224,15 @@ class Toolbox:
                          for h in hits]}
 
     def tool_read_page_text(self, page: int) -> dict[str, Any]:
-        text = self.store.text(self.report_id, int(page))
+        page = int(page)
+        reads = self.text_reads.get(page, 0)
+        if reads >= MAX_TEXT_READS:
+            heading = self.page_infos()[page - 1].heading
+            return {"error": f"p.{page} text was already read {reads} times (heading: "
+                    f"\"{heading}\"). Decide now: extract_from_page({page}) or "
+                    f"skip_page({page}, reason)."}
+        self.text_reads[page] = reads + 1
+        text = self.store.text(self.report_id, page)
         out = {"page": page, "text": text[:PAGE_TEXT_CHARS]}
         if len(text) > PAGE_TEXT_CHARS:
             out["truncated"] = f"first {PAGE_TEXT_CHARS} of {len(text)} characters"
@@ -250,6 +267,7 @@ class Toolbox:
         self.cost += result.cost or 0.0
         self.extractions[page] = rereads + 1
         self.extracted_at[page] = self.step
+        self.text_reads[page] = 0
         self.on_event("extractor_call", {
             "page": page, "focus": focus, "target": target, "model": result.model,
             "prompt_tokens": result.prompt_tokens, "completion_tokens": result.completion_tokens,
@@ -270,10 +288,11 @@ class Toolbox:
         # extractor still sent 9 such values on 6407/9-1 p.9.
         not_cce = [v for v in values if v.property == P.RELATIVE_VOLUME and v.test_type == TT.DL]
         values = [v for v in values if v not in not_cce]
-        # This reading replaces the earlier one's candidates (in its scope)
-        # that were not added, so add_values by page can't add both.
-        replaced = [c for c, v in self.candidates.items() if v.provenance.page == page
-                    and (want is None or want.matches(v))]
+        # This reading replaces the earlier pending candidates it read again
+        # (same property and row), so add_values by page can't add both;
+        # a focused reading of one column leaves the other columns' alone.
+        replaced = [c for c, old in self.candidates.items() if old.provenance.page == page
+                    and any(_same_row(old, new) for new in values)]
         for c in replaced:
             del self.candidates[c]
         lines = []
@@ -290,13 +309,28 @@ class Toolbox:
             if dropped:
                 out["outside_target"] = f"{dropped} other values left out"
         if replaced:
-            out["replaced"] = (f"{len(replaced)} candidates of the earlier reading of p.{page} "
-                               f"were dropped ({', '.join(replaced)}); add from this one")
+            out["replaced"] = (f"{len(replaced)} pending candidates of an earlier reading of "
+                               f"p.{page} were read again and dropped ({', '.join(replaced)})")
+        kept = [c for c, v in self.candidates.items()
+                if v.provenance.page == page and c not in self._new_ids(lines)]
+        if kept:
+            out["still_pending"] = f"{len(kept)} earlier candidates of p.{page} not added yet"
         if rejects or not_cce:
             out["rejected"] = [r.error[:160] for r in rejects] + (
                 [f"{len(not_cce)} DL relative_volume values left out: relative_volume is CCE "
                  "only, and DL relative total volume is not a target"] if not_cce else [])
         return out
+
+    @staticmethod
+    def _new_ids(lines: list[str]) -> set[str]:
+        return {line.split(" ", 1)[0] for line in lines}
+
+    def pending_by_page(self) -> dict[int, int]:
+        """Candidates not added yet, counted per page."""
+        out: dict[int, int] = {}
+        for v in self.candidates.values():
+            out[v.provenance.page] = out.get(v.provenance.page, 0) + 1
+        return dict(sorted(out.items()))
 
     def _target(self, page: int, target: dict[str, Any]) -> _Target:
         """Resolve a target {value_id | property, pressure} for a reread of `page`."""
@@ -581,6 +615,15 @@ class _Target:
     def matches(self, v: PVTValue) -> bool:
         return ((self.prop is None or v.property.value == self.prop)
                 and (self.pressure is None or _same_pressure(v, self.pressure)))
+
+
+def _same_row(a: PVTValue, b: PVTValue) -> bool:
+    """Same property in the same table row (row pressure), for replacing
+    candidates on a new reading of a page. The test type is not compared:
+    a reread may correct it."""
+    if a.property != b.property or (a.pressure is None) != (b.pressure is None):
+        return False
+    return a.pressure is None or _same_pressure(b, a.pressure.value)
 
 
 def _same_value(a: PVTValue, b: PVTValue) -> bool:
