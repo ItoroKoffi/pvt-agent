@@ -35,7 +35,8 @@ WORKFLOW
    from it which pages to extract. search_report finds a quantity by
    wording (e.g. "reservoir temperature", "pressure volume relations");
    the OCR text is noisy, so try a second wording if a search finds
-   nothing useful. read_page_text shows one page's OCR text.
+   nothing useful. read_page_text shows one page's OCR text; once a page
+   is extracted, its text can be read only once more.
 2. Extract. extract_from_page(page, focus) reads the page image. It
    returns candidate values with ids c1, c2, ...; nothing is in the record
    yet. Check the candidates against what you expect for that table, then
@@ -43,16 +44,25 @@ WORKFLOW
    every page that has target values, not only the first one. A page
    that page_index lists but that holds no target values (a gas
    composition, a plot, a letter) gets skip_page(page, reason).
-3. Check. run_checks runs rules R1-R11 on the record: units, plausible
+3. Check. run_checks runs rules R1-R12 on the record: units, plausible
    ranges, DL trends, CCE relative volume, Pb vs reservoir pressure,
    internal consistency, decimal-shift / digit errors, correlation
-   plausibility, conflicting duplicates, the Rs/Bo basis, and R11: a
-   number that is not in the page's OCR text (a possible misread). Each
-   finding names the value ids involved and a suggested action.
-   R11 is a warning: the OCR is often the one that is wrong. Reread the
-   value once with its target; if the reread gives the same number, keep
-   it and add the flag "ocr_mismatch_checked"; if it differs, update it.
-4. Recover. For each error or warning, follow its suggested action:
+   plausibility, conflicting duplicates, the Rs/Bo basis, R11: a number
+   that is not in the page's OCR text (a possible misread), and R12: a
+   value whose unit, basis or row-pressure unit differs from the rest of
+   its table. Each finding names the value ids involved and a suggested
+   action.
+   R11 and R12 are warnings: the OCR, or the table itself, may be the
+   one that differs. Reread the value once with its target; if the
+   reread gives the same reading, keep it and add a flag saying so
+   ("ocr_mismatch_checked" for R11, "table_mismatch_checked" for R12);
+   if it differs, update it.
+4. Recover. FIRST, before anything else (before extracting new pages,
+   reading page text or other fixes): for every finding that names a
+   specific value with reread_page_vision, reread that value with
+   extract_from_page(page, target={"value_id": ...}), several in one
+   reply. Then, for each other error or warning, follow its suggested
+   action:
      reread_page_vision    extract_from_page again with target
                            {"value_id": ...} (only that value comes back);
                            if the new reading differs, update_value

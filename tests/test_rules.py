@@ -210,3 +210,52 @@ def test_oil_density_in_api_is_checked_as_g_cm3(clean) -> None:
     i = first(clean, P.OIL_DENSITY, TT.DL)
     rec = with_value(clean, i, value=35.6, unit_as_printed="°API")
     assert not [r for r in run_checks(rec).results if i in r.values and r.rule_id in ("R1", "R2")]
+
+
+# -- R12 table consistency -------------------------------------------------------------
+
+
+def _dl(record, prop: P) -> list[int]:
+    return [i for i, v in enumerate(record.values) if v.property == prop and v.test_type == TT.DL]
+
+
+def r12(record) -> list:
+    return [r for r in run_checks(record).results if r.rule_id == "R12"]
+
+
+def test_r12_unit_from_another_column(clean) -> None:
+    i = _dl(clean, P.SOLUTION_GOR)[2]
+    bo_unit = clean.values[_dl(clean, P.OIL_FVF)[0]].unit_as_printed
+    (finding,) = r12(with_value(clean, i, unit_as_printed=bo_unit))
+    assert finding.severity == Severity.WARN and finding.values == (i,)
+    assert finding.suggested_action == Action.REREAD_PAGE_VISION and finding.target
+
+
+def test_r12_one_row_pressure_read_as_absolute(clean) -> None:
+    i = _dl(clean, P.OIL_FVF)[3]
+    p = clean.values[i].pressure
+    (finding,) = r12(with_value(clean, i, pressure=p.model_copy(update={"unit": "psia"})))
+    assert finding.values == (i,) and "row pressure unit" in finding.message
+
+
+def test_r12_reference_basis_minority(clean) -> None:
+    i = _dl(clean, P.SOLUTION_GOR)[1]
+    findings = r12(with_value(clean, i, basis="scf per barrel of stock tank oil"))
+    assert [f.values for f in findings] == [(i,)] and "reference basis" in findings[0].message
+
+
+def test_r12_needs_a_strict_majority(clean) -> None:
+    rec = clean.model_copy(deep=True)
+    idx = _dl(rec, P.SOLUTION_GOR)[:4]
+    rec.values = [v for k, v in enumerate(rec.values) if k in idx or v.property != P.SOLUTION_GOR]
+    rs = [k for k, v in enumerate(rec.values) if v.property == P.SOLUTION_GOR]
+    for k in rs[:2]:  # two and two: no majority, nothing to say
+        rec.values[k] = rec.values[k].model_copy(update={"unit_as_printed": "SCF/STB"})
+    assert r12(rec) == []
+
+
+def test_r12_catches_a_row_pressure_gauge_corruption(clean) -> None:
+    import random
+    i = _dl(clean, P.OIL_DENSITY)[2]
+    bad, _ = perturb.corrupt_gauge_absolute_mixup(clean.values[i], random.Random(0), [])
+    assert [f.values for f in r12(with_value(clean, i, pressure=bad.pressure))] == [(i,)]

@@ -57,10 +57,13 @@ MAX_EXTRACTOR_TOKENS, not JSON, or an LLM error is a failed extraction:
 it is logged, the page does not count as extracted, and the agent may
 retry it once; after a second failure it is told to skip the page.
 
-Page text. read_page_text of a page is refused after MAX_TEXT_READS reads
-since that page was last extracted (dev run 6407/9-1, round 2: 21 steps
-of read_page_text on the same pages, re-read as their texts were
-compacted, before the first extraction).
+Page text. Before a page is extracted, read_page_text of it is refused
+after MAX_TEXT_READS reads (dev run 6407/9-1, round 2: 21 steps of
+read_page_text on the same pages, re-read as their texts were compacted,
+before the first extraction). Once it is extracted, only
+MAX_TEXT_READS_AFTER_EXTRACTION more reads are allowed for the rest of the
+run (agent v2): a doubt about a value read from the image is settled by a
+targeted reread of the image, not by the OCR text.
 
 Compaction. Once the model has acted on a tool result (is_used), the
 harness swaps it for summarize(...), a one-line summary that keeps what
@@ -104,7 +107,8 @@ PAGE_TEXT_CHARS = 5000  # read_page_text: enough for a dense table page
 OCR_HINT_CHARS = 4000  # extract_from_page: OCR hint sent with the image
 MAX_FINDINGS = 40  # run_checks: errors/warnings returned to the model
 MAX_REREADS = 2  # extract_from_page: rereads per page without a check naming the value
-MAX_TEXT_READS = 2  # read_page_text: reads of a page since it was last extracted
+MAX_TEXT_READS = 2  # read_page_text: reads of a page before its first extraction
+MAX_TEXT_READS_AFTER_EXTRACTION = 1  # read_page_text: reads of a page once it is extracted (v2)
 # extract_from_page: completion-token cap per extractor call (reasoning
 # included). The largest dev call that returned an answer used 28k; calls
 # that ran on to the 131k model limit returned nothing (3 of 22 Mistral
@@ -153,7 +157,8 @@ class Toolbox:
         self._next_candidate = 1
         self.extractions: dict[int, int] = {}  # page -> extract_from_page calls
         self.skipped: dict[int, str] = {}  # page -> reason, from skip_page
-        self.text_reads: dict[int, int] = {}  # page -> read_page_text calls since extraction
+        self.text_reads: dict[int, int] = {}  # page -> read_page_text calls before extraction
+        self.text_reads_after: dict[int, int] = {}  # page -> read_page_text calls after it
         self.failed: dict[int, int] = {}  # page -> failed extractions
         self._listed: dict[tuple[Any, Any], tuple[int, int]] = {}  # list_values args -> (version, step)
         self._pages: list[PageInfo] | None = None  # page_index, built on first use
@@ -238,6 +243,14 @@ class Toolbox:
 
     def tool_read_page_text(self, page: int) -> dict[str, Any]:
         page = int(page)
+        if page in self.extractions:
+            after = self.text_reads_after.get(page, 0)
+            if after >= MAX_TEXT_READS_AFTER_EXTRACTION:
+                return {"error": f"p.{page} is extracted and its text was read again already. "
+                        "To check a value, extract_from_page with a target "
+                        '{"value_id": ...}; otherwise move on.'}
+            self.text_reads_after[page] = after + 1
+            return self._page_text(page)
         reads = self.text_reads.get(page, 0)
         if reads >= MAX_TEXT_READS:
             heading = self.page_infos()[page - 1].heading
@@ -245,6 +258,9 @@ class Toolbox:
                     f"\"{heading}\"). Decide now: extract_from_page({page}) or "
                     f"skip_page({page}, reason)."}
         self.text_reads[page] = reads + 1
+        return self._page_text(page)
+
+    def _page_text(self, page: int) -> dict[str, Any]:
         text = self.store.text(self.report_id, page)
         out = {"page": page, "text": text[:PAGE_TEXT_CHARS]}
         if len(text) > PAGE_TEXT_CHARS:

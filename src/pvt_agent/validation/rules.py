@@ -33,6 +33,10 @@ Rules:
         (separator/corrected) must match the test type
     R11 OCR cross-check (warn): a value read by vision whose number is not in
         its page's OCR text; needs the OCR text (run_checks(..., ocr=...))
+    R12 table consistency (warn): within one table (same page and
+        table_label), a value whose unit or Rs/Bo reference basis differs
+        from the majority of its property's values, or whose row-pressure
+        unit differs from the majority of the table's rows
 
 All values are compared in field units (units.FIELD_UNIT). Values whose
 unit can't be converted are reported by R1 and skipped by the numeric
@@ -859,13 +863,89 @@ def r11_ocr_cross_check(ctx: _Ctx) -> list[CheckResult]:
 
 
 # --------------------------------------------------------------------------
+# R12 table consistency
+# --------------------------------------------------------------------------
+
+
+def _unit_key(unit: str | None) -> str:
+    """Unit text compared within a table: case, spaces and dots ignored
+    (the same normalisation as labeling.normalize_unit_text)."""
+    return "".join(ch for ch in (unit or "").lower() if not ch.isspace() and ch != ".")
+
+
+def _table_key(v: PVTValue) -> tuple[int, str] | None:
+    label = " ".join((v.provenance.table_label or "").lower().split())
+    return (v.provenance.page, label) if label and v.provenance.page is not None else None
+
+
+def _minority(ctx: _Ctx, idxs: list[int], key: Callable[[int], str | None]) -> list[int]:
+    """Values of `idxs` whose key differs from a strict majority's (keys of
+    None are left out: nothing stated, nothing to compare)."""
+    keyed = [(i, k) for i in idxs if (k := key(i)) is not None]
+    if len(keyed) < ctx.cfg.r12_min_values:
+        return []
+    counts: dict[str, int] = defaultdict(int)
+    for _, k in keyed:
+        counts[k] += 1
+    top, n = max(counts.items(), key=lambda kv: kv[1])
+    if n * 2 <= len(keyed):  # no strict majority: e.g. two GOR bases per separator row
+        return []
+    return [i for i, k in keyed if k != top]
+
+
+def r12_table_consistency(ctx: _Ctx) -> list[CheckResult]:
+    """Warn about a value that disagrees with the rest of its table.
+
+    A table is the values sharing a page and a table_label. One column of
+    a printed table has one unit and one basis, and the table has one
+    pressure column, so a value that differs from the majority was likely
+    read from the wrong header or the wrong table: a unit from the next
+    column, residual-oil vs stock-tank basis, psig read as psia on one row.
+    "Basis" is the Rs/Bo reference basis that R10 reads from the unit or
+    basis text (units.reference_basis), not the free basis text, which
+    rightly differs row by row (separator stage conditions, compressibility
+    intervals). A warning, with a targeted reread of that value.
+    """
+    tables: dict[tuple[int, str], list[int]] = defaultdict(list)
+    for i, v in enumerate(ctx.v):
+        if (key := _table_key(v)) is not None:
+            tables[key].append(i)
+    out = []
+    for (page, label), idxs in sorted(tables.items()):
+        by_prop: dict[P, list[int]] = defaultdict(list)
+        for i in idxs:
+            by_prop[ctx.v[i].property].append(i)
+        odd: dict[int, list[str]] = defaultdict(list)
+        for prop, group in by_prop.items():
+            for i in _minority(ctx, group, lambda i: _unit_key(ctx.v[i].unit_as_printed)):
+                odd[i].append(f"unit {ctx.v[i].unit_as_printed!r}")
+            for i in _minority(ctx, group, lambda i: (b.stated.value if (b := reference_basis(
+                    ctx.v[i].property, ctx.v[i].test_type, ctx.v[i].unit_as_printed,
+                    ctx.v[i].basis)).stated else None)):
+                odd[i].append("reference basis")
+        for i in _minority(ctx, idxs, lambda i: _unit_key(ctx.v[i].pressure.unit)
+                           if ctx.v[i].pressure else None):
+            odd[i].append(f"row pressure unit {ctx.v[i].pressure.unit!r}")
+        for i, what in sorted(odd.items()):
+            v = ctx.v[i]
+            out.append(CheckResult(
+                "R12", Severity.WARN,
+                f"{_desc(ctx, i)}: {' and '.join(what)} differs from the rest of its table "
+                f"({v.provenance.table_label!r}, p.{page}); reread that value",
+                (i,), Action.REREAD_PAGE_VISION,
+                target={"property": v.property.value,
+                        "pressure": v.pressure.value if v.pressure else None}))
+    return out
+
+
+# --------------------------------------------------------------------------
 # Entry point
 # --------------------------------------------------------------------------
 
 ALL_RULES: list[Rule] = [
     r1_units, r2_ranges, r3_dl_trends, r4_cce, r5_pb_vs_reservoir,
     r6_consistency, r7_decimal_shift, r8_correlations, r9_duplicates, r10_basis,
-    r11_ocr_cross_check,
+    r11_ocr_cross_check, r12_table_consistency,
 ]
 
 

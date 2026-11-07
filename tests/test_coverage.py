@@ -162,8 +162,11 @@ def test_page_text_reads_are_capped_until_the_page_is_extracted(toolbox) -> None
     refused = tb.call("read_page_text", {"page": 2})
     assert "DIFFERENTIAL VAPORIZATION" in refused["error"] and "skip_page(2" in refused["error"]
     tb.call("extract_from_page", {"page": 2})
-    assert "text" in tb.call("read_page_text", {"page": 2})  # allowed again after extraction
-    assert tb.pending_by_page() == {2: 10}
+    assert "text" in tb.call("read_page_text", {"page": 2})  # one more read after extraction
+    assert "target" in tb.call("read_page_text", {"page": 2})["error"]
+    tb.call("extract_from_page", {"page": 2, "focus": "Rs"})
+    assert "error" in tb.call("read_page_text", {"page": 2})  # a reread doesn't reset it
+    assert set(tb.pending_by_page()) == {2}
 
 
 def test_a_cut_off_extraction_fails_and_may_be_retried_once(toolbox, tmp_path) -> None:

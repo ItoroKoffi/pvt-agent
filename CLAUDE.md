@@ -85,7 +85,7 @@ src/pvt_agent/
     units.py              printed units -> field units; gauge/absolute; Rs/Bo basis
     correlations.py       Standing, Vasquez-Beggs, Beggs-Robinson; DL->separator correction
     config.py             ALL validation thresholds (tune on dev only)
-    rules.py              R1-R11 -> ValidationReport with suggested recovery actions
+    rules.py              R1-R12 -> ValidationReport with suggested recovery actions
     ocr_match.py          R11: is a number in the page's OCR text (OCR-noise tolerant)
     synthetic.py          clean, physically consistent synthetic black-oil record
     perturb.py            error injectors (each names the rule that should catch it) + single-value corruptors
@@ -101,6 +101,7 @@ scripts/                  command-line data pipeline (see data/README.md)
   compare_labels.py       Reader A vs B -> data/labels/<id>.review.xlsx (conventions pre-filled)
   finalize_labels.py      agreed values + review answers -> data/labels/<id>.json
   r11_dev_rate.py         how often R11 fires on the dev labels (false-alarm rate)
+  r12_dev_rate.py         the same for R12 (table consistency)
 tests/                    pytest; data-dependent tests skip if data/ocr is missing
 data/
   splits.json             dev/test split (in git)

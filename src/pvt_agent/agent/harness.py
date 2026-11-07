@@ -50,7 +50,7 @@ from pvt_agent.agent.tools import TOOL_SPECS, Mode, Toolbox
 from pvt_agent.paths import RUNS_DIR
 from pvt_agent.schema import ExtractionRecord
 
-DEFAULT_MAX_STEPS = 30
+DEFAULT_MAX_STEPS = 40  # agent v2 (v1: 30; both v1 error-injection runs used all 30)
 DEFAULT_MAX_COST = 0.50  # USD per run
 WARN_STEPS_LEFT = 3
 COMPACT_MIN_CHARS = 400  # tool results shorter than this are never summarised

@@ -165,3 +165,49 @@ What the run showed about the setup (not to be tuned on):
   as warnings instead of being reread: recovery here is limited by the
   step budget as much as by detection.
 - No false fixes: the agent changed none of the correct values.
+
+## Agent v2: why and what changed
+
+One documented tuning round on the dev reports, after `agent-freeze-v1`.
+No test report had been opened (pages, OCR text or images), so the split
+rule allows it. It ends with tag `agent-freeze-v2`.
+
+**Why.** The v1 error-injection check on 6407/9-1 (above) showed three
+gaps. (1) No rule caught a psig/psia swap on a row pressure, or a unit
+read from the neighbouring column unless R1 happened to reject it.
+(2) Detected errors often weren't reread: on p.11 the agent added
+"unresolved" flags to three R2 errors instead of a targeted reread, and
+left an R11 warning and two R6/R8 warnings alone. (3) Both corrupted runs
+used all 30 steps and ended in a forced submit, after 26 read_page_text
+calls each.
+
+**What changed.**
+- **R12, table consistency** (`rules.r12_table_consistency`, warning,
+  targeted `reread_page_vision`). A table is the values sharing a page and
+  `table_label`. Within it, each property's values should share the unit
+  and the Rs/Bo reference basis, and all rows the row-pressure unit; a
+  value outside a strict majority (at least `r12_min_values` = 3 values
+  stating it) is flagged. "Basis" is the residual-oil vs stock-tank basis
+  R10 already reads from the unit and basis text, not the free basis text:
+  on the dev labels that text rightly differs row by row (separator stage
+  conditions, compressibility intervals, the residual-oil row), and
+  comparing it would flag correct values all the time. The row-pressure
+  unit is checked because that is exactly the gap in (1).
+- **False alarms of R12 on the dev labels** (`scripts/r12_dev_rate.py`):
+  6407/9-1 1 of 158, 34/10-7 0 of 126, so 1 of 284 (0.4%). The one is the
+  DL residual-oil density on 6407/9-1 p.9, printed in °API while the rest
+  of that column is gm/cc: a real feature of the table. Left as is: it
+  costs one targeted reread per run, and the reread confirms it.
+- **Recovery priority in the system prompt.** When a check names a value
+  with `reread_page_vision`, the agent rereads that value with a target
+  first, before extracting new pages, reading page text or other fixes.
+  R11 and R12 confirmations get a flag ("ocr_mismatch_checked",
+  "table_mismatch_checked").
+- **read_page_text after extraction.** Once a page is extracted, its text
+  can be read once more for the rest of the run (it was: twice more after
+  each extraction). Note: in the v1 runs most text reads came *before* a
+  page's first extraction (23 of 26 in the corrupted run, 24 of 27 in a
+  clean one), which the earlier cap of 2 per page still governs, so this
+  cap saves only a few steps.
+- **Step budget 40** (was 30). The cost cap stays $0.50; v1 runs cost
+  about $0.02.

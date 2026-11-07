@@ -131,6 +131,10 @@ class Thresholds:
     # of 1 or 2 values says nothing about the OCR layer).
     r11_min_page_values: int = 4
 
+    # R12: a table column (or the table's pressure column) needs this many
+    # values with a stated unit/basis before its majority means anything.
+    r12_min_values: int = 3
+
     def range_for(self, prop: P, test_type: TT) -> tuple[float, float] | None:
         """R2 plausible range for a property measured in a given test."""
         if prop == P.GAS_GRAVITY and test_type == TT.DL:
