@@ -98,6 +98,40 @@ names a report.
   measured viscosity tables; ambient-temperature saturation checks of
   transferred samples.
 
+### `separator_stage_conditions`
+Every separator-test value carries a stage pressure and temperature. A
+stage's GOR and gas gravity take that stage's row; the stock-tank stage
+(0 psig, 0 bar) is a stage too. Stock-tank gravity and the test's Bo
+(Bofb) are results of the whole test and take the first-stage pressure,
+the one the test is named by, even where the page prints them in the
+stock-tank row. Stock-tank gravity takes the reference temperature
+printed with its unit (`units_as_printed`); Bofb takes the stage
+temperature. As in the dev labels: 6407/9-1 p.11 (38.4 °API at 450 psig,
+60 °F; Bofb 1.233 at 450 psig, 61 °F) and 34/10-7 p.22 (each stage row).
+Written down 2026-11-06 (agent tuning round 2).
+
+### `dl_relative_total_volume`
+`relative_volume` is the CCE relative volume (V/Vb, V/Vsat) only. The
+differential liberation "relative total volume" (Bt: oil plus liberated
+gas per barrel of residual oil) is not `relative_volume` and is not a
+target property; it is not labeled. No dev label has a DL
+`relative_volume`. Written down 2026-11-06 (agent tuning round 2).
+
+### `cce_compressibility`
+Oil compressibility read from a CCE, pressure-volume or "volumetric data"
+table is `test_type: CCE` (6407/9-1 p.7, 34/10-7 p.10). A summary line
+that names no test ("compressibility at bubble point", 34/10-7 p.4) stays
+UNKNOWN (`test_types`). Written down 2026-11-06 (agent tuning round 2).
+
+### `wireline_samples_not_dst`
+A wireline formation-tester sample (RFT, MDT, FMT chamber) is not a DST.
+Its values take the lab test run on it: a flash of the chamber fluid is
+FLASH, and a saturation pressure checked at ambient temperature is
+UNKNOWN, like any ambient-temperature check (6407/9-1 p.5, "summation of
+data from RFT chamber": the < 700 psig bubble point at 60 °F is UNKNOWN,
+the flash values are FLASH). DST is only for a measurement made in the
+field. Written down 2026-11-06 (agent tuning round 2).
+
 ## How the code applies them
 
 The code looks only at what the readers recorded: unit, conditions, basis,

@@ -102,6 +102,17 @@ LABEL CONVENTIONS (the record must follow them)
   differential test are DL; a field (wellsite/DST) measurement is DST;
   reservoir temperature and pressure, summary values naming no test and
   separate viscosity tables are UNKNOWN.
+- Compressibility from a CCE / pressure-volume / volumetric-data table is
+  CCE; a summary line "compressibility at bubble point" naming no test is
+  UNKNOWN.
+- A wireline formation-tester sample (RFT, MDT, FMT) is not a DST: its
+  values take the test run on it in the lab (FLASH, CCE, ...), and a
+  saturation pressure checked at ambient temperature is UNKNOWN.
+- Separator tests: a stage's GOR and gas gravity carry that stage's
+  pressure and temperature (the stock-tank stage at 0 too); stock-tank
+  gravity and the test's Bo (Bofb) carry the FIRST-stage pressure, even
+  when printed in the stock-tank row.
+- relative_volume is CCE only. DL "relative total volume" is not a target.
 - The separator "volume factor" (separator oil per STB) is not oil_fvf.
 - A footnote that restates a measured bubble point is not a new value.
 - DL residual-oil gravity or density: oil_density, test_type DL, basis
@@ -189,15 +200,28 @@ Rules:
   a viscosity or DL table, and not a footnote that restates it.
 - reservoir_temperature only where the page calls it reservoir or
   bottom-hole temperature, not from a table title such as "AT 72.8 C".
-- Separator tests: each stage's GOR with that stage's pressure and
-  temperature (a row marked as a single flash is FLASH, see above);
-  stock-tank gravity and the test's Bo (Bofb) with the first-stage
-  pressure; gas gravity per stage. The "separator volume factor" is not
-  oil_fvf: leave it out.
+- Separator tests: every value carries a stage pressure and temperature.
+  Each stage's GOR and gas gravity: that stage's row (the stock-tank
+  stage, at 0 psig or 0 bar, is a stage too; a row marked as a single
+  flash is FLASH, see above). Stock-tank gravity and the test's Bo
+  (Bofb) are results of the whole test: give them the FIRST-stage
+  pressure (the pressure the test is named by) and that stage's
+  temperature, even when they are printed in the stock-tank row. The
+  "separator volume factor" is not oil_fvf: leave it out.
+- relative_volume comes only from CCE / pressure-volume tables (V/Vb,
+  V/Vsat). A differential liberation "relative total volume" (Bt, total
+  volume of oil and gas per residual barrel) is NOT relative_volume and
+  not a target: leave it out.
+- Compressibility from a CCE, pressure-volume or "volumetric data" table
+  is test_type CCE. Only a summary line that names no test is UNKNOWN.
+- Wireline formation-tester samples (RFT, MDT, FMT chambers) are not DST.
+  Their values take the lab test run on them (a flash of the chamber
+  fluid is FLASH); a saturation pressure checked at ambient temperature
+  is UNKNOWN, like any ambient check. DST is only a field measurement.
 - Compressibility over an interval: the interval in "basis", its upper
   pressure in "pressure".
-- Leave out: compositions, molecular weights, Y-function, relative total
-  volume, gas viscosity, specific volume, thermal expansion, pump readings,
+- Leave out: compositions, molecular weights, Y-function, DL relative
+  total volume, gas viscosity, specific volume, thermal expansion, pump readings,
   sample volumes, prose that only repeats a table number.
 - flags: "inequality_lt" / "inequality_gt"; "handwritten"; "calculated" if
   the page says values are calculated or simulated; "illegible" if you

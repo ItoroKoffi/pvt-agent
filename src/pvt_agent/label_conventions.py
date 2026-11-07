@@ -67,12 +67,20 @@ CONVENTIONS: dict[str, str] = {
                                     "test_type UNKNOWN; the scorer ignores their test_type",
     "residual_oil_is_oil_density": "DL residual oil gravity/density is oil_density (°API "
                                    "allowed), basis 'residual oil', not stock_tank_api_or_density",
-    # The two below state how the finalized labels already read; no review
+    # The ones below state how the finalized labels already read; no review
     # row depends on them. They are here so the list matches CONVENTIONS.md.
     "column_symbols_not_units": "a column symbol naming the quantity (Bod, Rsd, Bg, Z, V/Vsat) "
                                 "is not a unit; the units row or a footnote gives the unit",
     "test_types": "general test-type rules (single-stage flash = FLASH, field measurement = DST, "
                   "summary values naming no test = UNKNOWN, ...); see CONVENTIONS.md",
+    "separator_stage_conditions": "separator values carry their stage pressure and temperature; "
+                                  "stock-tank gravity and Bofb the first-stage pressure",
+    "dl_relative_total_volume": "relative_volume is CCE only; DL relative total volume is not "
+                                "a target",
+    "cce_compressibility": "compressibility from a CCE / pressure-volume / volumetric-data table "
+                           "is CCE",
+    "wireline_samples_not_dst": "RFT/MDT/FMT samples are not DST: the lab test's type, UNKNOWN "
+                                "for an ambient saturation check",
 }
 
 # Reservoir conditions describe the reservoir, not the result of a lab
