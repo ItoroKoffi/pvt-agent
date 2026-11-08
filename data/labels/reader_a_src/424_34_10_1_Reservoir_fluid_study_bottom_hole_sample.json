@@ -1,0 +1,859 @@
+{
+ "report_id": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample",
+ "lab": "Statoil Reservoir Laboratory",
+ "report_date": "25.10.78",
+ "fluid_type": "oil",
+ "notes": "Reader A. Bottom hole sample BHS 1a 2401/1, DST no. 2. All gas and oil volumes at SC 15°C and 1 atm (p.3). Most values are printed in metric units with a field-unit restatement in parentheses; both are labeled and every restatement carries a label question. pp.11-13 are plots. The procedure (p.3) repeats summary values, except the ambient-temperature bubble point, which is labeled.",
+ "tables": [
+  {
+   "page": 6,
+   "table": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+   "test": "CCE",
+   "T": "71.67 °C",
+   "P": "BAR",
+   "cols": [
+    "-",
+    "relative_volume||relative volume (experimental value)",
+    "-"
+   ],
+   "rows": [
+    "392.7 (5696) 0.9843 -",
+    "368.2 (5341) 0.9871 -",
+    "343.9 (4988) 0.9900 -",
+    "319.2 (4629) 0.9929 -",
+    "293.9 (4263) 0.9961 -",
+    "265.3 (3847) 0.9997 -",
+    "260.2 (3774) 1.0000 -",
+    "258.4 (3748) 1.0012 5.84",
+    "254.5 (3691) 1.0044 5.09",
+    "244.7 (3549) 1.0118 5.36",
+    "234.9 (3406) 1.0205 5.26",
+    "224.6 (3257) 1.0310 5.12",
+    "214.3 (3108) 1.0423 5.07",
+    "205.7 (2984) 1.0534 4.96",
+    "191.7 (2781) 1.0746 4.79",
+    "176.5 (2560) 1.1024 4.63",
+    "159.3 (2311) 1.1420 4.46",
+    "128.5 (1863) 1.2523 4.06",
+    "105.9 (1536) 1.3818 3.82",
+    "75.0 (1088) 1.7101 3.48",
+    "56.4 (818) 2.0899 3.32"
+   ]
+  },
+  {
+   "page": 7,
+   "table": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+   "test": "DL",
+   "T": "71.67 °C",
+   "P": "BAR",
+   "col_flags": {
+    "DUAL": "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+   },
+   "star": "* NB! Values picked off plot (Z vs p). No experimental values obtained.",
+   "cols": [
+    "-",
+    "oil_fvf||(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+    "solution_gor|m3/m3|(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+    "solution_gor|SCF/BBL|(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C|DUAL",
+    "oil_density|g/cc|density of saturated oil",
+    "gas_gravity||specific gravity gas",
+    "gas_z_factor||Z factor gas"
+   ],
+   "rows": [
+    "392.7 (5696) 1.2550 - - 0.7685 - -",
+    "368.2 (5341) 1.2586 - - 0.7663 - -",
+    "343.9 (4988) 1.2622 - - 0.7640 - -",
+    "319.2 (4629) 1.2660 - - 0.7618 - -",
+    "293.9 (4263) 1.2700 - - 0.7594 - -",
+    "265.3 (3847) 1.2747 - - 0.7566 - -",
+    "260.2 (3774) 1.2750 104.0 (584.4) 0.7564 - -",
+    "246.1 (3570) 1.2573 96.0 (539.8) 0.7622 0.623 0.8997",
+    "214.8 (3115) 1.2371 86.7 (487.0) 0.7690 0.620 0.8850*",
+    "184.9 (2681) 1.2130 75.5 (424.0) 0.7773 0.612 0.8806",
+    "157.8 (2290) 1.1907 64.4 (361.8) 0.7849 0.611 0.8688",
+    "118.7 (1721) 1.1586 48.9 (274.8) 0.7968 0.614 0.8776",
+    "89.2 (1294) 1.1347 37.6 (211.2) 0.8060 0.613 0.8884",
+    "59.3 (861) 1.1102 25.9 (145.4) 0.8157 0.625 0.9008",
+    "30.4 (441) 1.0852 14.3 (80.4) 0.8261 0.649 0.9500*",
+    [
+     "atm (0) 1.0482 0 (0) 0.8413 0.833 0.9886*",
+     {
+      "P": "1 atm"
+     }
+    ],
+    [
+     "atm (0) 1.0000 0 (0) 0.8819 - -",
+     {
+      "P": "1 atm",
+      "T": "15 °C",
+      "basis": "residual oil at atm and 15°C"
+     }
+    ]
+   ]
+  },
+  {
+   "page": 9,
+   "table": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+   "test": "UNKNOWN",
+   "T": "71.67 °C",
+   "P": "BAR",
+   "cols": [
+    "-",
+    "oil_viscosity|CENTIPOISE|reservoir fluid",
+    "-",
+    "-"
+   ],
+   "rows": [
+    "392.7 (5696) 1.256 - -",
+    "368.2 (5341) 1.221 - -",
+    "343.9 (4988) 1.181 - -",
+    "319.2 (4629) 1.162 - -",
+    "293.9 (4263) 1.135 - -",
+    "265.3 (3847) 1.089 - -",
+    "260.2 (3774) 1.080 - -",
+    "246.1 (3570) 1.085 0.0204 53.2",
+    "214.6 (3115) 1.169 0.0190 61.5",
+    "184.9 (2681) 1.272 0.0177 71.9",
+    "157.9 (2290) 1.369 0.0167 82.0",
+    "118.7 (1721) 1.613 0.0151 106.8",
+    "89.2 (1294) 1.898 0.0141 134.6",
+    "59.3 (861) - 0.0132 -",
+    "30.4 (441) - 0.0125 -",
+    [
+     "atm (0) 3.85 0.0114 337.7",
+     {
+      "P": "1 atm"
+     }
+    ]
+   ]
+  }
+ ],
+ "values": [
+  {
+   "page": 2,
+   "table": "Summary of experimental results.",
+   "prop": "bubble_point_pressure",
+   "v": 260.2,
+   "unit": "BAR",
+   "test": "CCE",
+   "snippet": "Bubble point, determined visually and then adjusted via Y function sensitivity : 260.2 BAR 71.67°C",
+   "flags": [],
+   "T": "71.67 °C",
+   "basis": "determined visually and then adjusted via Y function sensitivity"
+  },
+  {
+   "page": 2,
+   "table": "Summary of experimental results.",
+   "prop": "bubble_point_pressure",
+   "v": 3774,
+   "unit": "psig",
+   "test": "CCE",
+   "snippet": "3774 psig (161°F)",
+   "flags": [
+    "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+   ],
+   "T": "161 °F",
+   "basis": "determined visually and then adjusted via Y function sensitivity"
+  },
+  {
+   "page": 2,
+   "table": "Summary of experimental results.",
+   "prop": "solution_gor",
+   "v": 105.8,
+   "unit": "m3/m3",
+   "test": "FLASH",
+   "snippet": "Gas/oil ratio from single flash of sample to 15°C, 1 atm : 105.8 m3/m3",
+   "flags": [],
+   "basis": "single flash of sample to 15°C, 1 atm"
+  },
+  {
+   "page": 2,
+   "table": "Summary of experimental results.",
+   "prop": "solution_gor",
+   "v": 594.4,
+   "unit": "SCF/STB",
+   "test": "FLASH",
+   "snippet": "594.4 SCF/STB",
+   "flags": [
+    "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+   ],
+   "basis": "single flash of sample to 15°C, 1 atm"
+  },
+  {
+   "page": 2,
+   "table": "Summary of experimental results.",
+   "prop": "solution_gor",
+   "v": 104,
+   "unit": "m3/m3",
+   "test": "DL",
+   "snippet": "Gas/oil ratio from differential flash liberation, bubblepoint pressure to 1 atm, 15°C. : 104 m3/m3",
+   "flags": [],
+   "P": "260.2 BAR",
+   "basis": "differential liberation, bubblepoint pressure to 1 atm, 15°C"
+  },
+  {
+   "page": 2,
+   "table": "Summary of experimental results.",
+   "prop": "solution_gor",
+   "v": 584.4,
+   "unit": "SCF/STB",
+   "test": "DL",
+   "snippet": "584.4 SCF/STB",
+   "flags": [
+    "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+   ],
+   "P": "3774 psig",
+   "basis": "differential liberation, bubblepoint pressure to 1 atm, 15°C"
+  },
+  {
+   "page": 2,
+   "table": "Summary of experimental results.",
+   "prop": "oil_fvf",
+   "v": 1.284,
+   "unit": null,
+   "test": "FLASH",
+   "snippet": "Formation volume factor from single flash, saturated liquid/stock tank liquid : 1.284",
+   "flags": [],
+   "basis": "single flash, saturated liquid/stock tank liquid"
+  },
+  {
+   "page": 2,
+   "table": "Summary of experimental results.",
+   "prop": "oil_fvf",
+   "v": 1.275,
+   "unit": null,
+   "test": "DL",
+   "snippet": "Formation volume factor from differential vaporization, saturated liquid/stock tank liquid : 1.275",
+   "flags": [],
+   "P": "260.2 BAR",
+   "basis": "differential vaporization, saturated liquid/stock tank liquid"
+  },
+  {
+   "page": 2,
+   "table": "Summary of experimental results.",
+   "prop": "oil_viscosity",
+   "v": 1.08,
+   "unit": "cp",
+   "test": "UNKNOWN",
+   "snippet": "Viscosity of reservoir fluid at bubblepoint : 1.080 cp",
+   "flags": [],
+   "basis": "reservoir fluid at bubblepoint"
+  },
+  {
+   "page": 2,
+   "table": "Summary of experimental results.",
+   "prop": "stock_tank_api_or_density",
+   "v": 0.8827,
+   "unit": "g/cc",
+   "test": "FLASH",
+   "snippet": "Density of stock tank oil at 15°C from single flash : 0.8827 g/cc",
+   "flags": [],
+   "T": "15 °C",
+   "basis": "stock tank oil from single flash"
+  },
+  {
+   "page": 2,
+   "table": "Summary of experimental results.",
+   "prop": "oil_compressibility",
+   "v": 0.000122,
+   "unit": "VOL/VOL/BAR",
+   "test": "UNKNOWN",
+   "snippet": "Compressibility of saturated reservoir fluid : 12.2 x10-5 VOL/VOL/BAR",
+   "flags": [],
+   "basis": "compressibility of saturated reservoir fluid"
+  },
+  {
+   "page": 2,
+   "table": "Summary of experimental results.",
+   "prop": "oil_compressibility",
+   "v": 8.6e-06,
+   "unit": "VOL/VOL/psi",
+   "test": "UNKNOWN",
+   "snippet": "(8.6 x 10-6 VOL/VOL/psi)",
+   "flags": [
+    "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+   ],
+   "basis": "compressibility of saturated reservoir fluid"
+  },
+  {
+   "page": 3,
+   "table": "PROCEDURE",
+   "prop": "bubble_point_pressure",
+   "v": 228,
+   "unit": "BAR",
+   "test": "UNKNOWN",
+   "snippet": "Then a bubble point at ambient temperature was run on sample while still in shipping bottle. 228 BAR (3307 psig).",
+   "flags": [],
+   "basis": "bubble point at ambient temperature, sample still in shipping bottle"
+  },
+  {
+   "page": 3,
+   "table": "PROCEDURE",
+   "prop": "bubble_point_pressure",
+   "v": 3307,
+   "unit": "psig",
+   "test": "UNKNOWN",
+   "snippet": "228 BAR (3307 psig)",
+   "flags": [
+    "handwritten",
+    "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+   ],
+   "basis": "bubble point at ambient temperature, sample still in shipping bottle; last digit 7 written over by hand"
+  },
+  {
+   "page": 4,
+   "table": "Table 1. Reservoir and Sample Data",
+   "prop": "reservoir_pressure",
+   "v": 4100,
+   "unit": "psig",
+   "test": "UNKNOWN",
+   "snippet": "Initial static pressure 4100 psig at 1514m MSL",
+   "flags": [],
+   "basis": "initial static pressure at 1514 m MSL"
+  },
+  {
+   "page": 4,
+   "table": "Table 1. Reservoir and Sample Data",
+   "prop": "reservoir_temperature",
+   "v": 161,
+   "unit": "°F",
+   "test": "UNKNOWN",
+   "snippet": "Reservoir temperature 161 °F at 1825 m MSL",
+   "flags": [],
+   "basis": "at 1825 m MSL"
+  },
+  {
+   "page": 5,
+   "table": "PROPERTIES OF STOCK TANK LIQUID",
+   "prop": "stock_tank_api_or_density",
+   "v": 0.8827,
+   "unit": "g/cc",
+   "test": "FLASH",
+   "snippet": "Density 15°C : 0.8827 g/cc",
+   "flags": [],
+   "T": "15 °C",
+   "basis": "stock tank liquid from single flash (flash cond. 15°C, atm)"
+  },
+  {
+   "page": 5,
+   "table": "PROPERTIES OF STOCK TANK LIQUID",
+   "prop": "stock_tank_api_or_density",
+   "v": 0.8835,
+   "unit": null,
+   "test": "FLASH",
+   "snippet": "Spesific gravity 15°C: 0.8835",
+   "flags": [],
+   "T": "15 °C",
+   "basis": "specific gravity of stock tank liquid from single flash"
+  },
+  {
+   "page": 5,
+   "table": "CALCULATED SEPERATOR GAS PROPERTIES",
+   "prop": "gas_gravity",
+   "v": 0.6834,
+   "unit": "AIR=1",
+   "test": "FLASH",
+   "snippet": "Real gas spesific gravity : 0.6834 (AIR=1)",
+   "flags": [
+    "calculated"
+   ],
+   "basis": "calculated separator gas properties, gas from single flash (15°C, atm)"
+  },
+  {
+   "page": 6,
+   "table": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+   "prop": "bubble_point_pressure",
+   "v": 260.2,
+   "unit": "BAR",
+   "test": "CCE",
+   "snippet": "260.2 (3774) 1.0000",
+   "flags": [],
+   "T": "71.67 °C"
+  },
+  {
+   "page": 6,
+   "table": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+   "prop": "oil_compressibility",
+   "v": 0.000122,
+   "unit": "cc/cc/BAR",
+   "test": "CCE",
+   "snippet": "average compressibility above bubblepoint 12.2 x 10-5 cc/cc/BAR",
+   "flags": [],
+   "T": "71.67 °C",
+   "basis": "average compressibility of saturated oil above bubblepoint; interval not printed as numbers: pressure is the table's highest pressure (392.7 BAR, 5696 psig)",
+   "P": "392.7 BAR"
+  },
+  {
+   "page": 6,
+   "table": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+   "prop": "oil_compressibility",
+   "v": 8.4e-06,
+   "unit": "cc/cc/psi",
+   "test": "CCE",
+   "snippet": ":(8.4 x 10-6 cc/cc/psi)",
+   "flags": [
+    "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+   ],
+   "T": "71.67 °C",
+   "basis": "average compressibility of saturated oil above bubblepoint; interval not printed as numbers: pressure is the table's highest pressure (392.7 BAR, 5696 psig)",
+   "P": "5696 psig"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "solution_gor",
+   "v": 105.9,
+   "unit": "M3/M3",
+   "test": "FLASH",
+   "snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+   "flags": [],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "single flash; Exp.; (1) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at separator pressure and temperature"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "solution_gor",
+   "v": 106,
+   "unit": "M3/M3",
+   "test": "FLASH",
+   "snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+   "flags": [
+    "calculated"
+   ],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "single flash; Comp.; (1) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at separator pressure and temperature"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "solution_gor",
+   "v": 105.9,
+   "unit": "M3/M3",
+   "test": "FLASH",
+   "snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+   "flags": [],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "single flash; Exp.; (2) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at 15°C"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "solution_gor",
+   "v": 106,
+   "unit": "M3/M3",
+   "test": "FLASH",
+   "snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+   "flags": [
+    "calculated"
+   ],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "single flash; Comp.; (2) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at 15°C"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "oil_fvf",
+   "v": 1.284,
+   "unit": "M3/M3",
+   "test": "FLASH",
+   "snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+   "flags": [],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "single flash; Exp.; (3) Formation volume factor in cubic meter of saturated oil at 260.2 BAR and 71.67° per cubic meter of oil at 15°C"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "oil_fvf",
+   "v": 1.283,
+   "unit": "M3/M3",
+   "test": "FLASH",
+   "snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+   "flags": [
+    "calculated"
+   ],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "single flash; Comp.; (3) Formation volume factor in cubic meter of saturated oil at 260.2 BAR and 71.67° per cubic meter of oil at 15°C"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "stock_tank_api_or_density",
+   "v": 0.8827,
+   "unit": "g/u",
+   "test": "FLASH",
+   "snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+   "flags": [],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "single flash; Exp.; density of oil"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "stock_tank_api_or_density",
+   "v": 0.8812,
+   "unit": "g/u",
+   "test": "FLASH",
+   "snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+   "flags": [
+    "calculated"
+   ],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "single flash; Comp.; density of oil"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "gas_gravity",
+   "v": 0.6834,
+   "unit": "air=1",
+   "test": "FLASH",
+   "snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+   "flags": [],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "single flash; Exp."
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "gas_gravity",
+   "v": 0.6995,
+   "unit": null,
+   "test": "FLASH",
+   "snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+   "flags": [
+    "calculated"
+   ],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "single flash; Comp."
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "solution_gor",
+   "v": 75.4,
+   "unit": "M3/M3",
+   "test": "SEPARATOR",
+   "snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+   "flags": [],
+   "P": "42.4 BAR",
+   "T": "39.44 °C",
+   "basis": "two-stage separator test, first stage; Exp.; (1) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at separator pressure and temperature"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "solution_gor",
+   "v": 76.2,
+   "unit": "M3/M3",
+   "test": "SEPARATOR",
+   "snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+   "flags": [
+    "calculated"
+   ],
+   "P": "42.4 BAR",
+   "T": "39.44 °C",
+   "basis": "two-stage separator test, first stage; Comp.; (1) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at separator pressure and temperature"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "solution_gor",
+   "v": 82.0,
+   "unit": "M3/M3",
+   "test": "SEPARATOR",
+   "snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+   "flags": [],
+   "P": "42.4 BAR",
+   "T": "39.44 °C",
+   "basis": "two-stage separator test, first stage; Exp.; (2) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at 15°C"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "solution_gor",
+   "v": 82.7,
+   "unit": "M3/M3",
+   "test": "SEPARATOR",
+   "snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+   "flags": [
+    "calculated"
+   ],
+   "P": "42.4 BAR",
+   "T": "39.44 °C",
+   "basis": "two-stage separator test, first stage; Comp.; (2) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at 15°C"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "gas_gravity",
+   "v": 0.6079,
+   "unit": "air=1",
+   "test": "SEPARATOR",
+   "snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+   "flags": [],
+   "P": "42.4 BAR",
+   "T": "39.44 °C",
+   "basis": "two-stage separator test, first stage; Exp."
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "gas_gravity",
+   "v": 0.6147,
+   "unit": null,
+   "test": "SEPARATOR",
+   "snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+   "flags": [
+    "calculated"
+   ],
+   "P": "42.4 BAR",
+   "T": "39.44 °C",
+   "basis": "two-stage separator test, first stage; Comp."
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "solution_gor",
+   "v": 19.7,
+   "unit": "M3/M3",
+   "test": "SEPARATOR",
+   "snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+   "flags": [],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "two-stage separator test, second (stock-tank) stage; Exp.; (1) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at separator pressure and temperature"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "solution_gor",
+   "v": 19.4,
+   "unit": "M3/M3",
+   "test": "SEPARATOR",
+   "snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+   "flags": [
+    "calculated"
+   ],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "two-stage separator test, second (stock-tank) stage; Comp.; (1) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at separator pressure and temperature"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "solution_gor",
+   "v": 19.7,
+   "unit": "M3/M3",
+   "test": "SEPARATOR",
+   "snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+   "flags": [],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "two-stage separator test, second (stock-tank) stage; Exp.; (2) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at 15°C"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "solution_gor",
+   "v": 19.4,
+   "unit": "M3/M3",
+   "test": "SEPARATOR",
+   "snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+   "flags": [
+    "calculated"
+   ],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "two-stage separator test, second (stock-tank) stage; Comp.; (2) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at 15°C"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "gas_gravity",
+   "v": 0.7788,
+   "unit": "air=1",
+   "test": "SEPARATOR",
+   "snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+   "flags": [],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "two-stage separator test, second (stock-tank) stage; Exp."
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "gas_gravity",
+   "v": 0.8134,
+   "unit": null,
+   "test": "SEPARATOR",
+   "snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+   "flags": [
+    "calculated"
+   ],
+   "P": "1 atm",
+   "T": "15 °C",
+   "basis": "two-stage separator test, second (stock-tank) stage; Comp."
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "oil_fvf",
+   "v": 1.285,
+   "unit": "M3/M3",
+   "test": "SEPARATOR",
+   "snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+   "flags": [],
+   "P": "42.4 BAR",
+   "T": "39.44 °C",
+   "basis": "two-stage separator test; Exp.; Bofb; (3) Formation volume factor in cubic meter of saturated oil at 260.2 BAR and 71.67° per cubic meter of oil at 15°C; * This value is uncertain due to experimental difficulties in correcting oil volumes at high pressure for temperature."
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "oil_fvf",
+   "v": 1.267,
+   "unit": "M3/M3",
+   "test": "SEPARATOR",
+   "snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+   "flags": [
+    "calculated"
+   ],
+   "P": "42.4 BAR",
+   "T": "39.44 °C",
+   "basis": "two-stage separator test; Comp.; Bofb; (3) Formation volume factor in cubic meter of saturated oil at 260.2 BAR and 71.67° per cubic meter of oil at 15°C"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "stock_tank_api_or_density",
+   "v": 0.881,
+   "unit": "g/u",
+   "test": "SEPARATOR",
+   "snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+   "flags": [],
+   "P": "42.4 BAR",
+   "T": "15 °C",
+   "basis": "two-stage separator test; Exp.; density of stock-tank oil"
+  },
+  {
+   "page": 8,
+   "table": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+   "prop": "stock_tank_api_or_density",
+   "v": 0.8779,
+   "unit": "g/u",
+   "test": "SEPARATOR",
+   "snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+   "flags": [
+    "calculated"
+   ],
+   "P": "42.4 BAR",
+   "T": "15 °C",
+   "basis": "two-stage separator test; Comp.; density of stock-tank oil"
+  },
+  {
+   "page": 10,
+   "table": "TABLE 7. Comparison of field GOR's with computed GOR's from flash program (DST No. 2)",
+   "prop": "solution_gor",
+   "v": 92.4,
+   "unit": "M3/M3",
+   "test": "DST",
+   "snippet": "(A) 68.3(990) 39.44(103) 92.4(519) 72.4(406) 910(5724)",
+   "flags": [
+    "label_question: Table 7 compares FIELD-measured first-stage GORs (m3 1st-stage separator gas per m3 STO, DST No. 2) with GORs computed by a flash program. Not a lab PVT test: label these as solution_gor (DST / SEPARATOR, calculated) or drop? (Reader A labeled the m3/m3 values only, not the SCF/STB restatements.)"
+   ],
+   "P": "68.3 BAR",
+   "T": "39.44 °C",
+   "basis": "field measured, 1st stage separator; (1) standard cubic meter of 1st stage separator gas per cubic meter of oil at 15°C (STO)"
+  },
+  {
+   "page": 10,
+   "table": "TABLE 7. Comparison of field GOR's with computed GOR's from flash program (DST No. 2)",
+   "prop": "solution_gor",
+   "v": 72.4,
+   "unit": "M3/M3",
+   "test": "SEPARATOR",
+   "snippet": "(A) 68.3(990) 39.44(103) 92.4(519) 72.4(406) 910(5724)",
+   "flags": [
+    "calculated",
+    "label_question: Table 7 compares FIELD-measured first-stage GORs (m3 1st-stage separator gas per m3 STO, DST No. 2) with GORs computed by a flash program. Not a lab PVT test: label these as solution_gor (DST / SEPARATOR, calculated) or drop? (Reader A labeled the m3/m3 values only, not the SCF/STB restatements.)"
+   ],
+   "P": "68.3 BAR",
+   "T": "39.44 °C",
+   "basis": "computed from flash program, 1st stage separator; (1) standard cubic meter of 1st stage separator gas per cubic meter of oil at 15°C (STO)"
+  },
+  {
+   "page": 10,
+   "table": "TABLE 7. Comparison of field GOR's with computed GOR's from flash program (DST No. 2)",
+   "prop": "solution_gor",
+   "v": 82.8,
+   "unit": "M3/M3",
+   "test": "DST",
+   "snippet": "(B) 41.4(600) 39.44(103) 82.8(465) 82.7(464) 1039(6532)",
+   "flags": [
+    "label_question: Table 7 compares FIELD-measured first-stage GORs (m3 1st-stage separator gas per m3 STO, DST No. 2) with GORs computed by a flash program. Not a lab PVT test: label these as solution_gor (DST / SEPARATOR, calculated) or drop? (Reader A labeled the m3/m3 values only, not the SCF/STB restatements.)"
+   ],
+   "P": "41.4 BAR",
+   "T": "39.44 °C",
+   "basis": "field measured, 1st stage separator; (1) standard cubic meter of 1st stage separator gas per cubic meter of oil at 15°C (STO)"
+  },
+  {
+   "page": 10,
+   "table": "TABLE 7. Comparison of field GOR's with computed GOR's from flash program (DST No. 2)",
+   "prop": "solution_gor",
+   "v": 82.7,
+   "unit": "M3/M3",
+   "test": "SEPARATOR",
+   "snippet": "(B) 41.4(600) 39.44(103) 82.8(465) 82.7(464) 1039(6532)",
+   "flags": [
+    "calculated",
+    "label_question: Table 7 compares FIELD-measured first-stage GORs (m3 1st-stage separator gas per m3 STO, DST No. 2) with GORs computed by a flash program. Not a lab PVT test: label these as solution_gor (DST / SEPARATOR, calculated) or drop? (Reader A labeled the m3/m3 values only, not the SCF/STB restatements.)"
+   ],
+   "P": "41.4 BAR",
+   "T": "39.44 °C",
+   "basis": "computed from flash program, 1st stage separator; (1) standard cubic meter of 1st stage separator gas per cubic meter of oil at 15°C (STO)"
+  },
+  {
+   "page": 10,
+   "table": "TABLE 7. Comparison of field GOR's with computed GOR's from flash program (DST No. 2)",
+   "prop": "solution_gor",
+   "v": 94.7,
+   "unit": "M3/M3",
+   "test": "DST",
+   "snippet": "(C) 31.4(455) 22.2 ( 72) 94.7(532) 85.9(482) 286(1796)",
+   "flags": [
+    "label_question: Table 7 compares FIELD-measured first-stage GORs (m3 1st-stage separator gas per m3 STO, DST No. 2) with GORs computed by a flash program. Not a lab PVT test: label these as solution_gor (DST / SEPARATOR, calculated) or drop? (Reader A labeled the m3/m3 values only, not the SCF/STB restatements.)"
+   ],
+   "P": "31.4 BAR",
+   "T": "22.2 °C",
+   "basis": "field measured, 1st stage separator; (1) standard cubic meter of 1st stage separator gas per cubic meter of oil at 15°C (STO)"
+  },
+  {
+   "page": 10,
+   "table": "TABLE 7. Comparison of field GOR's with computed GOR's from flash program (DST No. 2)",
+   "prop": "solution_gor",
+   "v": 85.9,
+   "unit": "M3/M3",
+   "test": "SEPARATOR",
+   "snippet": "(C) 31.4(455) 22.2 ( 72) 94.7(532) 85.9(482) 286(1796)",
+   "flags": [
+    "calculated",
+    "label_question: Table 7 compares FIELD-measured first-stage GORs (m3 1st-stage separator gas per m3 STO, DST No. 2) with GORs computed by a flash program. Not a lab PVT test: label these as solution_gor (DST / SEPARATOR, calculated) or drop? (Reader A labeled the m3/m3 values only, not the SCF/STB restatements.)"
+   ],
+   "P": "31.4 BAR",
+   "T": "22.2 °C",
+   "basis": "computed from flash program, 1st stage separator; (1) standard cubic meter of 1st stage separator gas per cubic meter of oil at 15°C (STO)"
+  }
+ ]
+}

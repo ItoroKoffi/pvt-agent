@@ -1,0 +1,4237 @@
+{
+  "schema_version": "1.0",
+  "report_id": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample",
+  "wellbore": "34/10-1",
+  "document_name": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample",
+  "lab": "Statoil Reservoir Laboratory",
+  "report_date": "25.10.78",
+  "fluid_type": "oil",
+  "created_by": "claude-opus-5-5 (reader A, from page PNGs)",
+  "created_at": "2026-11-08T01:30:33.286356Z",
+  "notes": "Reader A. Bottom hole sample BHS 1a 2401/1, DST no. 2. All gas and oil volumes at SC 15°C and 1 atm (p.3). Most values are printed in metric units with a field-unit restatement in parentheses; both are labeled and every restatement carries a label question. pp.11-13 are plots. The procedure (p.3) repeats summary values, except the ambient-temperature bubble point, which is labeled.",
+  "values": [
+    {
+      "property": "bubble_point_pressure",
+      "value": 260.2,
+      "unit_as_printed": "BAR",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "determined visually and then adjusted via Y function sensitivity",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 2,
+        "table_label": "Summary of experimental results.",
+        "raw_snippet": "Bubble point, determined visually and then adjusted via Y function sensitivity : 260.2 BAR 71.67°C",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 3774.0,
+      "unit_as_printed": "psig",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 161.0,
+        "unit": "°F"
+      },
+      "basis": "determined visually and then adjusted via Y function sensitivity",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 2,
+        "table_label": "Summary of experimental results.",
+        "raw_snippet": "3774 psig (161°F)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 105.8,
+      "unit_as_printed": "m3/m3",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "single flash of sample to 15°C, 1 atm",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 2,
+        "table_label": "Summary of experimental results.",
+        "raw_snippet": "Gas/oil ratio from single flash of sample to 15°C, 1 atm : 105.8 m3/m3",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 594.4,
+      "unit_as_printed": "SCF/STB",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "single flash of sample to 15°C, 1 atm",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 2,
+        "table_label": "Summary of experimental results.",
+        "raw_snippet": "594.4 SCF/STB",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 104.0,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 260.2,
+        "unit": "BAR"
+      },
+      "temperature": null,
+      "basis": "differential liberation, bubblepoint pressure to 1 atm, 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 2,
+        "table_label": "Summary of experimental results.",
+        "raw_snippet": "Gas/oil ratio from differential flash liberation, bubblepoint pressure to 1 atm, 15°C. : 104 m3/m3",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 584.4,
+      "unit_as_printed": "SCF/STB",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3774.0,
+        "unit": "psig"
+      },
+      "temperature": null,
+      "basis": "differential liberation, bubblepoint pressure to 1 atm, 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 2,
+        "table_label": "Summary of experimental results.",
+        "raw_snippet": "584.4 SCF/STB",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.284,
+      "unit_as_printed": null,
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "single flash, saturated liquid/stock tank liquid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 2,
+        "table_label": "Summary of experimental results.",
+        "raw_snippet": "Formation volume factor from single flash, saturated liquid/stock tank liquid : 1.284",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.275,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 260.2,
+        "unit": "BAR"
+      },
+      "temperature": null,
+      "basis": "differential vaporization, saturated liquid/stock tank liquid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 2,
+        "table_label": "Summary of experimental results.",
+        "raw_snippet": "Formation volume factor from differential vaporization, saturated liquid/stock tank liquid : 1.275",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.08,
+      "unit_as_printed": "cp",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "reservoir fluid at bubblepoint",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 2,
+        "table_label": "Summary of experimental results.",
+        "raw_snippet": "Viscosity of reservoir fluid at bubblepoint : 1.080 cp",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.8827,
+      "unit_as_printed": "g/cc",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "stock tank oil from single flash",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 2,
+        "table_label": "Summary of experimental results.",
+        "raw_snippet": "Density of stock tank oil at 15°C from single flash : 0.8827 g/cc",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.000122,
+      "unit_as_printed": "VOL/VOL/BAR",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "compressibility of saturated reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 2,
+        "table_label": "Summary of experimental results.",
+        "raw_snippet": "Compressibility of saturated reservoir fluid : 12.2 x10-5 VOL/VOL/BAR",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 8.6e-6,
+      "unit_as_printed": "VOL/VOL/psi",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "compressibility of saturated reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 2,
+        "table_label": "Summary of experimental results.",
+        "raw_snippet": "(8.6 x 10-6 VOL/VOL/psi)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 228.0,
+      "unit_as_printed": "BAR",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "bubble point at ambient temperature, sample still in shipping bottle",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 3,
+        "table_label": "PROCEDURE",
+        "raw_snippet": "Then a bubble point at ambient temperature was run on sample while still in shipping bottle. 228 BAR (3307 psig).",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 3307.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "bubble point at ambient temperature, sample still in shipping bottle; last digit 7 written over by hand",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 3,
+        "table_label": "PROCEDURE",
+        "raw_snippet": "228 BAR (3307 psig)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "handwritten",
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_pressure",
+      "value": 4100.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "initial static pressure at 1514 m MSL",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 4,
+        "table_label": "Table 1. Reservoir and Sample Data",
+        "raw_snippet": "Initial static pressure 4100 psig at 1514m MSL",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 161.0,
+      "unit_as_printed": "°F",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "at 1825 m MSL",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 4,
+        "table_label": "Table 1. Reservoir and Sample Data",
+        "raw_snippet": "Reservoir temperature 161 °F at 1825 m MSL",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.8827,
+      "unit_as_printed": "g/cc",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "stock tank liquid from single flash (flash cond. 15°C, atm)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 5,
+        "table_label": "PROPERTIES OF STOCK TANK LIQUID",
+        "raw_snippet": "Density 15°C : 0.8827 g/cc",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.8835,
+      "unit_as_printed": null,
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "specific gravity of stock tank liquid from single flash",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 5,
+        "table_label": "PROPERTIES OF STOCK TANK LIQUID",
+        "raw_snippet": "Spesific gravity 15°C: 0.8835",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.6834,
+      "unit_as_printed": "AIR=1",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "calculated separator gas properties, gas from single flash (15°C, atm)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 5,
+        "table_label": "CALCULATED SEPERATOR GAS PROPERTIES",
+        "raw_snippet": "Real gas spesific gravity : 0.6834 (AIR=1)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9843,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 392.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "392.7 (5696) 0.9843 -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9871,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 368.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "368.2 (5341) 0.9871 -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.99,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 343.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "343.9 (4988) 0.9900 -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9929,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 319.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "319.2 (4629) 0.9929 -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9961,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 293.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "293.9 (4263) 0.9961 -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9997,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 265.3,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "265.3 (3847) 0.9997 -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 260.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "260.2 (3774) 1.0000 -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0012,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 258.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "258.4 (3748) 1.0012 5.84",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0044,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 254.5,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "254.5 (3691) 1.0044 5.09",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0118,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 244.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "244.7 (3549) 1.0118 5.36",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0205,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 234.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "234.9 (3406) 1.0205 5.26",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.031,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 224.6,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "224.6 (3257) 1.0310 5.12",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0423,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 214.3,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "214.3 (3108) 1.0423 5.07",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0534,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 205.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "205.7 (2984) 1.0534 4.96",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0746,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 191.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "191.7 (2781) 1.0746 4.79",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.1024,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 176.5,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "176.5 (2560) 1.1024 4.63",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.142,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 159.3,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "159.3 (2311) 1.1420 4.46",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.2523,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 128.5,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "128.5 (1863) 1.2523 4.06",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.3818,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 105.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "105.9 (1536) 1.3818 3.82",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.7101,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 75.0,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "75.0 (1088) 1.7101 3.48",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.0899,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 56.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "relative volume (experimental value)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "56.4 (818) 2.0899 3.32",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 260.2,
+      "unit_as_printed": "BAR",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "260.2 (3774) 1.0000",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.000122,
+      "unit_as_printed": "cc/cc/BAR",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 392.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "average compressibility of saturated oil above bubblepoint; interval not printed as numbers: pressure is the table's highest pressure (392.7 BAR, 5696 psig)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": "average compressibility above bubblepoint 12.2 x 10-5 cc/cc/BAR",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 8.4e-6,
+      "unit_as_printed": "cc/cc/psi",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 5696.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "average compressibility of saturated oil above bubblepoint; interval not printed as numbers: pressure is the table's highest pressure (392.7 BAR, 5696 psig)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 6,
+        "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67°C (161°F)",
+        "raw_snippet": ":(8.4 x 10-6 cc/cc/psi)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.255,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 392.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "392.7 (5696) 1.2550 - - 0.7685 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7685,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 392.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "392.7 (5696) 1.2550 - - 0.7685 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.2586,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 368.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "368.2 (5341) 1.2586 - - 0.7663 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7663,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 368.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "368.2 (5341) 1.2586 - - 0.7663 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.2622,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 343.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "343.9 (4988) 1.2622 - - 0.7640 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.764,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 343.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "343.9 (4988) 1.2622 - - 0.7640 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.266,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 319.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "319.2 (4629) 1.2660 - - 0.7618 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7618,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 319.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "319.2 (4629) 1.2660 - - 0.7618 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.27,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 293.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "293.9 (4263) 1.2700 - - 0.7594 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7594,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 293.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "293.9 (4263) 1.2700 - - 0.7594 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.2747,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 265.3,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "265.3 (3847) 1.2747 - - 0.7566 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7566,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 265.3,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "265.3 (3847) 1.2747 - - 0.7566 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.275,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 260.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "260.2 (3774) 1.2750 104.0 (584.4) 0.7564 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 104.0,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 260.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "260.2 (3774) 1.2750 104.0 (584.4) 0.7564 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 584.4,
+      "unit_as_printed": "SCF/BBL",
+      "test_type": "DL",
+      "pressure": {
+        "value": 260.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "260.2 (3774) 1.2750 104.0 (584.4) 0.7564 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7564,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 260.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "260.2 (3774) 1.2750 104.0 (584.4) 0.7564 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.2573,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 246.1,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "246.1 (3570) 1.2573 96.0 (539.8) 0.7622 0.623 0.8997",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 96.0,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 246.1,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "246.1 (3570) 1.2573 96.0 (539.8) 0.7622 0.623 0.8997",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 539.8,
+      "unit_as_printed": "SCF/BBL",
+      "test_type": "DL",
+      "pressure": {
+        "value": 246.1,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "246.1 (3570) 1.2573 96.0 (539.8) 0.7622 0.623 0.8997",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7622,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 246.1,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "246.1 (3570) 1.2573 96.0 (539.8) 0.7622 0.623 0.8997",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.623,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 246.1,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "specific gravity gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "246.1 (3570) 1.2573 96.0 (539.8) 0.7622 0.623 0.8997",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.8997,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 246.1,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "Z factor gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "246.1 (3570) 1.2573 96.0 (539.8) 0.7622 0.623 0.8997",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.2371,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 214.8,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "214.8 (3115) 1.2371 86.7 (487.0) 0.7690 0.620 0.8850*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 86.7,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 214.8,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "214.8 (3115) 1.2371 86.7 (487.0) 0.7690 0.620 0.8850*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 487.0,
+      "unit_as_printed": "SCF/BBL",
+      "test_type": "DL",
+      "pressure": {
+        "value": 214.8,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "214.8 (3115) 1.2371 86.7 (487.0) 0.7690 0.620 0.8850*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.769,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 214.8,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "214.8 (3115) 1.2371 86.7 (487.0) 0.7690 0.620 0.8850*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.62,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 214.8,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "specific gravity gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "214.8 (3115) 1.2371 86.7 (487.0) 0.7690 0.620 0.8850*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.885,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 214.8,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "Z factor gas; * NB! Values picked off plot (Z vs p). No experimental values obtained.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "214.8 (3115) 1.2371 86.7 (487.0) 0.7690 0.620 0.8850*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.213,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 184.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "184.9 (2681) 1.2130 75.5 (424.0) 0.7773 0.612 0.8806",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 75.5,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 184.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "184.9 (2681) 1.2130 75.5 (424.0) 0.7773 0.612 0.8806",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 424.0,
+      "unit_as_printed": "SCF/BBL",
+      "test_type": "DL",
+      "pressure": {
+        "value": 184.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "184.9 (2681) 1.2130 75.5 (424.0) 0.7773 0.612 0.8806",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7773,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 184.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "184.9 (2681) 1.2130 75.5 (424.0) 0.7773 0.612 0.8806",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.612,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 184.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "specific gravity gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "184.9 (2681) 1.2130 75.5 (424.0) 0.7773 0.612 0.8806",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.8806,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 184.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "Z factor gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "184.9 (2681) 1.2130 75.5 (424.0) 0.7773 0.612 0.8806",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.1907,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 157.8,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "157.8 (2290) 1.1907 64.4 (361.8) 0.7849 0.611 0.8688",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 64.4,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 157.8,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "157.8 (2290) 1.1907 64.4 (361.8) 0.7849 0.611 0.8688",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 361.8,
+      "unit_as_printed": "SCF/BBL",
+      "test_type": "DL",
+      "pressure": {
+        "value": 157.8,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "157.8 (2290) 1.1907 64.4 (361.8) 0.7849 0.611 0.8688",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7849,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 157.8,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "157.8 (2290) 1.1907 64.4 (361.8) 0.7849 0.611 0.8688",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.611,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 157.8,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "specific gravity gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "157.8 (2290) 1.1907 64.4 (361.8) 0.7849 0.611 0.8688",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.8688,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 157.8,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "Z factor gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "157.8 (2290) 1.1907 64.4 (361.8) 0.7849 0.611 0.8688",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.1586,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "118.7 (1721) 1.1586 48.9 (274.8) 0.7968 0.614 0.8776",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 48.9,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "118.7 (1721) 1.1586 48.9 (274.8) 0.7968 0.614 0.8776",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 274.8,
+      "unit_as_printed": "SCF/BBL",
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "118.7 (1721) 1.1586 48.9 (274.8) 0.7968 0.614 0.8776",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7968,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "118.7 (1721) 1.1586 48.9 (274.8) 0.7968 0.614 0.8776",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.614,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "specific gravity gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "118.7 (1721) 1.1586 48.9 (274.8) 0.7968 0.614 0.8776",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.8776,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "Z factor gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "118.7 (1721) 1.1586 48.9 (274.8) 0.7968 0.614 0.8776",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.1347,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 89.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "89.2 (1294) 1.1347 37.6 (211.2) 0.8060 0.613 0.8884",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 37.6,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 89.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "89.2 (1294) 1.1347 37.6 (211.2) 0.8060 0.613 0.8884",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 211.2,
+      "unit_as_printed": "SCF/BBL",
+      "test_type": "DL",
+      "pressure": {
+        "value": 89.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "89.2 (1294) 1.1347 37.6 (211.2) 0.8060 0.613 0.8884",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.806,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 89.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "89.2 (1294) 1.1347 37.6 (211.2) 0.8060 0.613 0.8884",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.613,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 89.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "specific gravity gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "89.2 (1294) 1.1347 37.6 (211.2) 0.8060 0.613 0.8884",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.8884,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 89.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "Z factor gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "89.2 (1294) 1.1347 37.6 (211.2) 0.8060 0.613 0.8884",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.1102,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 59.3,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "59.3 (861) 1.1102 25.9 (145.4) 0.8157 0.625 0.9008",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 25.9,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 59.3,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "59.3 (861) 1.1102 25.9 (145.4) 0.8157 0.625 0.9008",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 145.4,
+      "unit_as_printed": "SCF/BBL",
+      "test_type": "DL",
+      "pressure": {
+        "value": 59.3,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "59.3 (861) 1.1102 25.9 (145.4) 0.8157 0.625 0.9008",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.8157,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 59.3,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "59.3 (861) 1.1102 25.9 (145.4) 0.8157 0.625 0.9008",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.625,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 59.3,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "specific gravity gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "59.3 (861) 1.1102 25.9 (145.4) 0.8157 0.625 0.9008",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.9008,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 59.3,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "Z factor gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "59.3 (861) 1.1102 25.9 (145.4) 0.8157 0.625 0.9008",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.0852,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 30.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "30.4 (441) 1.0852 14.3 (80.4) 0.8261 0.649 0.9500*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 14.3,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 30.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "30.4 (441) 1.0852 14.3 (80.4) 0.8261 0.649 0.9500*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 80.4,
+      "unit_as_printed": "SCF/BBL",
+      "test_type": "DL",
+      "pressure": {
+        "value": 30.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "30.4 (441) 1.0852 14.3 (80.4) 0.8261 0.649 0.9500*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.8261,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 30.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "30.4 (441) 1.0852 14.3 (80.4) 0.8261 0.649 0.9500*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.649,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 30.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "specific gravity gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "30.4 (441) 1.0852 14.3 (80.4) 0.8261 0.649 0.9500*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.95,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 30.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "Z factor gas; * NB! Values picked off plot (Z vs p). No experimental values obtained.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "30.4 (441) 1.0852 14.3 (80.4) 0.8261 0.649 0.9500*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.0482,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "atm (0) 1.0482 0 (0) 0.8413 0.833 0.9886*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 0.0,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "atm (0) 1.0482 0 (0) 0.8413 0.833 0.9886*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 0.0,
+      "unit_as_printed": "SCF/BBL",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "atm (0) 1.0482 0 (0) 0.8413 0.833 0.9886*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.8413,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "atm (0) 1.0482 0 (0) 0.8413 0.833 0.9886*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.833,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "specific gravity gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "atm (0) 1.0482 0 (0) 0.8413 0.833 0.9886*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.9886,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "Z factor gas; * NB! Values picked off plot (Z vs p). No experimental values obtained.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "atm (0) 1.0482 0 (0) 0.8413 0.833 0.9886*",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "(1) Cubic meter of oil at indicated pressure and temperature per cubic meter of residual oil at 15°C.; residual oil at atm and 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "atm (0) 1.0000 0 (0) 0.8819 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 0.0,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C; residual oil at atm and 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "atm (0) 1.0000 0 (0) 0.8819 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 0.0,
+      "unit_as_printed": "SCF/BBL",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "(2) m3 cubic meter of gas at atm and 15°C per m3 of residual oil at 15°C; residual oil at atm and 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "atm (0) 1.0000 0 (0) 0.8819 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: the report prints this value twice, in metric units and again in field units (psig, SCF/STB, /psi, usually in parentheses). Reader A labeled both. Keep this field-unit restatement as its own label, or drop it?"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.8819,
+      "unit_as_printed": "g/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "density of saturated oil; residual oil at atm and 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 7,
+        "table_label": "TABLE 4: Differential vaporization of sample at 71.67°C (161°F)",
+        "raw_snippet": "atm (0) 1.0000 0 (0) 0.8819 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 105.9,
+      "unit_as_printed": "M3/M3",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "single flash; Exp.; (1) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at separator pressure and temperature",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 106.0,
+      "unit_as_printed": "M3/M3",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "single flash; Comp.; (1) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at separator pressure and temperature",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 105.9,
+      "unit_as_printed": "M3/M3",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "single flash; Exp.; (2) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 106.0,
+      "unit_as_printed": "M3/M3",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "single flash; Comp.; (2) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.284,
+      "unit_as_printed": "M3/M3",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "single flash; Exp.; (3) Formation volume factor in cubic meter of saturated oil at 260.2 BAR and 71.67° per cubic meter of oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.283,
+      "unit_as_printed": "M3/M3",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "single flash; Comp.; (3) Formation volume factor in cubic meter of saturated oil at 260.2 BAR and 71.67° per cubic meter of oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.8827,
+      "unit_as_printed": "g/u",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "single flash; Exp.; density of oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.8812,
+      "unit_as_printed": "g/u",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "single flash; Comp.; density of oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.6834,
+      "unit_as_printed": "air=1",
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "single flash; Exp.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.6995,
+      "unit_as_printed": null,
+      "test_type": "FLASH",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "single flash; Comp.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "A) atm,15 - 105.9 106 105.9 106 1.284 1.283 1.284 1.283 0.8827 0.8812 0.6834 0.6995",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 75.4,
+      "unit_as_printed": "M3/M3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 42.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 39.44,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test, first stage; Exp.; (1) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at separator pressure and temperature",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 76.2,
+      "unit_as_printed": "M3/M3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 42.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 39.44,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test, first stage; Comp.; (1) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at separator pressure and temperature",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 82.0,
+      "unit_as_printed": "M3/M3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 42.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 39.44,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test, first stage; Exp.; (2) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 82.7,
+      "unit_as_printed": "M3/M3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 42.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 39.44,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test, first stage; Comp.; (2) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.6079,
+      "unit_as_printed": "air=1",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 42.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 39.44,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test, first stage; Exp.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.6147,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 42.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 39.44,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test, first stage; Comp.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 19.7,
+      "unit_as_printed": "M3/M3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test, second (stock-tank) stage; Exp.; (1) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at separator pressure and temperature",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 19.4,
+      "unit_as_printed": "M3/M3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test, second (stock-tank) stage; Comp.; (1) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at separator pressure and temperature",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 19.7,
+      "unit_as_printed": "M3/M3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test, second (stock-tank) stage; Exp.; (2) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 19.4,
+      "unit_as_printed": "M3/M3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test, second (stock-tank) stage; Comp.; (2) Gas/oil ratio in cubic meter of gas at 15°C and 1 atm per cubic meter of oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.7788,
+      "unit_as_printed": "air=1",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test, second (stock-tank) stage; Exp.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.8134,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test, second (stock-tank) stage; Comp.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.285,
+      "unit_as_printed": "M3/M3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 42.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 39.44,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test; Exp.; Bofb; (3) Formation volume factor in cubic meter of saturated oil at 260.2 BAR and 71.67° per cubic meter of oil at 15°C; * This value is uncertain due to experimental difficulties in correcting oil volumes at high pressure for temperature.",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.267,
+      "unit_as_printed": "M3/M3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 42.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 39.44,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test; Comp.; Bofb; (3) Formation volume factor in cubic meter of saturated oil at 260.2 BAR and 71.67° per cubic meter of oil at 15°C",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.881,
+      "unit_as_printed": "g/u",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 42.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test; Exp.; density of stock-tank oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.8779,
+      "unit_as_printed": "g/u",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 42.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 15.0,
+        "unit": "°C"
+      },
+      "basis": "two-stage separator test; Comp.; density of stock-tank oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 8,
+        "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+        "raw_snippet": "atm,15 19.7 19.4 19.7 19.4 1.285* 1.267 1.088 1.085 0.8810 0.8779 0.7788 0.8134",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.256,
+      "unit_as_printed": "CENTIPOISE",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 392.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 9,
+        "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+        "raw_snippet": "392.7 (5696) 1.256 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.221,
+      "unit_as_printed": "CENTIPOISE",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 368.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 9,
+        "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+        "raw_snippet": "368.2 (5341) 1.221 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.181,
+      "unit_as_printed": "CENTIPOISE",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 343.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 9,
+        "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+        "raw_snippet": "343.9 (4988) 1.181 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.162,
+      "unit_as_printed": "CENTIPOISE",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 319.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 9,
+        "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+        "raw_snippet": "319.2 (4629) 1.162 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.135,
+      "unit_as_printed": "CENTIPOISE",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 293.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 9,
+        "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+        "raw_snippet": "293.9 (4263) 1.135 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.089,
+      "unit_as_printed": "CENTIPOISE",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 265.3,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 9,
+        "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+        "raw_snippet": "265.3 (3847) 1.089 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.08,
+      "unit_as_printed": "CENTIPOISE",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 260.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 9,
+        "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+        "raw_snippet": "260.2 (3774) 1.080 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.085,
+      "unit_as_printed": "CENTIPOISE",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 246.1,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 9,
+        "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+        "raw_snippet": "246.1 (3570) 1.085 0.0204 53.2",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.169,
+      "unit_as_printed": "CENTIPOISE",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 214.6,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 9,
+        "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+        "raw_snippet": "214.6 (3115) 1.169 0.0190 61.5",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.272,
+      "unit_as_printed": "CENTIPOISE",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 184.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 9,
+        "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+        "raw_snippet": "184.9 (2681) 1.272 0.0177 71.9",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.369,
+      "unit_as_printed": "CENTIPOISE",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 157.9,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 9,
+        "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+        "raw_snippet": "157.9 (2290) 1.369 0.0167 82.0",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.613,
+      "unit_as_printed": "CENTIPOISE",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 118.7,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 9,
+        "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+        "raw_snippet": "118.7 (1721) 1.613 0.0151 106.8",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.898,
+      "unit_as_printed": "CENTIPOISE",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 89.2,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 9,
+        "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+        "raw_snippet": "89.2 (1294) 1.898 0.0141 134.6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 3.85,
+      "unit_as_printed": "CENTIPOISE",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1.0,
+        "unit": "atm"
+      },
+      "temperature": {
+        "value": 71.67,
+        "unit": "°C"
+      },
+      "basis": "reservoir fluid",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 9,
+        "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67°C (161°F)",
+        "raw_snippet": "atm (0) 3.85 0.0114 337.7",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 92.4,
+      "unit_as_printed": "M3/M3",
+      "test_type": "DST",
+      "pressure": {
+        "value": 68.3,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 39.44,
+        "unit": "°C"
+      },
+      "basis": "field measured, 1st stage separator; (1) standard cubic meter of 1st stage separator gas per cubic meter of oil at 15°C (STO)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 10,
+        "table_label": "TABLE 7. Comparison of field GOR's with computed GOR's from flash program (DST No. 2)",
+        "raw_snippet": "(A) 68.3(990) 39.44(103) 92.4(519) 72.4(406) 910(5724)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: Table 7 compares FIELD-measured first-stage GORs (m3 1st-stage separator gas per m3 STO, DST No. 2) with GORs computed by a flash program. Not a lab PVT test: label these as solution_gor (DST / SEPARATOR, calculated) or drop? (Reader A labeled the m3/m3 values only, not the SCF/STB restatements.)"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 72.4,
+      "unit_as_printed": "M3/M3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 68.3,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 39.44,
+        "unit": "°C"
+      },
+      "basis": "computed from flash program, 1st stage separator; (1) standard cubic meter of 1st stage separator gas per cubic meter of oil at 15°C (STO)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 10,
+        "table_label": "TABLE 7. Comparison of field GOR's with computed GOR's from flash program (DST No. 2)",
+        "raw_snippet": "(A) 68.3(990) 39.44(103) 92.4(519) 72.4(406) 910(5724)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated",
+        "label_question: Table 7 compares FIELD-measured first-stage GORs (m3 1st-stage separator gas per m3 STO, DST No. 2) with GORs computed by a flash program. Not a lab PVT test: label these as solution_gor (DST / SEPARATOR, calculated) or drop? (Reader A labeled the m3/m3 values only, not the SCF/STB restatements.)"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 82.8,
+      "unit_as_printed": "M3/M3",
+      "test_type": "DST",
+      "pressure": {
+        "value": 41.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 39.44,
+        "unit": "°C"
+      },
+      "basis": "field measured, 1st stage separator; (1) standard cubic meter of 1st stage separator gas per cubic meter of oil at 15°C (STO)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 10,
+        "table_label": "TABLE 7. Comparison of field GOR's with computed GOR's from flash program (DST No. 2)",
+        "raw_snippet": "(B) 41.4(600) 39.44(103) 82.8(465) 82.7(464) 1039(6532)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: Table 7 compares FIELD-measured first-stage GORs (m3 1st-stage separator gas per m3 STO, DST No. 2) with GORs computed by a flash program. Not a lab PVT test: label these as solution_gor (DST / SEPARATOR, calculated) or drop? (Reader A labeled the m3/m3 values only, not the SCF/STB restatements.)"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 82.7,
+      "unit_as_printed": "M3/M3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 41.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 39.44,
+        "unit": "°C"
+      },
+      "basis": "computed from flash program, 1st stage separator; (1) standard cubic meter of 1st stage separator gas per cubic meter of oil at 15°C (STO)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 10,
+        "table_label": "TABLE 7. Comparison of field GOR's with computed GOR's from flash program (DST No. 2)",
+        "raw_snippet": "(B) 41.4(600) 39.44(103) 82.8(465) 82.7(464) 1039(6532)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated",
+        "label_question: Table 7 compares FIELD-measured first-stage GORs (m3 1st-stage separator gas per m3 STO, DST No. 2) with GORs computed by a flash program. Not a lab PVT test: label these as solution_gor (DST / SEPARATOR, calculated) or drop? (Reader A labeled the m3/m3 values only, not the SCF/STB restatements.)"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 94.7,
+      "unit_as_printed": "M3/M3",
+      "test_type": "DST",
+      "pressure": {
+        "value": 31.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 22.2,
+        "unit": "°C"
+      },
+      "basis": "field measured, 1st stage separator; (1) standard cubic meter of 1st stage separator gas per cubic meter of oil at 15°C (STO)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 10,
+        "table_label": "TABLE 7. Comparison of field GOR's with computed GOR's from flash program (DST No. 2)",
+        "raw_snippet": "(C) 31.4(455) 22.2 ( 72) 94.7(532) 85.9(482) 286(1796)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "label_question: Table 7 compares FIELD-measured first-stage GORs (m3 1st-stage separator gas per m3 STO, DST No. 2) with GORs computed by a flash program. Not a lab PVT test: label these as solution_gor (DST / SEPARATOR, calculated) or drop? (Reader A labeled the m3/m3 values only, not the SCF/STB restatements.)"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 85.9,
+      "unit_as_printed": "M3/M3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 31.4,
+        "unit": "BAR"
+      },
+      "temperature": {
+        "value": 22.2,
+        "unit": "°C"
+      },
+      "basis": "computed from flash program, 1st stage separator; (1) standard cubic meter of 1st stage separator gas per cubic meter of oil at 15°C (STO)",
+      "sample_id": null,
+      "provenance": {
+        "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+        "page": 10,
+        "table_label": "TABLE 7. Comparison of field GOR's with computed GOR's from flash program (DST No. 2)",
+        "raw_snippet": "(C) 31.4(455) 22.2 ( 72) 94.7(532) 85.9(482) 286(1796)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated",
+        "label_question: Table 7 compares FIELD-measured first-stage GORs (m3 1st-stage separator gas per m3 STO, DST No. 2) with GORs computed by a flash program. Not a lab PVT test: label these as solution_gor (DST / SEPARATOR, calculated) or drop? (Reader A labeled the m3/m3 values only, not the SCF/STB restatements.)"
+      ],
+      "label_source": null
+    }
+  ]
+}

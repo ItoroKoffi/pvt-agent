@@ -29,14 +29,18 @@ Source format (JSON):
       "unit": "psig", "test": "CCE", "T": "225 °F", "P": null, "basis": null,
       "sample": null, "snippet": "Saturation pressure 2150 psig", "flags": [], "also": []}]}
 
-  cols   "property|unit|basis" per printed column after the pressure
+  cols   "property|unit|basis[|flag]" per printed column after the pressure
          column, in order; "-" for a column that is not labeled; an empty
-         unit means none printed (null).
+         unit means none printed (null). A flag named in "col_flags" (e.g.
+         "DUAL") adds that text to every value of the column.
+  star   basis note for cells printed with a "*" footnote mark.
   P      the row-pressure unit as printed; the row's first token is then
          its pressure. Omit it for a table without a pressure column.
-  rows   the printed row: one token per column, "-" for a blank cell.
+  rows   the printed row: one token per column, "-" for a blank cell;
+         parentheses and a trailing "*" around a number are allowed.
          Optional per-row overrides: flags, basis (appended), T, P (a
-         fixed pressure, "450 psig"), sample.
+         fixed pressure, "1 atm", for a row whose pressure cell is not a
+         number, e.g. "atm"), sample, test.
   T, P   "<number> <unit as printed>".
 
 Usage:
@@ -68,7 +72,7 @@ def quantity(text: str | list | None) -> dict[str, Any] | None:
 
 def number(token: str) -> float:
     """A printed number token; "1.95x10-4" and "1.95E-04" both work."""
-    t = token.replace("x10-", "E-").replace("x10", "E").replace(",", "")
+    t = token.strip("()*").replace("x10-", "E-").replace("x10", "E").replace(",", "")
     return float(t)
 
 
@@ -88,7 +92,8 @@ def value(file: str, page: int, table: str | None, prop: str, v: float | None,
 
 def expand_table(file: str, t: dict[str, Any]) -> list[PVTValue]:
     """Every labeled cell of one table."""
-    cols = [None if c == "-" else c.split("|", 2) for c in t["cols"]]
+    cols = [None if c == "-" else c.split("|", 3) for c in t["cols"]]
+    col_flags = t.get("col_flags", {})
     out = []
     for row in t["rows"]:
         text, over = (row, {}) if isinstance(row, str) else (row[0], row[1])
@@ -96,6 +101,7 @@ def expand_table(file: str, t: dict[str, Any]) -> list[PVTValue]:
         pressure = None
         if over.get("P"):
             pressure = quantity(over["P"])
+            tokens = tokens[1:] if t.get("P") else tokens
         elif t.get("P"):
             pressure = {"value": number(tokens[0]), "unit": t["P"]}
             tokens = tokens[1:]
@@ -107,14 +113,18 @@ def expand_table(file: str, t: dict[str, Any]) -> list[PVTValue]:
         for col, tok in zip(cols, tokens):
             if col is None or tok == "-":
                 continue
-            prop, unit, basis = (col + ["", ""])[:3]
+            prop, unit, basis, flag = (col + ["", "", ""])[:4]
+            flags = t.get("flags", []) + over.get("flags", [])
+            if flag:
+                flags = flags + [col_flags[flag]]
+            if tok.endswith("*"):
+                basis = f"{basis}; {t['star']}" if basis else t["star"]
             if over.get("basis"):
                 basis = f"{basis}; {over['basis']}" if basis else over["basis"]
             out.append(value(file, t["page"], t.get("table"), prop, number(tok), unit,
                              over.get("test", t["test"]), pressure,
                              quantity(over.get("T", t.get("T"))), basis,
-                             over.get("sample", t.get("sample")), text,
-                             t.get("flags", []) + over.get("flags", [])))
+                             over.get("sample", t.get("sample")), text, flags))
     return out
 
 
