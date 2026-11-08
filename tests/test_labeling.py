@@ -140,6 +140,25 @@ def test_review_sheet_round_trip_and_finalize(rec, tmp_path: Path) -> None:
     assert all(v.label_source is not None for v in final.values)
 
 
+def test_settled_rows_get_their_own_sheet_and_are_read_back(rec, tmp_path: Path) -> None:
+    from openpyxl import load_workbook
+
+    rs = idx(rec, P.SOLUTION_GOR, TT.DL, 1000)
+    bo = idx(rec, P.OIL_FVF, TT.DL, 1000)
+    b = changed(changed(rec, rs, value=380), bo, value=9.9)
+    c = L.compare(rec, b)
+    first, second = (it.item_id for it in c.items)
+    sheet = tmp_path / "r.xlsx"
+    rec.save(tmp_path / "a.json")
+    L.write_review(c, sheet, {"reader_a": tmp_path / "a.json"},
+                   {second: L.Prefill("a", "resolved by convention: x")})
+    wb = load_workbook(sheet)
+    assert [r[0] for r in wb["review"].iter_rows(min_row=2, values_only=True)] == [first]
+    assert [r[0] for r in wb[L.SETTLED_SHEET].iter_rows(min_row=2, values_only=True)] == [second]
+    answers, _ = L.read_review(sheet)
+    assert answers[first]["correct_value"] is None and answers[second]["correct_value"] == "a"
+
+
 def test_finalize_keep_drop_and_rule_flag_blank(rec) -> None:
     i = idx(rec, P.GAS_GRAVITY, TT.SEPARATOR)
     a = changed(rec, i, value=3.5)  # agreed but fails R2 -> rule_flag

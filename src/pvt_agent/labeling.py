@@ -527,8 +527,9 @@ Any answer can end with field changes, separated by ";":
   unit=<text>   pressure=<number> <unit>   temperature=<number> <unit>   basis=<text>
   ("none" clears a field), e.g.  b; temperature=60 °F   or   a; unit=m3/Sm3 STO
 Blank rows of the first four kinds stop finalize_labels.py until answered.
-Green rows were pre-filled by one of Itoro's conventions (data/labels/CONVENTIONS.md),
-named in resolved_by. To overrule one, change correct_value and clear resolved_by.
+Rows pre-filled by one of Itoro's conventions (data/labels/CONVENTIONS.md) are in the sheet
+settled_by_convention (green), named in resolved_by. To overrule one, change correct_value
+there and clear resolved_by.
 Open the PNG path (relative to the project folder) to see the page.
 """
 
@@ -585,36 +586,44 @@ class Prefill:
     note: str | None = None
 
 
+SETTLED_SHEET = "settled_by_convention"
+
+
 def write_review(c: Comparison, path: Path, reader_files: dict[str, Path],
                  prefills: dict[int, Prefill] | None = None) -> None:
-    """Write the review workbook: sheet "review" (one row per item, PNG
-    paths as links) and sheet "meta" (reader file hashes, counts, how to answer).
+    """Write the review workbook.
 
-    Rows in `prefills` get that answer, resolved_by and note, in green; the
-    answer cells left for Itoro are yellow.
+    Sheets:
+      review                  the rows that still need Itoro (answer cell yellow)
+      settled_by_convention   the rows one of Itoro's conventions pre-filled
+                              (green); Itoro can overrule any of them there
+      meta                    reader file hashes, counts, how to answer
+    Both answer sheets have the same columns and the PNG path as a link;
+    read_review reads them together. (Dev sheets, written before this
+    split, have every row in "review".)
     """
     from openpyxl import Workbook
     from openpyxl.styles import Alignment, Font, PatternFill
 
     prefills = prefills or {}
-
-    wb = Workbook()
-    ws = wb.active
-    ws.title = "review"
-    ws.append([name for name, _ in COLUMNS])
-    for n, (_, width) in enumerate(COLUMNS, 1):
-        ws.cell(1, n).font = Font(bold=True)
-        ws.column_dimensions[ws.cell(1, n).column_letter].width = width
     names = [name for name, _ in COLUMNS]
     answer_n, resolved_n, png_n = (names.index(n) + 1 for n in (ANSWER_COL, RESOLVED_COL, "png"))
     yellow = PatternFill("solid", fgColor="FFF2CC")
     green = PatternFill("solid", fgColor="E2EFDA")
-    for it in c.items:
+
+    def sheet(ws) -> None:
+        ws.append(names)
+        for n, (_, width) in enumerate(COLUMNS, 1):
+            ws.cell(1, n).font = Font(bold=True)
+            ws.column_dimensions[ws.cell(1, n).column_letter].width = width
+        ws.freeze_panes = "B2"
+
+    def add(ws, it: Item) -> None:
         row = item_row(c, it)
         pre = prefills.get(it.item_id)
         if pre is not None:
             row.update({ANSWER_COL: pre.answer, RESOLVED_COL: pre.resolved_by, "note": pre.note})
-        ws.append([row[name] for name, _ in COLUMNS])
+        ws.append([row[name] for name in names])
         r = ws.max_row
         link = ws.cell(r, png_n)
         link.hyperlink = str(PROJECT_ROOT / row["png"])
@@ -624,8 +633,18 @@ def write_review(c: Comparison, path: Path, reader_files: dict[str, Path],
             ws.cell(r, resolved_n).fill = green
         for n in range(1, len(COLUMNS) + 1):
             ws.cell(r, n).alignment = Alignment(vertical="top", wrap_text=True)
-    ws.freeze_panes = "B2"
-    ws.auto_filter.ref = ws.dimensions
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "review"
+    settled = wb.create_sheet(SETTLED_SHEET)
+    for s in (ws, settled):
+        sheet(s)
+    for it in c.items:
+        add(settled if it.item_id in prefills else ws, it)
+    for s in (ws, settled):
+        if s.max_row > 1:
+            s.auto_filter.ref = s.dimensions
 
     meta = wb.create_sheet("meta")
     meta.append(["report_id", c.report_id])
@@ -642,20 +661,20 @@ def write_review(c: Comparison, path: Path, reader_files: dict[str, Path],
 
 def read_review(path: Path) -> tuple[dict[int, dict[str, Any]], dict[str, str]]:
     """Answers by item_id ({"correct_value", "resolved_by", "note", "kind"})
-    and the meta sheet."""
+    from sheets "review" and "settled_by_convention", and the meta sheet."""
     from openpyxl import load_workbook
 
     wb = load_workbook(path, data_only=True)
-    ws = wb["review"]
-    header = [c.value for c in ws[1]]
     answers = {}
-    for row in ws.iter_rows(min_row=2, values_only=True):
-        rec = dict(zip(header, row))
-        if rec.get("item_id") is None:
-            continue
-        answers[int(rec["item_id"])] = {ANSWER_COL: rec.get(ANSWER_COL),
-                                        RESOLVED_COL: rec.get(RESOLVED_COL),
-                                        "note": rec.get("note"), "kind": rec.get("kind")}
+    for ws in [wb[n] for n in ("review", SETTLED_SHEET) if n in wb.sheetnames]:
+        header = [c.value for c in ws[1]]
+        for row in ws.iter_rows(min_row=2, values_only=True):
+            rec = dict(zip(header, row))
+            if rec.get("item_id") is None:
+                continue
+            answers[int(rec["item_id"])] = {ANSWER_COL: rec.get(ANSWER_COL),
+                                            RESOLVED_COL: rec.get(RESOLVED_COL),
+                                            "note": rec.get("note"), "kind": rec.get("kind")}
     meta = {str(r[0]): str(r[1]) for r in wb["meta"].iter_rows(values_only=True)
             if r and r[0] and len(r) > 1 and r[1] is not None}
     return answers, meta

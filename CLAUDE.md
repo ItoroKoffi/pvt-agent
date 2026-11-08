@@ -24,8 +24,9 @@ use Volve and NLOG reports; the data source is now Sodir FactPages.
 Status: the data pipeline, the core package scaffold, the validation
 layer, the dev labels (double read), the scorer, the agent (frozen at
 `agent-freeze-v2`) and the two baselines (direct LLM extraction,
-conventional RAG) and the error-injection evaluation are built. The final
-test-set evaluation has not run yet.
+conventional RAG) and the error-injection evaluation are built. The test
+reports are double-read (Reader A and B) and their review sheets wait for
+Itoro; the final test-set evaluation has not run yet.
 
 ## THE SPLIT RULE (read this first)
 
@@ -100,8 +101,11 @@ scripts/                  command-line data pipeline (see data/README.md)
   render_pages.py         page PNGs -> data/pages
   check_labels.py         validates data/labels/*.json, exports the JSON Schema
   llm_smoke_test.py       one text call + one image call
-  label_reader_b.py       Reader B (LABEL_CHECK_MODEL) on the dev label pages
-  compare_labels.py       Reader A vs B -> data/labels/<id>.review.xlsx (conventions pre-filled)
+  label_page_index.py     OCR page index + PNG rendering for Reader A (--test after the freeze)
+  reader_a_build.py       Reader A's compact transcription (labels/reader_a_src/) -> <id>.reader_a.json
+  label_reader_b.py       Reader B (LABEL_CHECK_MODEL) on Reader A's pages (--test after the freeze)
+  compare_labels.py       Reader A vs B -> data/labels/<id>.review.xlsx (conventions pre-filled,
+                          Reader A's label questions left for Itoro)
   finalize_labels.py      agreed values + review answers -> data/labels/<id>.json
   r11_dev_rate.py         how often R11 fires on the dev labels (false-alarm rate)
   r12_dev_rate.py         the same for R12 (table consistency)
@@ -110,6 +114,7 @@ data/
   splits.json             dev/test split (in git)
   index/                  FactPages tables, picks, triage results (in git)
   labels/                 labels, one ExtractionRecord JSON per report (in git);
+                          reader_a_src/ = Reader A's transcription of the test reports;
                           CONVENTIONS.md = how units/conditions are recorded
   raw/ ocr/ pages/        PDFs, OCR'd PDFs, PNGs (gitignored, rebuildable)
 runs/                     LLM call logs (llm_calls.jsonl), gitignored

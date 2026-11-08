@@ -1,0 +1,3519 @@
+{
+  "schema_version": "1.0",
+  "report_id": "289_2_11_6_S_PVT_study_DST1_3875-3900m",
+  "wellbore": "2/11-6 S",
+  "document_name": "289_2_11_6_S_PVT_study_DST1_3875-3900m",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "google/gemini-4-argon (reader B, from page PNGs)",
+  "created_at": "2026-11-08T01:46:55.242437Z",
+  "notes": "Reader B, pages [4, 5, 7, 12, 15, 21, 25, 26, 27]. Raw replies in runs/label_reader_b/.",
+  "values": [
+    {
+      "property": "reservoir_pressure",
+      "value": 6950.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "initial reservoir conditions",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS",
+        "raw_snippet": "- Pi : 6950 PSIG",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 225.0,
+      "unit_as_printed": "F",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "initial reservoir conditions",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS",
+        "raw_snippet": "- T : 225 F",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 3430.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "determined on sample which was selected for complete P.V.T. study",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS",
+        "raw_snippet": "- Pb : 3430 psig at 225 F",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00001123,
+      "unit_as_printed": "psi-1",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 6950.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "(6950-6009 psig)",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS",
+        "raw_snippet": "- c : 11.23 x 10-6 psi-1 (6950-6009 psig)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.548,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 6950.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "at Pi (initial reservoir pressure)",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS - Main differential vaporization data at reservoir temperature",
+        "raw_snippet": "oil volume factor (bbl/Std bbl) : 1.548 1.616",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.616,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3430.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "at Pb (bubble point pressure)",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS - Main differential vaporization data at reservoir temperature",
+        "raw_snippet": "oil volume factor (bbl/Std bbl) : 1.548 1.616",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 1017.0,
+      "unit_as_printed": "Std cu ft/bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 6950.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "at Pi (initial reservoir pressure)",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS - Main differential vaporization data at reservoir temperature",
+        "raw_snippet": "solution gas-oil ratio (Std cu ft/bbl) : 1017 1017",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 1017.0,
+      "unit_as_printed": "Std cu ft/bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3430.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "at Pb (bubble point pressure)",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS - Main differential vaporization data at reservoir temperature",
+        "raw_snippet": "solution gas-oil ratio (Std cu ft/bbl) : 1017 1017",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.46,
+      "unit_as_printed": "centipoises",
+      "test_type": "DL",
+      "pressure": {
+        "value": 6950.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "at Pi (initial reservoir pressure)",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS - Main differential vaporization data at reservoir temperature",
+        "raw_snippet": "reservoir fluid viscosity (centipoises) : 0.46 0.31",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.31,
+      "unit_as_printed": "centipoises",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3430.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "at Pb (bubble point pressure)",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS - Main differential vaporization data at reservoir temperature",
+        "raw_snippet": "reservoir fluid viscosity (centipoises) : 0.46 0.31",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.693,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 6950.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "at Pi (initial reservoir pressure)",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS - Main differential vaporization data at reservoir temperature",
+        "raw_snippet": "reservoir fluid density (g/cm3) : 0.693 0.663",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.663,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3430.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "at Pb (bubble point pressure)",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS - Main differential vaporization data at reservoir temperature",
+        "raw_snippet": "reservoir fluid density (g/cm3) : 0.693 0.663",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_pressure",
+      "value": 6950.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "Static pressure",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 5,
+        "table_label": "TABLE 1 SAMPLING CONDITIONS",
+        "raw_snippet": "Static pressure : 6950 PSIG",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 225.0,
+      "unit_as_printed": "F",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "Bottom hole temperature",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 5,
+        "table_label": "TABLE 1 SAMPLING CONDITIONS",
+        "raw_snippet": "Bottom hole temperature : 225 F",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.72,
+      "unit_as_printed": "Air=1.00",
+      "test_type": "DST",
+      "pressure": {
+        "value": 105.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 56.0,
+        "unit": "F"
+      },
+      "basis": "Surface sampling separator gas gravity",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 5,
+        "table_label": "TABLE 1 SAMPLING CONDITIONS",
+        "raw_snippet": "Gas gravity : 0.720 (Air=1.00)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 631.1,
+      "unit_as_printed": "Std Cu Ft/bbl",
+      "test_type": "DST",
+      "pressure": {
+        "value": 105.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 56.0,
+        "unit": "F"
+      },
+      "basis": "G.L.R. at surface sampling separator conditions",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 5,
+        "table_label": "TABLE 1 SAMPLING CONDITIONS",
+        "raw_snippet": "G.L.R. : 631.1 Std Cu Ft/bbl",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 2785.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 80.0,
+        "unit": "F"
+      },
+      "basis": "Bottom hole sample ( Cylinder 13266/13 ), bubble point pressure determination at 80 F",
+      "sample_id": "13266/13",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 7,
+        "table_label": "TABLE 2 BUBBLE POINT PRESSURE DETERMINATION AT 80 F",
+        "raw_snippet": "Pb= 2785 282.10",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 225.0,
+      "unit_as_printed": "F",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9561,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 7000.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "7000 0.9561",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00001098,
+      "unit_as_printed": "psi-1",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 7000.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "from 7000 to 6950 psig",
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "10.98 x 10-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9566,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 6950.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "6950 0.9566",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00001123,
+      "unit_as_printed": "psi-1",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 6950.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "from 6950 to 6009 psig",
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "11.23 x 10-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9667,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 6009.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "6009 0.9667",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00001156,
+      "unit_as_printed": "psi-1",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 6009.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "from 6009 to 5506 psig",
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "11.56 x 10-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9724,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 5506.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "5506 0.9724",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00001191,
+      "unit_as_printed": "psi-1",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 5506.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "from 5506 to 5005 psig",
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "11.91 x 10-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9782,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 5005.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "5005 0.9782",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00001248,
+      "unit_as_printed": "psi-1",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 5005.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "from 5005 to 4429 psig",
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "12.48 x 10-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9852,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 4429.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "4429 0.9852",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00001326,
+      "unit_as_printed": "psi-1",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 4429.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "from 4429 to 4056 psig",
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "13.26 x 10-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9901,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 4056.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "4056 0.9901",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00001405,
+      "unit_as_printed": "psi-1",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 4056.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "from 4056 to 3856 psig",
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "14.05 x 10-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9928,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3856.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "3856 0.9928",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00001536,
+      "unit_as_printed": "psi-1",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3856.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "from 3856 to 3588 psig",
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "15.36 x 10-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9969,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3588.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "3588 0.9969",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00001842,
+      "unit_as_printed": "psi-1",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3588.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "from 3588 to 3453 psig",
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "18.42 x 10-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9994,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3453.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "3453 0.9994",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00002583,
+      "unit_as_printed": "psi-1",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3453.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "from 3453 to 3430 psig",
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "25.83 x 10-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 3430.0,
+      "unit_as_printed": "psig",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "Pb= 3430 1.0000",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3430.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "at bubble point",
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "Pb= 3430 1.0000",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0026,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3397.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "3397 1.0026 3.74",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0087,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3323.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "3323 1.0087 3.70",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.013,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3274.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "3274 1.0130 3.67",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0215,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3182.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "3182 1.0215 3.62",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0449,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 2963.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "2963 1.0449 3.51",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0726,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 2752.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "2752 1.0726 3.39",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.2597,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1939.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "1939 1.2597 2.96",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.6408,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1283.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "1283 1.6408 2.61",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.1092,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 930.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "930 2.1092 2.42",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.5932,
+      "unit_as_printed": "V/VPb",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 731.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 12,
+        "table_label": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+        "raw_snippet": "731 2.5932 2.32",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 225.0,
+      "unit_as_printed": "F",
+      "test_type": "DL",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.547,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 7000.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "7000 1.547 0.694",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.694,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 7000.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "7000 1.547 0.694",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.548,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 6950.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "6950 1.548 0.693",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.693,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 6950.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "6950 1.548 0.693",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.563,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 6009.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "6009 1.563 0.686",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.686,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 6009.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "6009 1.563 0.686",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.571,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 5506.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "5506 1.571 0.682",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.682,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 5506.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "5506 1.571 0.682",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.581,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 5005.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "5005 1.581 0.678",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.678,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 5005.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "5005 1.581 0.678",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.592,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 4429.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "4429 1.592 0.673",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.673,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 4429.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "4429 1.592 0.673",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.6,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 4056.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "4056 1.600 0.670",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.67,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 4056.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "4056 1.600 0.670",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.604,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3856.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3856 1.604 0.668",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.668,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3856.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3856 1.604 0.668",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.611,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3588.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3588 1.611 0.665",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.665,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3588.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3588 1.611 0.665",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.616,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3453.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3453 1.616 0.663",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.663,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3453.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3453 1.616 0.663",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.616,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3430.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "at bubble point",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "Pb= 3430 1.616 1017 0.663",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 1017.0,
+      "unit_as_printed": "Std cu ft/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3430.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "at bubble point",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "Pb= 3430 1.616 1017 0.663",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.663,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3430.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "at bubble point",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "Pb= 3430 1.616 1017 0.663",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.576,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3185.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3185 1.576 917 0.50 x 10-2 0.669",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 917.0,
+      "unit_as_printed": "Std cu ft/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3185.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3185 1.576 917 0.50 x 10-2 0.669",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.005,
+      "unit_as_printed": "cu ft/Std cu ft",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3185.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "printed as 0.50 x 10-2",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3185 1.576 917 0.50 x 10-2 0.669",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.669,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3185.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3185 1.576 917 0.50 x 10-2 0.669",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.488,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 2502.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "2502 1.488 717 0.61 x 10-2 0.687",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 717.0,
+      "unit_as_printed": "Std cu ft/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 2502.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "2502 1.488 717 0.61 x 10-2 0.687",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.0061,
+      "unit_as_printed": "cu ft/Std cu ft",
+      "test_type": "DL",
+      "pressure": {
+        "value": 2502.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "printed as 0.61 x 10-2",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "2502 1.488 717 0.61 x 10-2 0.687",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.687,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 2502.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "2502 1.488 717 0.61 x 10-2 0.687",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.375,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1469.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "1469 1.375 453 1.03 x 10-2 0.712",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 453.0,
+      "unit_as_printed": "Std cu ft/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1469.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "1469 1.375 453 1.03 x 10-2 0.712",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.0103,
+      "unit_as_printed": "cu ft/Std cu ft",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1469.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "printed as 1.03 x 10-2",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "1469 1.375 453 1.03 x 10-2 0.712",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.712,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1469.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "1469 1.375 453 1.03 x 10-2 0.712",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.295,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 701.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "701 1.295 271 2.22 x 10-2 0.731",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 271.0,
+      "unit_as_printed": "Std cu ft/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 701.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "701 1.295 271 2.22 x 10-2 0.731",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.0222,
+      "unit_as_printed": "cu ft/Std cu ft",
+      "test_type": "DL",
+      "pressure": {
+        "value": 701.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "printed as 2.22 x 10-2",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "701 1.295 271 2.22 x 10-2 0.731",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.731,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 701.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "701 1.295 271 2.22 x 10-2 0.731",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.225,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 209.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "209 1.225 139 7.46 x 10-2 0.749",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 139.0,
+      "unit_as_printed": "Std cu ft/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 209.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "209 1.225 139 7.46 x 10-2 0.749",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.0746,
+      "unit_as_printed": "cu ft/Std cu ft",
+      "test_type": "DL",
+      "pressure": {
+        "value": 209.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "printed as 7.46 x 10-2",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "209 1.225 139 7.46 x 10-2 0.749",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.749,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 209.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "209 1.225 139 7.46 x 10-2 0.749",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.077,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "0 1.077 0 ------------ 0.799",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 0.0,
+      "unit_as_printed": "Std cu ft/Std bbl",
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "0 1.077 0 ------------ 0.799",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.799,
+      "unit_as_printed": "g/cm3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 15,
+        "table_label": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "0 1.077 0 ------------ 0.799",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 225.0,
+      "unit_as_printed": "F",
+      "test_type": "DL",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 21,
+        "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.773,
+      "unit_as_printed": "Air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3185.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 21,
+        "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3185 0.0205 0.773 0.823",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.823,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 3185.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 21,
+        "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3185 0.0205 0.773 0.823",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.756,
+      "unit_as_printed": "Air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 2502.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 21,
+        "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "2502 0.0182 0.756 0.792",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.792,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 2502.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 21,
+        "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "2502 0.0182 0.756 0.792",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.755,
+      "unit_as_printed": "Air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1469.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 21,
+        "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "1469 0.0152 0.755 0.791",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.791,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1469.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 21,
+        "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "1469 0.0152 0.755 0.791",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.808,
+      "unit_as_printed": "Air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 701.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 21,
+        "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "701 0.0131 0.808 0.819",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.819,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 701.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 21,
+        "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "701 0.0131 0.808 0.819",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.035,
+      "unit_as_printed": "Air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 209.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 21,
+        "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "209 0.0106 1.035 0.862",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.862,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 209.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 21,
+        "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "209 0.0106 1.035 0.862",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.871,
+      "unit_as_printed": "Air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 21,
+        "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "0 0.0067 1.871 1.000",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 1.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 21,
+        "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "0 0.0067 1.871 1.000",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 819.0,
+      "unit_as_printed": "Std cu ft/std bbl",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 100.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 142.0,
+        "unit": "F"
+      },
+      "basis": "Sep. Gas-oil ratio; (1) Gas volume at standard conditions per volume of stock tank oil at 60 F",
+      "sample_id": "DST 1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 25,
+        "table_label": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+        "raw_snippet": "100 142 819 - - - 0.787 0.916 -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.787,
+      "unit_as_printed": "g/cm3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 100.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 142.0,
+        "unit": "F"
+      },
+      "basis": "Sep. liq. density",
+      "sample_id": "DST 1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 25,
+        "table_label": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+        "raw_snippet": "100 142 819 - - - 0.787 0.916 -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 30.0,
+      "unit_as_printed": "Std cu ft/std bbl",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 10.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 160.0,
+        "unit": "F"
+      },
+      "basis": "Sep. Gas-oil ratio; (1) Gas volume at standard conditions per volume of stock tank oil at 60 F",
+      "sample_id": "DST 1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 25,
+        "table_label": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+        "raw_snippet": "10 160 30 - - - 0.798 0.937 -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.798,
+      "unit_as_printed": "g/cm3",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 10.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 160.0,
+        "unit": "F"
+      },
+      "basis": "Sep. liq. density",
+      "sample_id": "DST 1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 25,
+        "table_label": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+        "raw_snippet": "10 160 30 - - - 0.798 0.937 -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 16.0,
+      "unit_as_printed": "Std cu ft/std bbl",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "F"
+      },
+      "basis": "Tank Gas-oil ratio; (1) Gas volume at standard conditions per volume of stock tank oil at 60 F",
+      "sample_id": "DST 1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 25,
+        "table_label": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+        "raw_snippet": "0 60 - 16 865 1.501 - 1.000 0.847",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 865.0,
+      "unit_as_printed": "Std cu ft/std bbl",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 100.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 142.0,
+        "unit": "F"
+      },
+      "basis": "Total Gas-oil ratio; (1) Gas volume at standard conditions per volume of stock tank oil at 60 F",
+      "sample_id": "DST 1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 25,
+        "table_label": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+        "raw_snippet": "0 60 - 16 865 1.501 - 1.000 0.847",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.501,
+      "unit_as_printed": "bbl/Std bbl",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 100.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 142.0,
+        "unit": "F"
+      },
+      "basis": "(2) Volume of reservoir fluid at saturation pressure per volume of stock tank oil at 60 F",
+      "sample_id": "DST 1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 25,
+        "table_label": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+        "raw_snippet": "0 60 - 16 865 1.501 - 1.000 0.847",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 0.847,
+      "unit_as_printed": "60/60 F",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 100.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "F"
+      },
+      "basis": "sto gravity (60/60 F)",
+      "sample_id": "DST 1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 25,
+        "table_label": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+        "raw_snippet": "0 60 - 16 865 1.501 - 1.000 0.847",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.76,
+      "unit_as_printed": "Air=1",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 100.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 142.0,
+        "unit": "F"
+      },
+      "basis": "first stage separator gas",
+      "sample_id": "DST 1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 26,
+        "table_label": "TABLE 11 SEPARATION TEST OF RESERVOIR FLUID - Molecular composition of liberated gases (mole percent)",
+        "raw_snippet": "Gravity (Air=1) 0.760 1.159 1.449",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.159,
+      "unit_as_printed": "Air=1",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 10.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "second stage separator gas",
+      "sample_id": "DST 1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 26,
+        "table_label": "TABLE 11 SEPARATION TEST OF RESERVOIR FLUID - Molecular composition of liberated gases (mole percent)",
+        "raw_snippet": "Gravity (Air=1) 0.760 1.159 1.449",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.449,
+      "unit_as_printed": "Air=1",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "F"
+      },
+      "basis": "stock-tank gas (0 psig, 60 F)",
+      "sample_id": "DST 1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 26,
+        "table_label": "TABLE 11 SEPARATION TEST OF RESERVOIR FLUID - Molecular composition of liberated gases (mole percent)",
+        "raw_snippet": "Gravity (Air=1) 0.760 1.159 1.449",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 225.0,
+      "unit_as_printed": "F",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.47,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 7000.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "7000 0.47",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.46,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 6950.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "at initial pressure Pi",
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "Pi= 6950 0.46",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.41,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 6000.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "6000 0.41",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.38,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 5022.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "5022 0.38",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.35,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 4460.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "4460 0.35",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.34,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 3972.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3972 0.34",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.31,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 3430.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "at bubble point pressure Pb",
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "Pb= 3430 0.31",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.36,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 3054.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3054 0.36",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.42,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 2585.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "2585 0.42",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.53,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1880.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "1880 0.53",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.67,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1250.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "1250 0.67",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.82,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 883.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "883 0.82",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.95,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 660.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "660 0.95",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.05,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 525.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "525 1.05",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 2.06,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 0.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": "2/11-6(ST1)DST1",
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 27,
+        "table_label": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "0 2.06",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    }
+  ]
+}

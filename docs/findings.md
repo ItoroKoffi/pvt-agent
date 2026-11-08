@@ -328,3 +328,57 @@ that has to read test pages, because their labels are the evaluation's
 ground truth. Nothing seen on them goes back into the agent or the
 conventions. A labeling question the conventions don't cover goes to
 Itoro in the review sheet, and the answer applies to labels only.
+
+**Double read of the 8 test reports** (2026-11-07). Reader A: Claude, by
+eye from the page PNGs, written one line per printed table row in
+`data/labels/reader_a_src/` and expanded by `scripts/reader_a_build.py`.
+Reader B: LABEL_CHECK_MODEL (google/gemini-4-argon) on the same 61 pages,
+one call per page, $2.42 in 61 calls (logged per call; the key's balance
+fell by $2.27). Reader A was not changed after Reader B ran.
+
+| Report | Reader A | Reader B | Agreed | Settled by convention | Rows for Itoro | of which label questions | of which unrecognised-unit flags |
+|---|---|---|---|---|---|---|---|
+| 15/9-19 A | 15 | 15 | 4 | 6 | 9 | 4 | 0 |
+| 2/11-6 S | 137 | 137 | 128 | 7 | 86 | 4 | 76 |
+| 2/4-3 | 140 | 163 | 69 | 48 | 83 | 4 | 33 |
+| 2/4-5 | 135 | 153 | 72 | 46 | 73 | 2 | 32 |
+| 34/10-1 | 163 | 185 | 115 | 125 | 60 | 23 | 4 |
+| 34/10-3 | 145 | 148 | 127 | 138 | 13 | 1 | 0 |
+| 7/12-6 | 221 | 250 | 204 | 27 | 39 | 1 | 0 |
+| 7/8-3 | 124 | 133 | 120 | 11 | 11 | 4 | 0 |
+| total | 1080 | 1184 | 839 | 408 | 374 | 43 | 145 |
+
+"Agreed" counts pairs equal in value and unit. No pair of readings
+disagreed on a number on any test report. The disagreements are units,
+conditions, and values only one reader took.
+
+How the sheets work now:
+- **Label questions.** Reader A added no conventions. A case the conventions
+  don't cover carries a flag `label_question: <text>`. The question goes
+  to Itoro in the sheet's `question` column, no convention pre-fills that
+  row, finalize needs an answer, and the flag is not copied into the
+  label. The questions recur across reports: field values from
+  well-data sheets (producing GOR, field oil gravity, field separator gas
+  gravity), metric/field-unit restatements on 34/10-1, separator-liquid
+  flash and density on 2/11-6 S, and the DL total liberated-gas gravity
+  on 34/10-3.
+- **Two answer sheets.** `review` holds only the rows that need Itoro.
+  `settled_by_convention` holds the pre-filled rows, which Itoro can
+  still overrule. `read_review` reads both. The dev sheets keep their
+  single sheet.
+
+What this shows about the frozen system (recorded, not changed):
+- **Unit spellings the validator doesn't know.** 145 open rows are R1
+  errors on units it doesn't recognise, all printed as such:
+  `CENTIPOISES`, `centipoises`, `Gms/Cc`, `bbl/Std bbl`,
+  `Std cu ft/Std bbl`, `cu ft/Std cu ft`, `V/VPb`, `g/u`.
+  `rule_flag_keep` leaves unrecognised units for Itoro, and a blank
+  answer keeps the agreed value. The agent will meet the same R1 errors
+  on these reports in the test run. It can only flag them, because R1 is
+  frozen.
+- **Superscripts in units.** Reader B wrote `Sm³/Sm³` and `bar⁻¹` where
+  Reader A wrote `Sm3/Sm3` and `bar-1`. The unit comparison, which the
+  frozen scorer also uses (`normalize_unit_text`), ignores only case,
+  spaces and dots. So the unit text Itoro chooses for these labels
+  decides whether an extractor's ASCII unit counts as right. These rows
+  are left to Itoro, as unit disagreements.

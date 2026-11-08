@@ -89,14 +89,19 @@ report, pages 37–39 of 15/9-19 A were read once during data preparation.
 
 Ground-truth labels (`data/labels/<report_id>.json`) are made by a
 **double read with adjudication**, not by one person typing every value.
-So far this covers the two dev oil reports only (34/10-7 and 6407/9-1). Test
-reports are labeled the same way, but only after the system is frozen, so
-their pages are never seen during development.
+The two dev oil reports (34/10-7 and 6407/9-1) were labeled during
+development. The test reports were labeled the same way after the freeze
+(tag `agent-freeze-v2`), with the scripts' `--test` flag; nothing seen on
+their pages goes back into the agent (docs/findings.md, "Test-set
+labeling").
 
 1. **Reader A: Claude, by eye.** Claude viewed the rendered page PNGs
    (`data/pages/`) and transcribed every target value into
    `<report_id>.reader_a.json`, in the label format of
-   `data/labels/README.md`:
+   `data/labels/README.md`. For the test reports Reader A wrote one line
+   per printed table row (`labels/reader_a_src/`), expanded mechanically
+   by `scripts/reader_a_build.py`, and flagged each case the conventions
+   don't cover with `label_question: <text>` for Itoro:
    - units exactly as printed;
    - DL values per residual oil and separator/flash values per stock-tank
      oil, stated in `basis`;
