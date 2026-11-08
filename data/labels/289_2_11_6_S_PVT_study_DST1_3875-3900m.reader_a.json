@@ -7,7 +7,7 @@
   "report_date": null,
   "fluid_type": "oil",
   "created_by": "claude-opus-5-5 (reader A, from page PNGs)",
-  "created_at": "2026-11-08T01:39:24.602318Z",
+  "created_at": "2026-11-08T01:40:14.399683Z",
   "notes": "Reader A. Flopetrol Schlumberger report 82/L/033, bottom hole sample 13266/13, well 2/11-6(ST1) DST1. The summary (p.4) values are labeled as summary values; Table 7 (p.15) repeats them in the DL table. Gas gravities restated on composition tables (Tables 3, 5, 8: pp.9, 11, 20) are in also_on_pages of Tables 9 and 11. Shrinkage factors, gas viscosities, pump readings, the thermal expansion factor, pour point and Reid vapour pressure are not targets. The plots (pp.8, 13-14, 16-19, 22-24, 28) are not labeled; p.30 is nomenclature.",
   "values": [
     {
@@ -45,7 +45,9 @@
         "table_label": "SUMMARY AND MAIN RESULTS",
         "raw_snippet": "- T : 225 F",
         "extraction_method": "vision",
-        "also_on_pages": []
+        "also_on_pages": [
+          5
+        ]
       },
       "flags": [],
       "label_source": null
@@ -380,26 +382,6 @@
       "label_source": null
     },
     {
-      "property": "reservoir_temperature",
-      "value": 225.0,
-      "unit_as_printed": "F",
-      "test_type": "UNKNOWN",
-      "pressure": null,
-      "temperature": null,
-      "basis": "bottom hole temperature",
-      "sample_id": null,
-      "provenance": {
-        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
-        "page": 5,
-        "table_label": "TABLE 1 SAMPLING CONDITIONS",
-        "raw_snippet": "Bottom hole temperature : 225 F",
-        "extraction_method": "vision",
-        "also_on_pages": []
-      },
-      "flags": [],
-      "label_source": null
-    },
-    {
       "property": "gas_gravity",
       "value": 0.72,
       "unit_as_printed": "Air=1.00",
@@ -453,6 +435,26 @@
       "flags": [
         "label_question: a FIELD value from the well-data / sampling-conditions sheet (producing GOR or oil gravity during the test), not a lab PVT result. Reader A labeled it with test_type DST. Keep (and as which property/test type) or drop?"
       ],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_pressure",
+      "value": 6587.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "flowing bottom hole pressure during surface sampling",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 5,
+        "table_label": "TABLE 1 SAMPLING CONDITIONS",
+        "raw_snippet": "Flowing bottom hole pressure : 6587 PSIG",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
       "label_source": null
     },
     {

@@ -1,0 +1,187 @@
+{
+ "report_id": "3145_15_9_19_A_COMPLETION_REPORT",
+ "lab": "Statoil (Final Well Report)",
+ "report_date": "30.05.98",
+ "fluid_type": "oil",
+ "notes": "Reader A. Completion report; the only PVT values are in Table 3.2 on p.39 (DST 2A and 2B summary). The page index flags pp.6, 11, 12, 31, 35, 37, 38, 46, 49, 52 and 111-118: their OCR text shows contents, log, mud and test narrative only (checked by text search; pp.37-38 read in full), no PVT values. Bottom hole flowing temperatures (112.3, 110.8 °C) are not called reservoir temperature and are not labeled (reservoir_temperature_explicit). Each column is labeled with its test as sample_id.",
+ "tables": [],
+ "values": [
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "solution_gor",
+   "v": 90,
+   "unit": "Sm3/Sm3",
+   "test": "DST",
+   "sample": "DST 2A",
+   "basis": "GOR measured during the test (field)",
+   "snippet": "GOR test 90 Sm3/Sm3 80 Sm3/Sm3",
+   "flags": [
+    "label_question: a FIELD value from the well-data / sampling-conditions sheet (producing GOR or oil gravity during the test), not a lab PVT result. Reader A labeled it with test_type DST. Keep (and as which property/test type) or drop?"
+   ]
+  },
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "solution_gor",
+   "v": 111.8,
+   "unit": "Sm3/Sm3",
+   "test": "FLASH",
+   "sample": "DST 2A",
+   "basis": "GOR single flash",
+   "snippet": "GOR single flash 111.8 Sm3/Sm3 111.8 Sm3/Sm3"
+  },
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "reservoir_pressure",
+   "v": 210,
+   "unit": "bar",
+   "test": "UNKNOWN",
+   "sample": "DST 2A",
+   "basis": "bottom hole flowing pressure during the test",
+   "snippet": "Bottom hole flowing pressure / temperature 210 bar / 112.3 °C 326.5 bar / 110.8 °C"
+  },
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "oil_density",
+   "v": 720,
+   "unit": "kg/m3",
+   "test": "UNKNOWN",
+   "sample": "DST 2A",
+   "basis": "oil density (summary, no conditions printed)",
+   "snippet": "Oil density 720 kg/m3 720 kg/m3"
+  },
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "gas_gravity",
+   "v": 0.724,
+   "unit": "air = 1",
+   "test": "UNKNOWN",
+   "sample": "DST 2A",
+   "basis": "gas gravity (summary, source not stated)",
+   "snippet": "Gas gravity 0. 724 (air = 1) 0, 724 (air = 1)",
+   "flags": [
+    "label_question: gas gravity in a DST summary table (Table 3.2), source not stated (field separator gas or lab flash gas). Keep (which test_type?) or drop?"
+   ]
+  },
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "oil_viscosity",
+   "v": 0.79,
+   "unit": "mPa s",
+   "test": "UNKNOWN",
+   "sample": "DST 2A",
+   "basis": "viscosity at Pb",
+   "snippet": "Viscosity at Pb 0.790 mPa s 0.790 mPa s"
+  },
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "solution_gor",
+   "v": 80,
+   "unit": "Sm3/Sm3",
+   "test": "DST",
+   "sample": "DST 2B",
+   "basis": "GOR measured during the test (field)",
+   "snippet": "GOR test 90 Sm3/Sm3 80 Sm3/Sm3",
+   "flags": [
+    "label_question: a FIELD value from the well-data / sampling-conditions sheet (producing GOR or oil gravity during the test), not a lab PVT result. Reader A labeled it with test_type DST. Keep (and as which property/test type) or drop?"
+   ]
+  },
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "solution_gor",
+   "v": 111.8,
+   "unit": "Sm3/Sm3",
+   "test": "FLASH",
+   "sample": "DST 2B",
+   "basis": "GOR single flash",
+   "snippet": "GOR single flash 111.8 Sm3/Sm3 111.8 Sm3/Sm3"
+  },
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "reservoir_pressure",
+   "v": 326.5,
+   "unit": "bar",
+   "test": "UNKNOWN",
+   "sample": "DST 2B",
+   "basis": "bottom hole flowing pressure during the test",
+   "snippet": "Bottom hole flowing pressure / temperature 210 bar / 112.3 °C 326.5 bar / 110.8 °C"
+  },
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "oil_density",
+   "v": 720,
+   "unit": "kg/m3",
+   "test": "UNKNOWN",
+   "sample": "DST 2B",
+   "basis": "oil density (summary, no conditions printed)",
+   "snippet": "Oil density 720 kg/m3 720 kg/m3"
+  },
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "gas_gravity",
+   "v": 0.724,
+   "unit": "air = 1",
+   "test": "UNKNOWN",
+   "sample": "DST 2B",
+   "basis": "gas gravity (summary, source not stated)",
+   "snippet": "Gas gravity 0. 724 (air = 1) 0, 724 (air = 1)",
+   "flags": [
+    "label_question: gas gravity in a DST summary table (Table 3.2), source not stated (field separator gas or lab flash gas). Keep (which test_type?) or drop?"
+   ]
+  },
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "oil_viscosity",
+   "v": 0.79,
+   "unit": "mPa s",
+   "test": "UNKNOWN",
+   "sample": "DST 2B",
+   "basis": "viscosity at Pb",
+   "snippet": "Viscosity at Pb 0.790 mPa s 0.790 mPa s"
+  },
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "reservoir_pressure",
+   "v": 336.5,
+   "unit": "bar",
+   "test": "UNKNOWN",
+   "sample": "DST 2A",
+   "basis": "estimated initial pressure, +/- 0.5 bar",
+   "snippet": "Estimated initial pressure 336.5 bar +/- 0.5 bar"
+  },
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "bubble_point_pressure",
+   "v": 235.5,
+   "unit": "bar",
+   "test": "UNKNOWN",
+   "sample": "DST 2A",
+   "basis": "bottom hole sample (BHS)",
+   "snippet": "Bubble point pressure 235.5 bar (BHS)"
+  },
+  {
+   "page": 39,
+   "table": "Table 3.2 Summary of measured values from test 2A&2B",
+   "prop": "bubble_point_pressure",
+   "v": 226.5,
+   "unit": null,
+   "test": "UNKNOWN",
+   "sample": "DST 2B",
+   "basis": "surface PVT set; no unit printed in this cell (the 2A cell prints bar)",
+   "snippet": "226.5 (surface PVT set)"
+  }
+ ]
+}

@@ -7,7 +7,7 @@
   "report_date": "19th October 1981",
   "fluid_type": "oil",
   "created_by": "claude-opus-5-5 (reader A, from page PNGs)",
-  "created_at": "2026-11-08T01:34:39.373620Z",
+  "created_at": "2026-11-08T01:40:14.397804Z",
   "notes": "Reader A. Blended reservoir fluid of three wellhead samples, DST 1. The letter (pp.2-3) repeats tabulated values and is not labeled, except the room temperature bubble points of the three cylinders. The DL table (p.12, rotated) and the viscosity table (p.15) carry the header 'File RFLA 81221, Well N-4A', but their values match this study (letter: 744 scf/bbl, 1.734, 0.236 and 1.095 cp; Pb 1602 psig). Handwritten notes (7160 psia figures on pp.11, 12, 15; totals 463 and 437 on pp.19, 21) are not labeled. Gas gravities restated on the composition pages (pp.18, 20, 22) are in also_on_pages. pp.13, 14, 16 are plots; Bt (relative total volume) and shrinkage/separator volume factors are not targets.",
   "values": [
     {

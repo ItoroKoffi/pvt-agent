@@ -179,7 +179,10 @@
    "unit": "F",
    "test": "UNKNOWN",
    "basis": "initial reservoir temperature",
-   "snippet": "- T : 225 F"
+   "snippet": "- T : 225 F",
+   "also": [
+    5
+   ]
   },
   {
    "page": 4,
@@ -333,16 +336,6 @@
    "test": "UNKNOWN",
    "basis": "static pressure (reservoir and well characteristics)",
    "snippet": "Static pressure : 6950 PSIG"
-  },
-  {
-   "page": 5,
-   "table": "TABLE 1 SAMPLING CONDITIONS",
-   "prop": "reservoir_temperature",
-   "v": 225,
-   "unit": "F",
-   "test": "UNKNOWN",
-   "basis": "bottom hole temperature",
-   "snippet": "Bottom hole temperature : 225 F"
   },
   {
    "page": 5,
@@ -698,6 +691,16 @@
    "also": [
     9
    ]
+  },
+  {
+   "page": 5,
+   "table": "TABLE 1 SAMPLING CONDITIONS",
+   "prop": "reservoir_pressure",
+   "v": 6587,
+   "unit": "PSIG",
+   "test": "UNKNOWN",
+   "basis": "flowing bottom hole pressure during surface sampling",
+   "snippet": "Flowing bottom hole pressure : 6587 PSIG"
   }
  ],
  "report_date": null
