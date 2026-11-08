@@ -140,6 +140,36 @@ code maps that to the PDF page, and the prompt says to ignore page numbers
 printed on the scans. The agent is not affected: its extractor sees one
 page per call and never names a page.
 
+Re-run with image positions (once per dev report, `--final`): no value
+without a valid page on either report, and page accuracy 97.2% on
+34/10-7 (was 95.3%) and 99.4% on 6407/9-1 (was 41.2%).
+
+**Direct: reporting only.** Named "direct (OCR text only)" in all output,
+because it never sees a page image. Each run reports how many chunks were
+cut off at the token cap (`truncated_chunks`), and recall both overall
+and on the labels of the completed chunks only (`completed_chunks` in
+score.json). Nothing else changed. In the re-run 3 of 6 chunks were cut off
+on 34/10-7 and 2 of 4 on 6407/9-1, and these are the chunks that hold the
+PVT tables. The completed chunks hold only 22 and 1 of the labeled values.
+Overall recall is 2.4% and 3.2%. On the completed chunks it is 4.5% and
+100%, where 100% is 1 value of 1. The direct baseline therefore mostly
+measures that the PVT tables don't fit in a reply under the cap. The
+token cap is the agent's and stays the same.
+
+| System | Report | Value | Unit | Recall | Precision | Page | Cut off | No valid page | Cost |
+|---|---|---|---|---|---|---|---|---|---|
+| direct (OCR text only) | 34/10-7 | 100 | 100 | 2.4 (4.5 on completed chunks) | 27.3 | 0.0 | 3 of 6 chunks | 0 | $0 |
+| direct (OCR text only) | 6407/9-1 | 100 | 100 | 3.2 (100 on completed chunks, 1 value) | 62.5 | 20.0 | 2 of 4 chunks | 0 | $0 |
+| RAG | 34/10-7 | 99.1 | 98.1 | 84.9 | 92.2 | 97.2 | 0 of 5 calls | 0 | $0 |
+| RAG | 6407/9-1 | 100 | 96.8 | 98.1 | 95.7 | 99.4 | 0 of 5 calls | 0 | $0 |
+| Agent v1 (mean of 3) | 34/10-7 | 98.0 | 99.4 | 95.0 | 92.9 | 100 | - | - | $0.019 |
+| Agent v1 (mean of 3) | 6407/9-1 | 96.9 | 88.6 | 96.8 | 98.3 | 100 | - | - | $0.022 |
+| Agent v2 (1 run) | 34/10-7 | 99.1 | 98.3 | 92.9 | 92.1 | 100 | - | - | $0.027 |
+| Agent v2 (1 run) | 6407/9-1 | 100 | 95.4 | 96.2 | 96.8 | 100 | - | - | $0.032 |
+
+Value and unit accuracy are over the matched values. For the direct
+baseline that is 3 and 5 values.
+
 ## Error-injection evaluation: dev check
 
 `eval/perturb_eval.py`, run once on 6407/9-1 (seed 7, share 0.1, `--final`)
@@ -211,3 +241,68 @@ calls each.
   cap saves only a few steps.
 - **Step budget 40** (was 30). The cost cap stays $0.50; v1 runs cost
   about $0.02.
+
+**Results.**
+
+*Confirmation (one clean run per dev report, `--final`).* Both submitted
+on their own, after 39 of 40 steps, with no forced submit. The scores are
+close to the v1 mean of 3 (table under "Baseline changes"):
+
+| Report | Version | Value | Unit | Recall | Precision | Page | Steps | Cost |
+|---|---|---|---|---|---|---|---|---|
+| 34/10-7 | v1, mean of 3 | 98.0 | 99.4 | 95.0 | 92.9 | 100 | 29-30 | $0.019 |
+| 34/10-7 | v2 | 99.1 | 98.3 | 92.9 | 92.1 | 100 | 39 | $0.027 |
+| 6407/9-1 | v1, mean of 3 | 96.9 | 88.6 | 96.8 | 98.3 | 100 | 28-30 | $0.022 |
+| 6407/9-1 | v2 | 100 | 95.4 | 96.2 | 96.8 | 100 | 39 | $0.032 |
+
+v2 recall on 34/10-7 is 2 points under the v1 mean but within the v1
+range (92.1-96.8). Both v2 runs used nearly all 40 steps, so the extra
+steps went to work rather than to an earlier submit.
+
+*Error injection, 6407/9-1, seed 7, share 0.1.* The selection uses the same
+hash, but the realised share depends on which values the extractor offers
+in each run:
+
+| | v1 | v2 | v1 no recovery | v2 no recovery |
+|---|---|---|---|---|
+| Corrupted (realised share) | 24 of 157 (15.3%) | 24 of 156 (15.4%) | 24 of 141 (17.0%) | 24 of 152 (15.8%) |
+| Detected (of corrupted values added) | 11 of 20 (55%) | 16 of 20 (80%) | 13 of 23 (57%) | 20 of 24 (83%) |
+| Recovered | 7 of 23 (30%) | 17 of 24 (71%) | 0 of 23 | 0 of 23 |
+| Clean values named by a check | 25 of 144 | 6 of 135 | 11 of 117 | 10 of 125 |
+| False fixes | 0 of 141 | 0 of 132 | 0 of 116 | 0 of 124 |
+| Steps, end | 30, forced submit | 40, forced submit | 30, forced submit | 40, forced submit refused |
+| Cost | $0.026 | $0.039 | $0.029 | $0.039 |
+
+Per type (detected of added / recovered of scorable):
+
+| Type | v1 | v2 | v1 no recovery | v2 no recovery |
+|---|---|---|---|---|
+| decimal_shift | 7/7, 4/8 | 5/6, 7/8 | 6/7, 0/8 | 7/8, 0/8 |
+| digit_swap | 3/3, 2/4 | 4/4, 4/4 | 4/4, 0/4 | 4/4, 0/4 |
+| dl_corrected_mixup | 1/4, 0/4 | 1/4, 0/4 | 1/4, 0/4 | 1/4, 0/4 |
+| gauge_absolute_mixup | 0/6, 1/7 | 4/4, 4/5 | 1/7, 0/7 | 7/7, 0/7 |
+| unit_swap | 0/0, -/0 | 2/2, 2/3 | 1/1, -/0 | 1/1, -/0 |
+
+Notes:
+- R12 closes the psig/psia gap. Gauge/absolute swaps are now caught in
+  4 of 4 and 7 of 7 added values (v1: 0 of 6 and 1 of 7). The targeted
+  rereads recover 4 of 5.
+- Recovery more than doubled (30% to 71%), with no false fixes. Much
+  of it is the recovery priority. With rereads disabled, recovery is 0
+  while detection is about the same, so detection alone fixes nothing.
+- DL/corrected basis swaps are still caught only once in 4 (R10). Neither
+  R12 nor the prompt changes address them. This gap remains for the test
+  set.
+- The v2 no-recovery run did not submit. On its last step the agent
+  passed `flags` outside `changes` in update_value, and the base Toolbox
+  refuses that call the same way. The forced submit was then refused
+  because one R1 error (a GOR read with unit psig) had no "unresolved"
+  flag. The metrics are computed on its final working record, as for the
+  other runs. This is agent behaviour, not a crash, so nothing was
+  changed.
+- These are single runs on one dev report. They show that the changes do
+  what they were meant to do. They are not the evaluation numbers.
+
+Frozen at tag `agent-freeze-v2` after these runs. From here on, the
+agent, its prompts, rules and thresholds don't change except for
+documented crash fixes, listed under "Bug fixes after the freeze".

@@ -23,7 +23,7 @@ use Volve and NLOG reports; the data source is now Sodir FactPages.
 
 Status: the data pipeline, the core package scaffold, the validation
 layer, the dev labels (double read), the scorer, the agent (frozen at
-`agent-freeze-v1`) and the two baselines (direct LLM extraction,
+`agent-freeze-v2`) and the two baselines (direct LLM extraction,
 conventional RAG) and the error-injection evaluation are built. The final
 test-set evaluation has not run yet.
 
@@ -45,13 +45,16 @@ test-set evaluation has not run yet.
 
 ## THE FREEZE RULE
 
-The agent was frozen at git tag `agent-freeze-v1`, after three
-confirmation runs per dev report that all submitted. From this tag on,
-prompts, validation rules, thresholds and labeling conventions **don't
-change**. The only exceptions are documented bug fixes, and each one is
-listed in `docs/findings.md` under "Bug fixes after the freeze". The
-baselines are built against the frozen setup: the same extractor model,
-extraction prompt and scorer.
+The agent was first frozen at git tag `agent-freeze-v1`, after three
+confirmation runs per dev report that all submitted. One documented tuning
+round on dev only followed ("Agent v2: why and what changed" in
+`docs/findings.md`: rule R12, recovery priority, step budget 40). It ends
+at tag **`agent-freeze-v2`**, the final agent. From this tag on, the
+agent, its prompts, validation rules, thresholds and labeling conventions
+**don't change**. The only exceptions are documented crash fixes, and each
+one is listed in `docs/findings.md` under "Bug fixes after the freeze".
+The baselines are built against the frozen setup: the same extractor
+model, extraction prompt and scorer.
 
 ## Layout
 
