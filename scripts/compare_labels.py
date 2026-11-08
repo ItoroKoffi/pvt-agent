@@ -2,7 +2,7 @@
 """
 compare_labels.py - compare Reader A and Reader B and write the review sheet.
 
-For each dev report with both reader files, matches values by property +
+For each report with both reader files, matches values by property +
 test type + pressure (see pvt_agent.labeling), accepts agreement within
 rounding, and writes data/labels/<report_id>.review.xlsx with one row per
 item for Itoro:
@@ -20,6 +20,7 @@ No model calls.
 
 Usage:
   python scripts/compare_labels.py               # both dev oil reports
+  python scripts/compare_labels.py --test        # all test reports (after the freeze)
   python scripts/compare_labels.py 34/10-7
   python scripts/compare_labels.py --force       # overwrite a sheet that has answers
 """
@@ -38,10 +39,11 @@ from pvt_agent.labeling import (
     compare,
     read_review,
     reader_path,
-    resolve_dev_report,
+    resolve_label_report,
     review_path,
     write_review,
 )
+from pvt_agent.splits import ids_in
 from pvt_agent.schema import ExtractionRecord
 
 
@@ -60,14 +62,17 @@ DEFAULT_REPORTS = ["34/10-7", "6407/9-1"]
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Compare Reader A and B; write the review sheet.")
-    p.add_argument("reports", nargs="*", default=DEFAULT_REPORTS)
+    p.add_argument("reports", nargs="*")
     p.add_argument("--force", action="store_true",
                    help="overwrite a review sheet even if it already has answers")
+    p.add_argument("--test", action="store_true",
+                   help="label test reports (after the freeze only; no names: all of them)")
     args = p.parse_args()
+    names = args.reports or (ids_in("test") if args.test else DEFAULT_REPORTS)
 
     status = 0
-    for name in args.reports:
-        rid = resolve_dev_report(name)
+    for name in names:
+        rid = resolve_label_report(name, args.test)
         files = {"reader_a": reader_path(rid, "a"), "reader_b": reader_path(rid, "b")}
         missing = [f.name for f in files.values() if not f.exists()]
         if missing:

@@ -1,6 +1,9 @@
 """
-Double-read labeling: two independent transcriptions of each dev report,
+Double-read labeling: two independent transcriptions of each report,
 compared value by value, with only the disagreements reviewed by Itoro.
+
+Dev reports were labeled before the freeze; test reports only after it,
+with the scripts' --test flag (resolve_label_report, check_frozen).
 
 Files in data/labels/ for one report:
   <report_id>.reader_a.json   Reader A (Claude, by eye from the page PNGs)
@@ -57,15 +60,45 @@ from pvt_agent.splits import SplitViolationError, load_splits
 from pvt_agent.validation.rules import Severity, run_checks
 
 # --------------------------------------------------------------------------
-# Files and the dev-only rule
+# Files and the split rule
 # --------------------------------------------------------------------------
 
 
-def resolve_dev_report(name: str) -> str:
-    """report_id for a report id or wellbore name; refuses test reports.
+FREEZE_TAG = "agent-freeze-v2"
+# What must not change while test reports are labeled: the agent, its
+# validation rules and the labeling conventions (CLAUDE.md, the freeze rule).
+FROZEN_PATHS = ["src/pvt_agent/agent", "src/pvt_agent/validation",
+                "src/pvt_agent/label_conventions.py", "data/labels/CONVENTIONS.md"]
 
-    Labels for test reports are made only after the system is frozen, so
-    this pipeline accepts dev reports only.
+
+def check_frozen() -> None:
+    """Refuse test labeling unless FREEZE_TAG exists and FROZEN_PATHS are
+    unchanged since it (committed or not).
+
+    Test labels are made only after the system is frozen, so that what
+    Reader A sees on the test pages can't flow back into the agent.
+    """
+    import subprocess  # only needed here
+
+    def git(*args: str) -> int:
+        return subprocess.run(["git", *args], cwd=PROJECT_ROOT, capture_output=True).returncode
+
+    if git("rev-parse", "-q", "--verify", f"refs/tags/{FREEZE_TAG}") != 0:
+        raise SplitViolationError(f"tag {FREEZE_TAG} not found: test reports are labeled "
+                                  "only after the agent is frozen")
+    if git("diff", "--quiet", FREEZE_TAG, "--", *FROZEN_PATHS) != 0:
+        raise SplitViolationError(f"{', '.join(FROZEN_PATHS)} changed since {FREEZE_TAG}; "
+                                  "test labeling needs the frozen agent and conventions")
+
+
+def resolve_label_report(name: str, allow_test: bool = False) -> str:
+    """report_id for a report id or wellbore name.
+
+    Test reports are refused unless allow_test is set (the scripts' --test
+    flag), and then only after the freeze (check_frozen). Labeling is the
+    one development step allowed to read test pages: their labels are the
+    ground truth of the final evaluation (docs/findings.md, "Test-set
+    labeling").
     """
     splits = load_splits()
     matches = [rid for rid, info in splits.items()
@@ -73,11 +106,20 @@ def resolve_dev_report(name: str) -> str:
     if not matches:
         raise KeyError(f"{name!r} is not a report id or wellbore in data/splits.json")
     rid = matches[0]
-    if splits[rid].split != "dev":
-        raise SplitViolationError(
-            f"{rid} is a {splits[rid].split} report; the labeling pipeline is for dev "
-            "reports only (test reports are labeled after the system is frozen)")
+    if splits[rid].split == "test":
+        if not allow_test:
+            raise SplitViolationError(
+                f"{rid} is a test report; label it with --test (after the freeze only)")
+        check_frozen()
+    elif splits[rid].split != "dev":
+        raise SplitViolationError(f"{rid} is a {splits[rid].split} report")
     return rid
+
+
+def resolve_dev_report(name: str) -> str:
+    """report_id for a dev report id or wellbore name; refuses test reports."""
+    return resolve_label_report(name, allow_test=False)
+
 
 
 def reader_path(report_id: str, reader: str) -> Path:

@@ -306,3 +306,25 @@ Notes:
 Frozen at tag `agent-freeze-v2` after these runs. From here on, the
 agent, its prompts, rules and thresholds don't change except for
 documented crash fixes, listed under "Bug fixes after the freeze".
+
+## Test-set labeling
+
+Started 2026-11-07, after tag `agent-freeze-v2`. The test reports get the
+same double read as the dev reports (`data/README.md`, "Labeling method"):
+Reader A is Claude by eye from the page PNGs, Reader B is
+LABEL_CHECK_MODEL, and the comparison applies the existing conventions
+(`data/labels/CONVENTIONS.md`, unchanged).
+
+**The test-report guard is lifted for the labeling scripts only.**
+`label_reader_b.py`, `compare_labels.py`, `finalize_labels.py` and the new
+`label_page_index.py` take `--test`. With it they accept test reports and
+build `PageStore(allow_test=True)`, but only through
+`labeling.resolve_label_report`, which calls `check_frozen`: the tag
+`agent-freeze-v2` must exist, and `src/pvt_agent/agent`,
+`src/pvt_agent/validation`, `label_conventions.py` and `CONVENTIONS.md`
+must not differ from it, committed or not. The agent, the baselines and
+every other script still refuse test reports. Labeling is the one step
+that has to read test pages, because their labels are the evaluation's
+ground truth. Nothing seen on them goes back into the agent or the
+conventions. A labeling question the conventions don't cover goes to
+Itoro in the review sheet, and the answer applies to labels only.

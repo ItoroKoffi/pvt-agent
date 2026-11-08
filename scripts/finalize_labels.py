@@ -23,6 +23,7 @@ the final labels, data/labels/<report_id>.json.
 
 Usage:
   python scripts/finalize_labels.py               # both dev oil reports
+  python scripts/finalize_labels.py --test        # all test reports (after the freeze)
   python scripts/finalize_labels.py 6407/9-1
 """
 
@@ -45,9 +46,10 @@ from pvt_agent.labeling import (
     finalize,
     read_review,
     reader_path,
-    resolve_dev_report,
+    resolve_label_report,
     review_path,
 )
+from pvt_agent.splits import ids_in
 from pvt_agent.schema import ExtractionRecord
 
 DEFAULT_REPORTS = ["34/10-7", "6407/9-1"]
@@ -109,9 +111,12 @@ def finalize_report(rid: str) -> bool:
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Write final labels from the double read and review.")
-    p.add_argument("reports", nargs="*", default=DEFAULT_REPORTS)
+    p.add_argument("reports", nargs="*")
+    p.add_argument("--test", action="store_true",
+                   help="label test reports (after the freeze only; no names: all of them)")
     args = p.parse_args()
-    ok = [finalize_report(resolve_dev_report(r)) for r in args.reports]
+    names = args.reports or (ids_in("test") if args.test else DEFAULT_REPORTS)
+    ok = [finalize_report(resolve_label_report(r, args.test)) for r in names]
     return 0 if all(ok) else 1
 
 

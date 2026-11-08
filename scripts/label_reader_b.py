@@ -2,7 +2,7 @@
 """
 label_reader_b.py - Reader B of the double-read labels.
 
-Sends each labeled page of a dev report to LABEL_CHECK_MODEL with a
+Sends each labeled page of a report to LABEL_CHECK_MODEL with a
 transcription prompt (pvt_agent.labeling.READER_B_PROMPT), one call per
 page, and saves the values as data/labels/<report_id>.reader_b.json.
 
@@ -11,7 +11,8 @@ page, and saves the values as data/labels/<report_id>.reader_b.json.
   - Independence: refuses to run if LABEL_CHECK_MODEL is the same model as
     EXTRACTOR_MODEL or DEV_EXTRACTOR_MODEL, because labels checked by the
     model under test would favour that model.
-  - Dev reports only (PageStore refuses test reports as well).
+  - Dev reports; test reports only with --test, which needs the freeze
+    tag and unchanged agent code (labeling.check_frozen).
   - Prints the key's remaining balance first; reasoning effort is low.
   - Raw replies and rejected items go to runs/label_reader_b/ for
     debugging; that folder is gitignored.
@@ -21,6 +22,7 @@ Usage:
   python scripts/label_reader_b.py 34/10-7
   python scripts/label_reader_b.py 6407/9-1 --pages 5 7
   python scripts/label_reader_b.py --dry-run            # list pages, no calls
+  python scripts/label_reader_b.py --test               # all test reports (after the freeze)
 """
 
 from __future__ import annotations
@@ -35,12 +37,12 @@ from pvt_agent.labeling import (
     READER_B_PROMPT,
     parse_reader_b_reply,
     reader_path,
-    resolve_dev_report,
+    resolve_label_report,
 )
 from pvt_agent.pages import PageStore
 from pvt_agent.paths import RUNS_DIR
 from pvt_agent.schema import ExtractionRecord
-from pvt_agent.splits import load_splits
+from pvt_agent.splits import ids_in, load_splits
 
 DEFAULT_REPORTS = ["34/10-7", "6407/9-1"]  # the two dev oil reports
 RAW_DIR = RUNS_DIR / "label_reader_b"
@@ -102,15 +104,18 @@ def read_report(report_id: str, pages: list[int], model: str, store: PageStore) 
 
 
 def main() -> int:
-    p = argparse.ArgumentParser(description="Reader B: transcribe dev pages with LABEL_CHECK_MODEL.")
-    p.add_argument("reports", nargs="*", default=DEFAULT_REPORTS,
+    p = argparse.ArgumentParser(description="Reader B: transcribe label pages with LABEL_CHECK_MODEL.")
+    p.add_argument("reports", nargs="*",
                    help="report ids or wellbores (default: the two dev oil reports)")
     p.add_argument("--pages", type=int, nargs="+", help="pages to read (default: Reader A's)")
     p.add_argument("--dry-run", action="store_true", help="show what would be sent")
+    p.add_argument("--test", action="store_true",
+                   help="label test reports (after the freeze only; no names: all of them)")
     args = p.parse_args()
+    names = args.reports or (ids_in("test") if args.test else DEFAULT_REPORTS)
 
     model = check_independence()
-    report_ids = [resolve_dev_report(r) for r in args.reports]
+    report_ids = [resolve_label_report(r, args.test) for r in names]
     plan = {rid: args.pages or default_pages(rid) for rid in report_ids}
     for rid, pages in plan.items():
         print(f"{rid}: pages {pages}")
@@ -120,7 +125,8 @@ def main() -> int:
     llm.set_run_id("label-reader-b")
     llm.print_balance()
     print(f"Reader B model: {model}")
-    store = PageStore()  # no allow_test: test reports are refused
+    # Test pages only with --test, after the freeze (resolve_label_report).
+    store = PageStore(allow_test=args.test)
     for rid, pages in plan.items():
         print(rid)
         read_report(rid, pages, model, store)

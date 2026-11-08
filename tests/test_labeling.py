@@ -190,7 +190,25 @@ def test_pipeline_refuses_test_reports() -> None:
 
     with pytest.raises(SplitViolationError):
         L.resolve_dev_report(ids_in("test")[0])
+    with pytest.raises(SplitViolationError):
+        L.resolve_label_report(ids_in("test")[0])  # no --test
     assert L.resolve_dev_report("6407/9-1") == "133_07_Reservoir_fluid_study_1"
+
+
+def test_test_labeling_needs_the_freeze(monkeypatch) -> None:
+    from pvt_agent.splits import ids_in
+
+    test_id = ids_in("test")[0]
+    monkeypatch.setattr(L, "check_frozen", lambda: None)
+    assert L.resolve_label_report(test_id, allow_test=True) == test_id
+
+    def not_frozen() -> None:
+        raise SplitViolationError("not frozen")
+
+    monkeypatch.setattr(L, "check_frozen", not_frozen)
+    with pytest.raises(SplitViolationError):
+        L.resolve_label_report(test_id, allow_test=True)
+    assert L.resolve_label_report("6407/9-1", allow_test=True)  # dev needs no freeze
 
 
 def test_same_number_with_other_conditions_is_one_item(rec) -> None:
