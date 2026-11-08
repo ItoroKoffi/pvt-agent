@@ -39,6 +39,15 @@ Review items (one spreadsheet row each):
   condition_disagreement  same number and page, different test type or pressure
   only_a / only_b         one reader found a value the other did not
   rule_flag               an agreed value implicated in an R1-R10 error or warning
+  label_question          Reader A asks Itoro something the conventions don't
+                          cover (a flag "label_question: <text>" on its value)
+
+Label questions (test labeling). Reader A doesn't add conventions while
+labeling test reports. A case they don't cover is flagged on the value, and
+the question goes to Itoro on the value's row (column "question"), whatever
+its kind; a new label_question row is made for an agreed value. No
+convention pre-fills a row with a question (without_questions), and a
+blank answer stops finalize. The flag is not copied into the final label.
 """
 
 from __future__ import annotations
@@ -275,7 +284,13 @@ def _json_from_reply(text: str) -> Any:
 # --------------------------------------------------------------------------
 
 KINDS = ("value_disagreement", "unit_disagreement", "condition_disagreement",
-         "only_a", "only_b", "rule_flag")
+         "only_a", "only_b", "label_question", "rule_flag")
+QUESTION_FLAG = "label_question:"
+
+
+def questions_of(v: PVTValue) -> list[str]:
+    """Reader A's label questions on a value (flags "label_question: <text>")."""
+    return [f[len(QUESTION_FLAG):].strip() for f in v.flags if f.startswith(QUESTION_FLAG)]
 
 
 def _decimals(x: float) -> int:
@@ -323,6 +338,7 @@ class Item:
     a: int | None  # index into Reader A's values
     b: int | None  # index into Reader B's values
     rules: list[str] = field(default_factory=list)  # "R1 warn: message"
+    questions: list[str] = field(default_factory=list)  # Reader A's label questions
 
 
 @dataclass
@@ -445,6 +461,18 @@ def compare(a: ExtractionRecord, b: ExtractionRecord) -> Comparison:
             if text not in it.rules:
                 it.rules.append(text)
 
+    # Reader A's label questions: on the value's row, or a row of their own.
+    for i, va in enumerate(a.values):
+        qs = questions_of(va)
+        if not qs:
+            continue
+        it = by_value.get(("a", i))
+        if it is None:
+            it = Item(0, "label_question", i, pair_of_a.get(i))
+            items.append(it)
+            by_value[("a", i)] = it
+        it.questions += qs
+
     order = {k: n for n, k in enumerate(KINDS)}
     items.sort(key=lambda it: (order[it.kind], _page_of(a, b, it), it.a or -1, it.b or -1))
     for n, it in enumerate(items, 1):
@@ -476,7 +504,7 @@ COLUMNS = [
     ("pressure", 14), ("reader_a", 12), ("unit_a", 14), ("reader_b", 12), ("unit_b", 14),
     ("conditions_a", 26), ("conditions_b", 26),
     ("page_a", 7), ("page_b", 7), ("png", 48), ("table", 30), ("basis_a", 40), ("basis_b", 40),
-    ("raw_a", 30), ("raw_b", 30), ("rule_findings", 60),
+    ("raw_a", 30), ("raw_b", 30), ("rule_findings", 60), ("question", 50),
     ("correct_value", 18), ("resolved_by", 34), ("note", 40),
 ]
 ANSWER_COL = "correct_value"
@@ -492,6 +520,9 @@ How to answer (column correct_value; add anything else in note):
                           drop it and add its page to that value's also_on_pages.
   rule_flag               leave blank to keep the agreed value; a corrected number to change it;
                           "drop" to remove it. Most rule flags are rule limits, not label errors.
+  question column         Reader A's question about a case the conventions don't cover:
+                          "keep", a corrected number, or "drop" (plus field changes); a row
+                          with a question must be answered, even a rule_flag row.
 Any answer can end with field changes, separated by ";":
   unit=<text>   pressure=<number> <unit>   temperature=<number> <unit>   basis=<text>
   ("none" clears a field), e.g.  b; temperature=60 °F   or   a; unit=m3/Sm3 STO
@@ -534,8 +565,15 @@ def item_row(c: Comparison, it: Item) -> dict[str, Any]:
         "basis_a": va.basis if va else None, "basis_b": vb.basis if vb else None,
         "raw_a": va.provenance.raw_snippet if va else None,
         "raw_b": vb.provenance.raw_snippet if vb else None,
-        "rule_findings": "\n".join(it.rules), ANSWER_COL: None, RESOLVED_COL: None, "note": None,
+        "rule_findings": "\n".join(it.rules), "question": "\n".join(it.questions),
+        ANSWER_COL: None, RESOLVED_COL: None, "note": None,
     }
+
+
+def without_questions(c: Comparison, prefills: dict[int, Prefill]) -> dict[int, Prefill]:
+    """Pre-fills minus the rows that carry a label question: those are for Itoro."""
+    asked = {it.item_id for it in c.items if it.questions}
+    return {n: p for n, p in prefills.items() if n not in asked}
 
 
 @dataclass(frozen=True)
@@ -732,6 +770,7 @@ def finalize(c: Comparison, answers: dict[int, dict[str, Any]], created_by: str)
     def emit(v: PVTValue, source: LabelSource, ans: Answer | None, it: Item | None = None,
              **update: Any) -> None:
         v = v.model_copy(update={"label_source": source, **update})
+        v = v.model_copy(update={"flags": [f for f in v.flags if not f.startswith(QUESTION_FLAG)]})
         if ans is not None and ans.changes:
             try:
                 v = apply_changes(v, ans.changes)
@@ -755,8 +794,10 @@ def finalize(c: Comparison, answers: dict[int, dict[str, Any]], created_by: str)
         if ans is None:
             continue
         a = ans.base
-        if it.kind == "rule_flag" and a in (None, "keep"):
+        if it.kind == "rule_flag" and a in (None, "keep") and not it.questions:
             emit(va, LabelSource.DOUBLE_READ_AGREED, ans, it, value=agreed_value)
+        elif a == "keep" and it.kind in ("rule_flag", "label_question"):
+            emit(va, LabelSource.ADJUDICATED_BY_ITORO, ans, it, value=agreed_value)
         elif a == "drop":
             continue
         elif a is None and not ans.changes:

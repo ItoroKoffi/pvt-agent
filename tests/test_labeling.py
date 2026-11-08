@@ -305,3 +305,22 @@ def test_condition_row_can_merge_into_another_page(rec) -> None:
     final = L.finalize(c, {1: {"correct_value": f"merge p.{pb.provenance.page}"}}, created_by="t")
     pbs = [v for v in final.values if v.property == P.BUBBLE_POINT_PRESSURE]
     assert len(pbs) == 1 and pbs[0].provenance.also_on_pages == [7]
+
+
+def test_a_label_question_goes_to_itoro_and_not_into_the_label(rec) -> None:
+    q = "label_question: field separator gas: is this gas_gravity?"
+    a, b = changed(rec, 0, flags=[q]), rec.model_copy(deep=True)
+    c = L.compare(a, b)
+    rows = [it for it in c.items if it.questions]
+    assert [it.kind for it in rows] == ["label_question"]
+    assert rows[0].questions == ["field separator gas: is this gas_gravity?"]
+    assert L.item_row(c, rows[0])["question"].startswith("field separator gas")
+    with pytest.raises(L.UnresolvedError):
+        L.finalize(c, {}, "test")  # a question needs an answer
+    out = L.finalize(c, {rows[0].item_id: {L.ANSWER_COL: "keep"}}, "test")
+    kept = [v for v in out.values if v.value == a.values[0].value
+            and v.property == a.values[0].property]
+    assert kept and all(not v.flags for v in kept)
+    assert kept[0].label_source == LabelSource.ADJUDICATED_BY_ITORO
+    pre = {rows[0].item_id: L.Prefill("keep", "resolved by convention: x")}
+    assert L.without_questions(c, pre) == {}

@@ -41,6 +41,7 @@ from pvt_agent.labeling import (
     reader_path,
     resolve_label_report,
     review_path,
+    without_questions,
     write_review,
 )
 from pvt_agent.splits import ids_in
@@ -81,7 +82,7 @@ def main() -> int:
             continue
         c = compare(ExtractionRecord.load(files["reader_a"]),
                     ExtractionRecord.load(files["reader_b"]))
-        prefills = prefill(c)
+        prefills = without_questions(c, prefill(c))  # questions are for Itoro
         out = review_path(rid)
         if out.exists() and not args.force:
             answers, _ = read_review(out)

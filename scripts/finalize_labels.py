@@ -48,6 +48,7 @@ from pvt_agent.labeling import (
     reader_path,
     resolve_label_report,
     review_path,
+    without_questions,
 )
 from pvt_agent.splits import ids_in
 from pvt_agent.schema import ExtractionRecord
@@ -73,7 +74,7 @@ def finalize_report(rid: str) -> bool:
     if {it.item_id for it in c.items} != set(answers):
         print(f"{rid}: review sheet rows don't match the comparison; rerun compare_labels.py")
         return False
-    prefills = prefill(c)
+    prefills = without_questions(c, prefill(c))
     by_convention, stale = 0, []
     for n, a in answers.items():
         if a.get(RESOLVED_COL):
