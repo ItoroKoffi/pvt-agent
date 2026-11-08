@@ -64,7 +64,7 @@ from typing import Any
 from pydantic import ValidationError
 
 from pvt_agent.paths import LABELS_DIR, PAGES_DIR, PROJECT_ROOT
-from pvt_agent.schema import ExtractionRecord, LabelSource, PVTValue, Quantity
+from pvt_agent.schema import ExtractionRecord, LabelSource, PVTValue, Quantity, TestType
 from pvt_agent.splits import SplitViolationError, load_splits
 from pvt_agent.validation.rules import Severity, run_checks
 
@@ -525,6 +525,7 @@ How to answer (column correct_value; add anything else in note):
                           with a question must be answered, even a rule_flag row.
 Any answer can end with field changes, separated by ";":
   unit=<text>   pressure=<number> <unit>   temperature=<number> <unit>   basis=<text>
+  basis+=<text> (appended to the basis)   test_type=<DST, CCE, ...>
   ("none" clears a field), e.g.  b; temperature=60 °F   or   a; unit=m3/Sm3 STO
 Blank rows of the first four kinds stop finalize_labels.py until answered.
 Rows pre-filled by one of Itoro's conventions (data/labels/CONVENTIONS.md) are in the sheet
@@ -704,7 +705,10 @@ class Answer:
     merge_page: int | None = None
 
 
-_CHANGE = re.compile(r"^\s*(unit|pressure|temperature|basis)\s*=\s*(.*?)\s*$", re.I)
+# "basis+=" appends to the basis (with "; "), so a note can be added to a basis
+# that itself contains ";", which separates the parts of an answer.
+_CHANGE = re.compile(r"^\s*(unit|pressure|temperature|basis\+|basis|test_type)\s*=\s*(.*?)\s*$",
+                     re.I)
 _MERGE = re.compile(r"^merge\s+(?:into\s+)?p(?:age)?\.?\s*(\d+)$", re.I)
 
 
@@ -725,7 +729,7 @@ def parse_answer(raw: Any) -> Answer:
         m = _CHANGE.match(part)
         if not m:
             raise ValueError(f"can't read {part.strip()!r}; use field=value with unit, "
-                             "pressure, temperature or basis")
+                             "pressure, temperature, basis, basis+ or test_type")
         text = m.group(2)
         changes[m.group(1).lower()] = "" if text.lower() in ("none", "null") else text
     if not base_text:
@@ -756,6 +760,10 @@ def apply_changes(v: PVTValue, changes: dict[str, str]) -> PVTValue:
             update["unit_as_printed"] = text or None
         elif name == "basis":
             update["basis"] = text or None
+        elif name == "basis+":
+            update["basis"] = f"{v.basis}; {text}" if v.basis else text
+        elif name == "test_type":
+            update["test_type"] = TestType(text.upper())
         else:
             update[name] = _quantity(text) if text else None
     return v.model_copy(update=update)

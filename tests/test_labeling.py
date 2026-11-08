@@ -259,10 +259,19 @@ def test_unit_answer_a_or_b_picks_that_readers_unit(rec) -> None:
     ("merge p.8", "merge", {}, 8),
     ("keep; pressure=none", "keep", {"pressure": ""}, None),
     (330, 330.0, {}, None),
+    ("keep; basis+=computed (flash program)", "keep", {"basis+": "computed (flash program)"}, None),
+    ("a; test_type=DST", "a", {"test_type": "DST"}, None),
 ])
 def test_parse_answer(raw, base, changes, page) -> None:
     ans = L.parse_answer(raw)
     assert (ans.base, ans.changes, ans.merge_page) == (base, changes, page)
+
+
+def test_basis_append_and_test_type_change(rec) -> None:
+    v = rec.values[0].model_copy(update={"basis": "first stage; (1) per bbl"})
+    out = L.apply_changes(v, {"basis+": "computed", "test_type": "dst"})
+    assert out.basis == "first stage; (1) per bbl; computed" and out.test_type is TT.DST
+    assert L.apply_changes(v.model_copy(update={"basis": None}), {"basis+": "x"}).basis == "x"
 
 
 def test_parse_answer_rejects_unknown_change() -> None:

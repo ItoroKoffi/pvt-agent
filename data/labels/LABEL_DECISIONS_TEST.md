@@ -69,17 +69,25 @@ different test types, or an only-one-reader row. Where a convention in
 By tag: D1 142, D2 20 (2 of them with D6), D3 33 (8 of them with
 conditions_printed_only), D4 2, D5 1, D6 7, C:* 122.
 
-## Open questions (Itoro's answers go here)
+## Questions left after D1-D7, with Itoro's answers (2026-11-07)
 
 | Q | Report, items | Question | Answer |
 |---|---|---|---|
-| Q1 | 15/9-19 A 3, 6; 34/10-1 1 | Gas gravity units printed with parentheses: `air = 1` (A) vs `(air = 1)` (B). On 15/9-19 A also: keep 0.724, and as which test type? | |
-| Q2 | 2/4-3 77–90; 2/4-5 66–74, 76–80 | Reader B labeled the DL "gas/oil ratio liberated" column as solution_gor; Reader A labeled the "in solution" column only. | |
-| Q3 | 34/10-1 2, 40, 46 | p.8 gas gravities 0.6147, 0.6995, 0.8134: no unit (A) vs `air=1` (B); for 40 and 46 also 1 atm (A) vs no pressure (B). | |
-| Q4 | 34/10-1 77 | p.2 DL Bo 1.275 "saturated liquid/stock tank liquid": R10 says a DL Bo per stock-tank barrel. | |
-| Q5 | 34/10-1 181, 183, 185 | Table 7 GORs computed by a flash program (72.4, 82.7, 85.9 m3/m3, labeled SEPARATOR). | |
-| Q6 | 34/10-3 8 | p.4 FLASH Bo 1.23: no pressure (A) vs 218.3 bar, 346.45 K (B). | |
-| Q7 | 7/12-6 27, 29, 31, 39, 45 | Reader B only: entries at 7160 psig (p.11 RV 0.9238, p.12 density 0.69 g/cc, p.15 viscosity 0.454) and stage-sum total GORs (p.19 463, p.21 437); B calls p.15, p.21 and the p.12 calculation handwritten. | |
-| Q8 | 7/12-6 32 | Reader B only: p.17 shrinkage factor 0.6906 Vr/Vsat as oil_fvf. | |
-| Q9 | 7/8-3 16 | p.7 CCE point 1.7777 at 574 psig, circled by hand as "Spurious Data Point". | |
-| Q10 | 7/8-3 17 | p.2 room-temperature saturation pressure 31 psig of the separator oil samples (R2: below the range). | |
+| Q1 | 15/9-19 A 3, 6; 34/10-1 1 | Gas gravity units printed with parentheses: `air = 1` (A) vs `(air = 1)` (B). On 15/9-19 A also: keep 0.724, and as which test type? | No parentheses (Reader A's `air = 1` / `AIR=1`); keep 0.724 as DST (`a; test_type=DST`). |
+| Q2 | 2/4-3 77–90; 2/4-5 66–74, 76–80 | Reader B labeled the DL "gas/oil ratio liberated" column as solution_gor; Reader A labeled the "in solution" column only. | Drop. |
+| Q3 | 34/10-1 2, 40, 46 | p.8 gas gravities 0.6147, 0.6995, 0.8134: no unit (A) vs `air=1` (B); for 40 and 46 also 1 atm (A) vs no pressure (B). | `air=1` and 1 atm: item 2 takes Reader B's unit with its 42.4 BAR stage pressure; 40 and 46 keep 1 atm and get unit `air=1`. |
+| Q4 | 34/10-1 77 | p.2 DL Bo 1.275 "saturated liquid/stock tank liquid": R10 says a DL Bo per stock-tank barrel. | Keep as printed; basis note "per stock-tank barrel" appended. |
+| Q5 | 34/10-1 181, 183, 185 | Table 7 GORs computed by a flash program (72.4, 82.7, 85.9 m3/m3, labeled SEPARATOR). | Keep (SEPARATOR); basis note "computed (flash program)" appended. |
+| Q6 | 34/10-3 8 | p.4 FLASH Bo 1.23: no pressure (A) vs 218.3 bar, 346.45 K (B). | Reader A (no pressure). |
+| Q7 | 7/12-6 27, 29, 31, 39, 45 | Reader B only: entries at 7160 psig (p.11 RV 0.9238, p.12 density 0.69 g/cc, p.15 viscosity 0.454) and stage-sum total GORs (p.19 463, p.21 437); B calls p.15, p.21 and the p.12 calculation handwritten. | Drop the handwritten / hand-calculated values. Checked on the page images: the p.11 "7160 / 0.9238" and the p.19 "463" are pencil additions beside the typed table, not typed values, so all five are dropped. |
+| Q8 | 7/12-6 32 | Reader B only: p.17 shrinkage factor 0.6906 Vr/Vsat as oil_fvf. | Drop. |
+| Q9 | 7/8-3 16 | p.7 CCE point 1.7777 at 574 psig, circled by hand as "Spurious Data Point". | Keep; basis note "marked spurious by lab" appended. |
+| Q10 | 7/8-3 17 | p.2 room-temperature saturation pressure 31 psig of the separator oil samples (R2: below the range). | Drop. |
+
+The answers to Q1-Q10 are written by `apply_label_decisions.py` with tags
+Q1-Q10. Appending a basis note and changing a test type needed two new
+answer changes, `basis+=` and `test_type=` (`labeling.apply_changes`; the
+labeling scripts only).
+
+After these answers no review row is open (374 of 374 answered:
+D1-D7 205, existing conventions 122, Q1-Q10 47).

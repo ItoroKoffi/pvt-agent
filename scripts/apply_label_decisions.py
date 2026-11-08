@@ -13,8 +13,9 @@ decision that gives it:
   C:<name> an existing convention (CONVENTIONS.md) that decides the row,
            applied by hand where label_conventions.prefill leaves it blank
            (mostly rows where the readers give different test types)
-  OPEN    a question for Itoro (Q1-Q10 in LABEL_DECISIONS_TEST.md); the
-          answer cell is left blank
+  Q1-Q10  Itoro's answers to the questions left after D1-D7
+          (LABEL_DECISIONS_TEST.md)
+  OPEN    a question for Itoro; the answer cell is left blank (none left)
 
 The answer goes in correct_value, "decision <tag> (LABEL_DECISIONS_TEST.md)"
 in resolved_by, and the reason in note. A row Itoro has already answered
@@ -82,7 +83,8 @@ DECISIONS: dict[str, list[Decision]] = {
         d((10, 11), "keep", "D2", "flowing bottom-hole pressure during the test: field value, "
                                   "kept (reservoir conditions are UNKNOWN by convention)"),
         d(15, None, "C:rule_flag_keep", "R1: the cell prints no unit; the agreed value is kept"),
-        d((3, 6), None, "OPEN", "Q1"),
+        d((3, 6), "a; test_type=DST", "Q1", "unit without parentheses (Reader A); gas gravity in the "
+                                           "DST table kept as DST"),
     ],
     "2/11-6 S": [
         d((2, 3), "a", "C:test_types", "summary viscosity at Pi / Pb names no test: UNKNOWN"),
@@ -111,7 +113,7 @@ DECISIONS: dict[str, list[Decision]] = {
         d(72, "drop", "C:restatement", "second printing of 35.3 °API on p.4, labeled once (item 62)"),
         d(73, "merge p.5", "C:restatement", "p.4 restates the p.5 gas gravity 0.661"),
         d(74, "merge p.4", "C:restatement", "p.5 restates the p.4 separator GOR 1165"),
-        d(tuple(range(77, 91)), None, "OPEN", "Q2"),
+        d(tuple(range(77, 91)), "drop", "Q2", "liberated-gas GOR column is not solution_gor"),
         d((97, 98), "keep", "D2", "field GORs from the well-data sheet, test_type DST "
                                   "(R9: different bases, produced GLR vs per bbl separator liquid)"),
         d(tuple(range(99, 132)), None, "D1", UNREC),
@@ -121,13 +123,15 @@ DECISIONS: dict[str, list[Decision]] = {
           "V/Vsat is the column symbol, not a unit: unit null"),
         d(62, "a", "C:test_types", "saturation pressure from the volumetric data (CCE) page"),
         d(63, "keep", "C:residual_oil_is_oil_density", RESID),
-        d(tuple(range(66, 75)) + tuple(range(76, 81)), None, "OPEN", "Q2"),
+        d(tuple(range(66, 75)) + tuple(range(76, 81)), "drop", "Q2",
+          "liberated-gas GOR column is not solution_gor"),
         d((83, 84), "keep", "D2", "field oil gravity / field GOR during sampling, test_type DST"),
         d(range(88, 120), None, "D1", UNREC),
     ],
     "34/10-1": [
-        d(1, None, "OPEN", "Q1"),
-        d((2, 40, 46), None, "OPEN", "Q3"),
+        d(1, "a", "Q1", "unit without parentheses (Reader A)"),
+        d(2, "b", "Q3", "unit air=1 (Reader B); stage pressure 42.4 BAR kept"),
+        d((40, 46), "a; unit=air=1", "Q3", "unit air=1, pressure 1 atm (stage row)"),
         d((4, 9) + tuple(range(13, 22)) + (24, 30, 72, 73, 76, 102), "drop", "D3",
           "field-unit restatement of a metric value printed first on the same page"),
         d((52, 55) + tuple(range(66, 72)), "drop", "D3",
@@ -140,16 +144,17 @@ DECISIONS: dict[str, list[Decision]] = {
                                                        "density; labeled as oil_density (item 48)"),
         d((59, 60), "drop", "C:separator_volume_factor_not_bo",
           "footnote (4) separator volume factor, not Bo"),
-        d(77, None, "OPEN", "Q4"),
+        d(77, "keep; basis+=per stock-tank barrel", "Q4", "kept as printed (DL); R10 explained"),
         d((79,) + tuple(range(158, 165)), None, "C:rule_flag_keep",
           "R1 (bare BAR, no unit) and R12 (the table mixes BAR and atm rows): " + RULE_LIMIT),
         d((101, 165, 166), None, "D1", UNREC),
         d((180, 182, 184), "keep", "D2", "Table 7 field-measured first-stage GOR, test_type DST"),
-        d((181, 183, 185), None, "OPEN", "Q5"),
+        d((181, 183, 185), "keep; basis+=computed (flash program)", "Q5",
+          "Table 7 GOR computed by a flash program, kept as SEPARATOR"),
     ],
     "34/10-3": [
         d(range(1, 6), "a", "D6", "superscript-only unit difference, Reader A's spelling"),
-        d(8, None, "OPEN", "Q6"),
+        d(8, "a", "Q6", "Reader A: no pressure"),
         d(range(12, 16), "a", "C:test_types", "one-stage separator test to 1.013 bar and "
                                               "288.15 K is a single flash: FLASH"),
         d((16, 17), "keep", "C:residual_oil_is_oil_density", RESID),
@@ -170,8 +175,10 @@ DECISIONS: dict[str, list[Decision]] = {
         d(22, "drop", "C:restatement", "the letter restates the minimum viscosity (p.15)"),
         d(23, "merge p.15", "C:restatement", "the letter restates the atmospheric viscosity"),
         d(24, "drop", "C:restatement", "second printing of the field GOR 189 on p.4 (item 48)"),
-        d((27, 29, 31, 39, 45), None, "OPEN", "Q7"),
-        d(32, None, "OPEN", "Q8"),
+        d((27, 29, 31, 39, 45), "drop", "Q7", "handwritten or hand-calculated, not the typed "
+                                              "tables (p.11 7160/0.9238 and p.19 463 checked "
+                                              "on the page images: pencil)"),
+        d(32, "drop", "Q8", "shrinkage factor is not Bo"),
         d(48, "keep", "D2", "field GOR during sampling, test_type DST"),
         d(range(52, 57), None, "C:rule_flag_keep",
           "R4 compares with the Pb of another temperature; each pressure is above the Pb of "
@@ -189,8 +196,9 @@ DECISIONS: dict[str, list[Decision]] = {
         d(10, "merge p.5", "C:restatement", "p.4 restates the p.5 gas gravity 0.88"),
         d(11, "merge p.4", "C:restatement", "p.5 restates the p.4 field GOR 175"),
         d(15, "keep", "D2", "field GOR during sampling, test_type DST"),
-        d(16, None, "OPEN", "Q9"),
-        d(17, None, "OPEN", "Q10"),
+        d(16, "keep; basis+=marked spurious by lab", "Q9", "kept with the lab's spurious mark"),
+        d(17, "drop", "Q10", "separator-oil sample check, not "
+                                         "reservoir fluid"),
     ],
 }
 
