@@ -38,7 +38,8 @@ Source format (JSON):
          its pressure. Omit it for a table without a pressure column.
   rows   the printed row: one token per column, "-" for a blank cell;
          parentheses and a trailing "*" around a number are allowed.
-         Optional per-row overrides: flags, basis (appended), T, P (a
+         Optional per-row overrides: flags, basis (appended), also (other
+         pages printing the row's values), T, P (a
          fixed pressure, "1 atm", for a row whose pressure cell is not a
          number, e.g. "atm"), sample, test.
   T, P   "<number> <unit as printed>".
@@ -124,7 +125,8 @@ def expand_table(file: str, t: dict[str, Any]) -> list[PVTValue]:
             out.append(value(file, t["page"], t.get("table"), prop, number(tok), unit,
                              over.get("test", t["test"]), pressure,
                              quantity(over.get("T", t.get("T"))), basis,
-                             over.get("sample", t.get("sample")), text, flags))
+                             over.get("sample", t.get("sample")), text, flags,
+                             over.get("also")))
     return out
 
 

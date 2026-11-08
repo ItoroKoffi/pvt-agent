@@ -404,7 +404,10 @@
    "T": "150 °F",
    "basis": "separator test 1000 to 250 to 0 psig; first stage; specific gravity of flashed gas",
    "snippet": "1000 150 1141 1333 1.168 0.695",
-   "flags": []
+   "flags": [],
+   "also": [
+    9
+   ]
   },
   {
    "page": 8,
@@ -509,21 +512,6 @@
    "basis": "separator test 1000 to 250 to 0 psig; Bofb; (3) barrels of saturated oil @ 5534 PSI gauge and 258° F. per barrel of stock tank oil @ 60° F.",
    "snippet": "0 60 123 123 38.9 1.895 1.000 1.102",
    "flags": []
-  },
-  {
-   "page": 9,
-   "table": "HYDROCARBON ANALYSIS OF Separator GAS SAMPLE",
-   "prop": "gas_gravity",
-   "v": 0.695,
-   "unit": "air = 1.000",
-   "test": "SEPARATOR",
-   "P": "1000 psig",
-   "T": "150 °F",
-   "basis": "calculated gas gravity of the separator gas collected at 1000 psig and 150°F",
-   "snippet": "Calculated gas gravity (air = 1.000) = 0.695",
-   "flags": [
-    "calculated"
-   ]
   }
  ]
 }
