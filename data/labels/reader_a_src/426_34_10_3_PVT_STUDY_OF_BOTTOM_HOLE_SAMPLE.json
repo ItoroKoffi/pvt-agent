@@ -1,0 +1,392 @@
+{
+ "report_id": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE",
+ "lab": "SINTEF",
+ "fluid_type": "oil",
+ "notes": "Reader A. SINTEF study of bottom hole sample 20584/96, well 34/10-3, DST 2. Temperatures in °K as printed. The introduction (p.3) repeats Table 1 and is not labeled. Liberated GOR (Table 7) is not Rs; the gas viscosity and Y factor columns are not targets. Table 9 (pp.12, 22: compositions) and the Statoil/SINTEF letters (pp.16-21) hold no target values; the Statoil note (p.16) says the Table 7 Z factors are from a correlation, which the table footnote also says (flag calculated). pp.13-15 are plots.",
+ "tables": [
+  {
+   "page": 6,
+   "table": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+   "test": "CCE",
+   "T": "346.45 °K",
+   "P": "bar",
+   "cols": [
+    "relative_volume||relative volume factor V_R (smoothed)",
+    "-",
+    "oil_compressibility|bar-1|smoothed compressibility"
+   ],
+   "rows": [
+    "400 0.9805 - 0.8994-04",
+    "380 0.9823 - 0.9395-04",
+    "360 0.9842 - 0.9794-04",
+    "340 0.9862 - 1.0191-04",
+    "320 0.9882 - 1.0585-04",
+    "300 0.9904 - 1.0976-04",
+    "280 0.9916 - 1.1365-04",
+    "260 0.9949 - 1.1751-04",
+    "240 0.9972 - 1.2135-04",
+    "220 0.9997 - 1.2515-04",
+    "218.3 1.0000 4.7348 -",
+    "200 1.0201 4.5430 -",
+    "180 1.0491 4.3333 -",
+    "160 1.0884 4.1236 -",
+    "140 1.1429 3.9190 -",
+    "120 1.2211 3.7042 -",
+    "100 1.3385 3.4945 -"
+   ]
+  },
+  {
+   "page": 7,
+   "table": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+   "test": "UNKNOWN",
+   "T": "346.45 °K",
+   "P": "bar",
+   "cols": [
+    "oil_viscosity|mPa·s|liquid phase viscosity (smoothed)",
+    "-"
+   ],
+   "rows": [
+    "400 1.704 -",
+    "380 1.661 -",
+    "360 1.618 -",
+    "340 1.576 -",
+    "320 1.534 -",
+    "300 1.491 -",
+    "280 1.448 -",
+    "260 1.406 -",
+    "240 1.363 -",
+    "220 1.321 -",
+    "218.3 1.317 -",
+    "200 1.327 2.4006-02",
+    "180 1.346 2.2224-02",
+    "160 1.392 2.0548-02",
+    "140 1.467 1.8979-02",
+    "120 1.569 1.7516-02",
+    "100 1.700 1.6160-02",
+    "80 1.860 1.4911-02",
+    "60 2.047 1.3768-02"
+   ]
+  },
+  {
+   "page": 8,
+   "table": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+   "test": "CCE",
+   "T": "346.45 °K",
+   "P": "bar",
+   "cols": [
+    "relative_volume||relative volume factor V_R (experimental)",
+    "-"
+   ],
+   "rows": [
+    "348.7 0.9853 -",
+    "299.6 0.9904 -",
+    "250.6 0.9960 -",
+    "225.6 0.9989 -",
+    "218.3 1.0000 -",
+    "210.4 1.0094 3.9754*",
+    "189.8 1.0344 4.3631",
+    "174.1 1.0585 4.3333",
+    "150.6 1.1114 4.0332",
+    "125.1 1.1971 3.7792",
+    "100.5 1.3335 3.5113",
+    "75.1 1.5927 3.2172",
+    "57.4 1.9231 3.0338"
+   ]
+  },
+  {
+   "page": 9,
+   "table": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+   "test": "UNKNOWN",
+   "T": "346.45 °K",
+   "P": "bar",
+   "cols": [
+    "oil_viscosity|mPa·s|liquid phase viscosity (experimental)"
+   ],
+   "rows": [
+    "366.3 1.635",
+    "306.5 1.510",
+    "286.9 1.460",
+    "272.2 1.420",
+    "249.6 1.380",
+    "226.6 1.345",
+    "204.5 1.325",
+    "178.0 1.355",
+    "156.5 1.400",
+    "130.0 1.510",
+    "109.4 1.640",
+    "77.0 1.885",
+    "37.8 2.330",
+    "1.0 3.150"
+   ]
+  },
+  {
+   "page": 10,
+   "table": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+   "test": "DL",
+   "T": "346.45 °K",
+   "P": "bar",
+   "col_flags": {
+    "CALC": "calculated"
+   },
+   "cols": [
+    "-",
+    "solution_gor|m3/m3 Residual Oil|(2) cubic meter of gas at 1.013 bar and 288.15°K per cubic meter of residual oil at 1.013 bar and 288.15°K",
+    "oil_fvf|m3/m3 Residual Oil|relative volume; (3) cubic meter of saturated reservoir oil per cubic meter residual oil at 1.013 bar and 288.15°K",
+    "oil_density|gm/cc|saturated oil density",
+    "gas_z_factor||compressibility factor of liberated gas; calculated from average gas gravity and correlation of Standing and Katz|CALC",
+    "gas_gravity|air=1|average gravity of liberated gas"
+   ],
+   "rows": [
+    "218.3 - 79.2 1.2262 0.7723 - -",
+    "198.6 7.2 72.0 1.2101 0.7780 0.864 0.626",
+    "179.7 13.6 65.5 1.1956 0.7834 0.862 0.615",
+    "159.4 20.0 59.1 1.1814 0.7888 0.863 0.611",
+    "140.3 26.7 52.4 1.1670 0.7943 0.870 0.609",
+    "120.7 33.1 46.0 1.1516 0.8007 0.882 0.610",
+    "97.1 41.9 37.3 1.1327 0.8083 0.892 0.613",
+    "73.6 50.3 28.9 1.1144 0.8153 0.912 0.620",
+    "50.0 59.3 19.9 1.0962 0.8231 0.943 0.632",
+    "26.5 68.3 10.9 1.0771 0.8306 0.982 0.693",
+    "1.0 79.2 - 1.0512 0.8390 - 0.948"
+   ]
+  }
+ ],
+ "values": [
+  {
+   "page": 4,
+   "table": "Table 1. Summary of Fluid Properties",
+   "prop": "bubble_point_pressure",
+   "v": 218.3,
+   "unit": "bar",
+   "test": "UNKNOWN",
+   "T": "346.45 °K",
+   "snippet": "Bubble point pressure 218.3 bar at 346.45°K"
+  },
+  {
+   "page": 4,
+   "table": "Table 1. Summary of Fluid Properties",
+   "prop": "bubble_point_pressure",
+   "v": 190.3,
+   "unit": "bar",
+   "test": "UNKNOWN",
+   "T": "290.55 °K",
+   "basis": "bubble point at 290.55 K",
+   "snippet": "190.3 bar at 290.55°K"
+  },
+  {
+   "page": 4,
+   "table": "Table 1. Summary of Fluid Properties",
+   "prop": "oil_density",
+   "v": 0.7723,
+   "unit": "gm/cc",
+   "test": "UNKNOWN",
+   "basis": "density of bubble point oil",
+   "snippet": "Density of bubble point oil 0.7723 gm/cc"
+  },
+  {
+   "page": 4,
+   "table": "Table 1. Summary of Fluid Properties",
+   "prop": "oil_viscosity",
+   "v": 1.317,
+   "unit": "mPa·s",
+   "test": "UNKNOWN",
+   "basis": "viscosity of bubble point oil",
+   "snippet": "Viscosity of bubble point oil 1.317 mPa·s"
+  },
+  {
+   "page": 4,
+   "table": "Table 1. Summary of Fluid Properties",
+   "prop": "solution_gor",
+   "v": 79.2,
+   "unit": "m3/m3",
+   "test": "DL",
+   "P": "218.3 bar",
+   "T": "346.45 °K",
+   "basis": "differential gas liberation at 346.45 K; standard m3 vapor per m3 residual oil (p.3)",
+   "snippet": "a. Differential gas liberation at 346.45°K 79.2 m3/m3"
+  },
+  {
+   "page": 4,
+   "table": "Table 1. Summary of Fluid Properties",
+   "prop": "solution_gor",
+   "v": 81.6,
+   "unit": "m3/m3",
+   "test": "FLASH",
+   "basis": "1-stage flash; total GOR, standard m3 vapor per m3 stock tank oil (p.3)",
+   "snippet": "b. 1-stage flash 81.6 m3/m3"
+  },
+  {
+   "page": 4,
+   "table": "Table 1. Summary of Fluid Properties",
+   "prop": "oil_fvf",
+   "v": 1.226,
+   "unit": "m3/m3",
+   "test": "DL",
+   "P": "218.3 bar",
+   "T": "346.45 °K",
+   "basis": "relative volume factor of bubble point oil, differential test; per m3 residual oil",
+   "snippet": "Relative volume factor of bubble point oil, differental test 1.226 m3/m3"
+  },
+  {
+   "page": 4,
+   "table": "Table 1. Summary of Fluid Properties",
+   "prop": "oil_fvf",
+   "v": 1.23,
+   "unit": "m3/m3",
+   "test": "FLASH",
+   "basis": "formation volume factor of bubble point oil, 1-stage flash; per m3 stock tank oil",
+   "snippet": "Formation volume factor of bubble point oil, 1-stage flash 1.230 m3/m3"
+  },
+  {
+   "page": 4,
+   "table": "Table 1. Summary of Fluid Properties",
+   "prop": "oil_compressibility",
+   "v": 8.99e-05,
+   "unit": "bar-1",
+   "test": "UNKNOWN",
+   "P": "400 bar",
+   "basis": "compressibility of undersaturated reservoir oil, varies almost linearly from 400 to 220 bar",
+   "snippet": "Varies almost linearly from 8.99·10-5 bar-1 at 400 bar to 12.52·10-5 bar-1 at 220 bar."
+  },
+  {
+   "page": 4,
+   "table": "Table 1. Summary of Fluid Properties",
+   "prop": "oil_compressibility",
+   "v": 0.0001252,
+   "unit": "bar-1",
+   "test": "UNKNOWN",
+   "P": "220 bar",
+   "basis": "compressibility of undersaturated reservoir oil, varies almost linearly from 400 to 220 bar",
+   "snippet": "Varies almost linearly from 8.99·10-5 bar-1 at 400 bar to 12.52·10-5 bar-1 at 220 bar."
+  },
+  {
+   "page": 5,
+   "table": "Table 2. Reservoir and Sample Data",
+   "prop": "reservoir_temperature",
+   "v": 346.45,
+   "unit": "°K",
+   "test": "UNKNOWN",
+   "snippet": "Reservoir temperature 346.45 °K at"
+  },
+  {
+   "page": 6,
+   "table": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+   "prop": "bubble_point_pressure",
+   "v": 218.3,
+   "unit": "bar",
+   "test": "CCE",
+   "T": "346.45 °K",
+   "snippet": "218.3 1.0000 4.7348"
+  },
+  {
+   "page": 8,
+   "table": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+   "prop": "bubble_point_pressure",
+   "v": 218.3,
+   "unit": "bar",
+   "test": "CCE",
+   "T": "346.45 °K",
+   "snippet": "218.3 1.0000"
+  },
+  {
+   "page": 10,
+   "table": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+   "prop": "oil_fvf",
+   "v": 1.0,
+   "unit": "m3/m3 Residual Oil",
+   "test": "DL",
+   "P": "1.0 bar",
+   "T": "288.15 °K",
+   "basis": "relative volume of the residual oil at 288.15 K",
+   "snippet": "288.15°K 1.0000"
+  },
+  {
+   "page": 10,
+   "table": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+   "prop": "oil_density",
+   "v": 0.8821,
+   "unit": null,
+   "test": "DL",
+   "P": "1.0 bar",
+   "T": "288.15 °K",
+   "basis": "residual oil specific gravity",
+   "snippet": "Residual oil specific gravity = 0.8821 at 288.15°K = 28.9°API"
+  },
+  {
+   "page": 10,
+   "table": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+   "prop": "oil_density",
+   "v": 28.9,
+   "unit": "°API",
+   "test": "DL",
+   "P": "1.0 bar",
+   "T": "288.15 °K",
+   "basis": "residual oil",
+   "snippet": "Residual oil specific gravity = 0.8821 at 288.15°K = 28.9°API"
+  },
+  {
+   "page": 10,
+   "table": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+   "prop": "gas_gravity",
+   "v": 0.6715,
+   "unit": null,
+   "test": "DL",
+   "P": "1.0 bar",
+   "T": "346.45 °K",
+   "basis": "average gravity of total liberated gas",
+   "snippet": "Average gravity of total liberated gas = 0.6715",
+   "flags": [
+    "label_question: average gravity of the TOTAL liberated gas of the DL (one number for the whole test, not a pressure step). Reader A labeled it as gas_gravity DL with the last step's pressure (1.0 bar), because DL values need a pressure. Keep or drop?"
+   ]
+  },
+  {
+   "page": 11,
+   "table": "Table 8. Separator Tests of Reservoir Fluid Sample",
+   "prop": "solution_gor",
+   "v": 81.6,
+   "unit": "m3/m3",
+   "test": "FLASH",
+   "P": "1.013 bar",
+   "T": "288.15 °K",
+   "basis": "one-stage separator test at 1.013 bar and 288.15 K (single flash); volumes at 1.013 bar and 288.15°K; separator gas/oil ratio, standard m3 gas per m3 stocktank oil",
+   "snippet": "Separator gas/oil ratio, m3/m3 81.6"
+  },
+  {
+   "page": 11,
+   "table": "Table 8. Separator Tests of Reservoir Fluid Sample",
+   "prop": "gas_gravity",
+   "v": 0.6726,
+   "unit": "air = 1",
+   "test": "FLASH",
+   "P": "1.013 bar",
+   "T": "288.15 °K",
+   "basis": "one-stage separator test at 1.013 bar and 288.15 K (single flash); volumes at 1.013 bar and 288.15°K; separator gas gravity",
+   "snippet": "Separator gas gravity, air = 1 0.6726"
+  },
+  {
+   "page": 11,
+   "table": "Table 8. Separator Tests of Reservoir Fluid Sample",
+   "prop": "stock_tank_api_or_density",
+   "v": 28.8,
+   "unit": "°API",
+   "test": "FLASH",
+   "P": "1.013 bar",
+   "T": "288.15 °K",
+   "basis": "one-stage separator test at 1.013 bar and 288.15 K (single flash); volumes at 1.013 bar and 288.15°K; stocktank oil gravity",
+   "snippet": "Stocktank oil gravity, °API 28.8"
+  },
+  {
+   "page": 11,
+   "table": "Table 8. Separator Tests of Reservoir Fluid Sample",
+   "prop": "oil_fvf",
+   "v": 1.23,
+   "unit": "m3/m3",
+   "test": "FLASH",
+   "P": "1.013 bar",
+   "T": "288.15 °K",
+   "basis": "one-stage separator test at 1.013 bar and 288.15 K (single flash); volumes at 1.013 bar and 288.15°K; bubble point formation volume factor, per m3 stocktank oil",
+   "snippet": "Bubble point formation volume factor, m3/m3 1.230"
+  }
+ ],
+ "report_date": "1979-09-07"
+}

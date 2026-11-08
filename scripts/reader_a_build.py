@@ -52,6 +52,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -72,8 +73,10 @@ def quantity(text: str | list | None) -> dict[str, Any] | None:
 
 
 def number(token: str) -> float:
-    """A printed number token; "1.95x10-4" and "1.95E-04" both work."""
+    """A printed number token; "1.95x10-4", "1.95E-04" and "1.95-04" all work."""
     t = token.strip("()*").replace("x10-", "E-").replace("x10", "E").replace(",", "")
+    # Mantissa-exponent without the "E", as printed by some labs: "0.8994-04".
+    t = re.sub(r"^(\d+\.\d+)([-+]\d\d)$", r"\1E\2", t)
     return float(t)
 
 
