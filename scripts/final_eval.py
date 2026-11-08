@@ -31,13 +31,22 @@ least 2 s apart (run ids carry the second). If a run loses extractor calls
 to HTTP 429 after all retries, the rest of the queue runs one at a time;
 if it lost more than half its extractor calls, the queue stops, because
 the free model's daily quota is probably used up and later runs would
-only measure that. Those runs stand as final-mode runs (a rate-limited
-call is a failed extraction), and the stop is reported.
+only measure that. A run that lost any extractor call to 429 is not
+counted as done (load_done), so the next start runs it again: a lost
+call measures the quota and the schedule, not the system. The rejected
+run stays in the manifest and its folder in runs/. Rule added on
+2026-11-08, when the daily free-model quota ran out during the
+injection phase (two agent runs on 34/10-1), before their results were
+looked at; no clean run had lost a call.
+
+--systems runs only the named systems (e.g. rag_rules,direct_rules, which
+make no LLM calls and can run while the quota is used up).
 
 Usage:
   python scripts/final_eval.py --phase clean          # clean runs only
   python scripts/final_eval.py --phase inject         # error injection (after clean)
   python scripts/final_eval.py --dry-run --phase all  # list the jobs and what is done
+  python scripts/final_eval.py --phase inject --systems rag_rules,direct_rules
 """
 
 from __future__ import annotations
@@ -146,12 +155,16 @@ def command(job: Job, done: dict[str, dict]) -> list[str]:
 
 
 def load_done() -> dict[str, dict]:
-    """Finished jobs whose run folder still holds the summary, by key."""
+    """Finished jobs whose run folder still holds the summary, by key.
+
+    A run that lost extractor calls to HTTP 429 is not done: it is run
+    again (see the module docstring, "Rate limits").
+    """
     done: dict[str, dict] = {}
     if MANIFEST.exists():
         for line in MANIFEST.read_text().splitlines():
             rec = json.loads(line)
-            if rec.get("summary_ok"):
+            if rec.get("summary_ok") and not rec.get("rate_limited_calls"):
                 done[rec["key"]] = rec  # a later record of the same key wins
     return {k: r for k, r in done.items() if (Path(r["run_dir"]) / r["summary_file"]).exists()}
 
@@ -307,9 +320,16 @@ def main() -> int:
     p.add_argument("--phase", choices=["clean", "inject", "all"], required=True)
     p.add_argument("--workers", type=int, default=2, help="jobs at once (default 2)")
     p.add_argument("--dry-run", action="store_true", help="list the jobs, run nothing")
+    p.add_argument("--systems", help="comma-separated systems to run (default: all of the phase)")
     args = p.parse_args()
 
     jobs = jobs_for(args.phase)
+    if args.systems:
+        wanted = set(args.systems.split(","))
+        unknown = wanted - {j.system for j in jobs_for("all")}
+        if unknown:
+            raise SystemExit(f"unknown systems: {sorted(unknown)}")
+        jobs = [j for j in jobs if j.system in wanted]
     done = load_done()
     todo = [j for j in jobs if j.key not in done]
     print(f"{args.phase}: {len(jobs)} jobs, {len(jobs) - len(todo)} already done, {len(todo)} to run")
