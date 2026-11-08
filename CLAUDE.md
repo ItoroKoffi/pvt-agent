@@ -109,6 +109,7 @@ scripts/                  command-line data pipeline (see data/README.md)
   apply_label_decisions.py  Itoro's bulk decisions for the test review sheets
                           (data/labels/LABEL_DECISIONS_TEST.md; labels only)
   finalize_labels.py      agreed values + review answers -> data/labels/<id>.json
+  final_eval.py           the final test-set evaluation (resumable; results/final/)
   r11_dev_rate.py         how often R11 fires on the dev labels (false-alarm rate)
   r12_dev_rate.py         the same for R12 (table consistency)
 tests/                    pytest; data-dependent tests skip if data/ocr is missing

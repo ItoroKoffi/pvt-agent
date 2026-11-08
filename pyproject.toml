@@ -25,6 +25,8 @@ dev = ["pytest>=8"]
 # Optional second retriever (see src/pvt_agent/retrieval.py). Pulls in
 # PyTorch, so it is not installed by default.
 embeddings = ["sentence-transformers>=3.0"]
+# Charts of the final results (scripts/final_report.py).
+report = ["matplotlib>=3.8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
