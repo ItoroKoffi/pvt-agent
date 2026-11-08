@@ -9,7 +9,9 @@ the final labels, data/labels/<report_id>.json.
     label_source = double_read_agreed.
   - Answered review items: label_source = adjudicated_by_itoro, whether
     Itoro typed the answer or one of Itoro's conventions pre-filled it
-    (column resolved_by; data/labels/CONVENTIONS.md). Answers: a number, a
+    (column resolved_by; data/labels/CONVENTIONS.md), or by one of Itoro's
+    bulk decisions for the test reports ("decision ..." in resolved_by;
+    data/labels/LABEL_DECISIONS_TEST.md). Answers: a number, a
     unit (unit rows), "a"/"b", "keep", "drop", "merge p.N", or blank
     (rule-flag rows only: keep the agreed value), optionally followed by
     field changes such as "; temperature=60 °F" (see the sheet's meta tab).
@@ -75,16 +77,20 @@ def finalize_report(rid: str) -> bool:
         print(f"{rid}: review sheet rows don't match the comparison; rerun compare_labels.py")
         return False
     prefills = without_questions(c, prefill(c))
-    by_convention, stale = 0, []
+    by_convention, by_decision, stale = 0, 0, []
     for n, a in answers.items():
-        if a.get(RESOLVED_COL):
+        resolved = str(a.get(RESOLVED_COL) or "")
+        if resolved.startswith("decision "):  # apply_label_decisions.py (test reports)
+            by_decision += 1
+        elif resolved:
             text = "" if a[ANSWER_COL] is None else str(a[ANSWER_COL]).strip()
             if n in prefills and text == prefills[n].answer:
                 by_convention += 1
             else:
                 stale.append(n)
-    print(f"{rid}: {by_convention} rows answered by convention, "
-          f"{len(answers) - by_convention} by Itoro (or blank rule flags)")
+    print(f"{rid}: {by_convention} rows answered by convention, {by_decision} by Itoro's bulk "
+          f"decisions, {len(answers) - by_convention - by_decision} by Itoro directly "
+          "(or blank rule flags)")
     if stale:
         print(f"  note: rows {stale} name a convention in resolved_by but their answer differs "
               "from it; using the answer as written")

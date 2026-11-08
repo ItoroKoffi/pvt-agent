@@ -106,6 +106,8 @@ scripts/                  command-line data pipeline (see data/README.md)
   label_reader_b.py       Reader B (LABEL_CHECK_MODEL) on Reader A's pages (--test after the freeze)
   compare_labels.py       Reader A vs B -> data/labels/<id>.review.xlsx (conventions pre-filled,
                           Reader A's label questions left for Itoro)
+  apply_label_decisions.py  Itoro's bulk decisions for the test review sheets
+                          (data/labels/LABEL_DECISIONS_TEST.md; labels only)
   finalize_labels.py      agreed values + review answers -> data/labels/<id>.json
   r11_dev_rate.py         how often R11 fires on the dev labels (false-alarm rate)
   r12_dev_rate.py         the same for R12 (table consistency)
@@ -115,7 +117,8 @@ data/
   index/                  FactPages tables, picks, triage results (in git)
   labels/                 labels, one ExtractionRecord JSON per report (in git);
                           reader_a_src/ = Reader A's transcription of the test reports;
-                          CONVENTIONS.md = how units/conditions are recorded
+                          CONVENTIONS.md = how units/conditions are recorded;
+                          LABEL_DECISIONS_TEST.md = Itoro's test-sheet decisions (labels only)
   raw/ ocr/ pages/        PDFs, OCR'd PDFs, PNGs (gitignored, rebuildable)
 runs/                     LLM call logs (llm_calls.jsonl), gitignored
 ```
