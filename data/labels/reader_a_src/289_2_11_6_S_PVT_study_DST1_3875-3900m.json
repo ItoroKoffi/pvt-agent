@@ -1,0 +1,704 @@
+{
+ "report_id": "289_2_11_6_S_PVT_study_DST1_3875-3900m",
+ "lab": "Flopetrol Schlumberger",
+ "fluid_type": "oil",
+ "notes": "Reader A. Flopetrol Schlumberger report 82/L/033, bottom hole sample 13266/13, well 2/11-6(ST1) DST1. The summary (p.4) values are labeled as summary values; Table 7 (p.15) repeats them in the DL table. Gas gravities restated on composition tables (Tables 3, 5, 8: pp.9, 11, 20) are in also_on_pages of Tables 9 and 11. Shrinkage factors, gas viscosities, pump readings, the thermal expansion factor, pour point and Reid vapour pressure are not targets. The plots (pp.8, 13-14, 16-19, 22-24, 28) are not labeled; p.30 is nomenclature.",
+ "tables": [
+  {
+   "page": 12,
+   "table": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+   "test": "CCE",
+   "T": "225 F",
+   "P": "psig",
+   "cols": [
+    "relative_volume|V/VPb|relative volume",
+    "-"
+   ],
+   "rows": [
+    "7000 0.9561 -",
+    "6950 0.9566 -",
+    "6009 0.9667 -",
+    "5506 0.9724 -",
+    "5005 0.9782 -",
+    "4429 0.9852 -",
+    "4056 0.9901 -",
+    "3856 0.9928 -",
+    "3588 0.9969 -",
+    "3453 0.9994 -",
+    "3430 1.0000 -",
+    "3397 1.0026 3.74",
+    "3323 1.0087 3.70",
+    "3274 1.0130 3.67",
+    "3182 1.0215 3.62",
+    "2963 1.0449 3.51",
+    "2752 1.0726 3.39",
+    "1939 1.2597 2.96",
+    "1283 1.6408 2.61",
+    "930 2.1092 2.42",
+    "731 2.5932 2.32"
+   ]
+  },
+  {
+   "page": 15,
+   "table": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+   "test": "DL",
+   "T": "225 F",
+   "P": "psig",
+   "cols": [
+    "oil_fvf|bbl/Std bbl|oil volume factor Bo",
+    "solution_gor|Std cu ft/Std bbl|solution gas-oil ratio Rs",
+    "gas_fvf|cu ft/Std cu ft|gas volume factor Bg",
+    "oil_density|g/cm3|reservoir oil density"
+   ],
+   "rows": [
+    "7000 1.547 - - 0.694",
+    "6950 1.548 - - 0.693",
+    "6009 1.563 - - 0.686",
+    "5506 1.571 - - 0.682",
+    "5005 1.581 - - 0.678",
+    "4429 1.592 - - 0.673",
+    "4056 1.600 - - 0.670",
+    "3856 1.604 - - 0.668",
+    "3588 1.611 - - 0.665",
+    "3453 1.616 - - 0.663",
+    "3430 1.616 1017 - 0.663",
+    "3185 1.576 917 0.50x10-2 0.669",
+    "2502 1.488 717 0.61x10-2 0.687",
+    "1469 1.375 453 1.03x10-2 0.712",
+    "701 1.295 271 2.22x10-2 0.731",
+    "209 1.225 139 7.46x10-2 0.749",
+    "0 1.077 0 - 0.799"
+   ]
+  },
+  {
+   "page": 21,
+   "table": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+   "test": "DL",
+   "T": "225 F",
+   "P": "psig",
+   "cols": [
+    "-",
+    "gas_gravity|Air=1|gravity of the gas liberated at this DL step",
+    "gas_z_factor||compressibility factor Z"
+   ],
+   "rows": [
+    [
+     "3185 0.0205 0.773 0.823",
+     {
+      "also": [
+       20
+      ]
+     }
+    ],
+    [
+     "2502 0.0182 0.756 0.792",
+     {
+      "also": [
+       20
+      ]
+     }
+    ],
+    [
+     "1469 0.0152 0.755 0.791",
+     {
+      "also": [
+       20
+      ]
+     }
+    ],
+    [
+     "701 0.0131 0.808 0.819",
+     {
+      "also": [
+       20
+      ]
+     }
+    ],
+    [
+     "209 0.0106 1.035 0.862",
+     {
+      "also": [
+       20
+      ]
+     }
+    ],
+    [
+     "0 0.0067 1.871 1.000",
+     {
+      "also": [
+       20
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "page": 27,
+   "table": "TABLE 12 VISCOSITY OF RESERVOIR FLUID AT 225 F",
+   "test": "UNKNOWN",
+   "T": "225 F",
+   "P": "psig",
+   "cols": [
+    "oil_viscosity|centipoises|viscosity of reservoir fluid"
+   ],
+   "rows": [
+    "7000 0.47",
+    "6950 0.46",
+    "6000 0.41",
+    "5022 0.38",
+    "4460 0.35",
+    "3972 0.34",
+    "3430 0.31",
+    "3054 0.36",
+    "2585 0.42",
+    "1880 0.53",
+    "1250 0.67",
+    "883 0.82",
+    "660 0.95",
+    "525 1.05",
+    "0 2.06"
+   ]
+  }
+ ],
+ "values": [
+  {
+   "page": 4,
+   "table": "SUMMARY AND MAIN RESULTS",
+   "prop": "reservoir_pressure",
+   "v": 6950,
+   "unit": "PSIG",
+   "test": "UNKNOWN",
+   "basis": "initial reservoir pressure Pi",
+   "snippet": "The initial reservoir conditions are : - Pi : 6950 PSIG"
+  },
+  {
+   "page": 4,
+   "table": "SUMMARY AND MAIN RESULTS",
+   "prop": "reservoir_temperature",
+   "v": 225,
+   "unit": "F",
+   "test": "UNKNOWN",
+   "basis": "initial reservoir temperature",
+   "snippet": "- T : 225 F"
+  },
+  {
+   "page": 4,
+   "table": "SUMMARY AND MAIN RESULTS",
+   "prop": "bubble_point_pressure",
+   "v": 3430,
+   "unit": "psig",
+   "test": "UNKNOWN",
+   "T": "225 F",
+   "basis": "bubble point determined on the sample selected for the complete PVT study",
+   "snippet": "- Pb : 3430 psig at 225 F"
+  },
+  {
+   "page": 4,
+   "table": "SUMMARY AND MAIN RESULTS",
+   "prop": "oil_compressibility",
+   "v": 1.123e-05,
+   "unit": "psi-1",
+   "test": "UNKNOWN",
+   "P": "6950 psig",
+   "T": "225 F",
+   "basis": "average from 6950 to 6009 psig",
+   "snippet": "- c : 11.23 x 10-6 psi-1 (6950-6009 psig)"
+  },
+  {
+   "page": 4,
+   "table": "SUMMARY AND MAIN RESULTS",
+   "prop": "oil_fvf",
+   "v": 1.548,
+   "unit": "bbl/Std bbl",
+   "test": "DL",
+   "P": "6950 PSIG",
+   "T": "225 F",
+   "basis": "main differential vaporization data at reservoir temperature, at Pi",
+   "snippet": "oil volume factor (bbl/Std bbl) : 1.548 1.616"
+  },
+  {
+   "page": 4,
+   "table": "SUMMARY AND MAIN RESULTS",
+   "prop": "oil_fvf",
+   "v": 1.616,
+   "unit": "bbl/Std bbl",
+   "test": "DL",
+   "P": "3430 psig",
+   "T": "225 F",
+   "basis": "main differential vaporization data at reservoir temperature, at Pb",
+   "snippet": "oil volume factor (bbl/Std bbl) : 1.548 1.616"
+  },
+  {
+   "page": 4,
+   "table": "SUMMARY AND MAIN RESULTS",
+   "prop": "solution_gor",
+   "v": 1017,
+   "unit": "Std cu ft/bbl",
+   "test": "DL",
+   "P": "6950 PSIG",
+   "T": "225 F",
+   "basis": "main differential vaporization data at reservoir temperature, at Pi",
+   "snippet": "solution gas-oil ratio (Std cu ft/bbl) : 1017 1017"
+  },
+  {
+   "page": 4,
+   "table": "SUMMARY AND MAIN RESULTS",
+   "prop": "solution_gor",
+   "v": 1017,
+   "unit": "Std cu ft/bbl",
+   "test": "DL",
+   "P": "3430 psig",
+   "T": "225 F",
+   "basis": "main differential vaporization data at reservoir temperature, at Pb",
+   "snippet": "solution gas-oil ratio (Std cu ft/bbl) : 1017 1017"
+  },
+  {
+   "page": 4,
+   "table": "SUMMARY AND MAIN RESULTS",
+   "prop": "oil_viscosity",
+   "v": 0.46,
+   "unit": "centipoises",
+   "test": "UNKNOWN",
+   "P": "6950 PSIG",
+   "T": "225 F",
+   "basis": "reservoir fluid viscosity at Pi",
+   "snippet": "reservoir fluid viscosity (centipoises) : 0.46 0.31"
+  },
+  {
+   "page": 4,
+   "table": "SUMMARY AND MAIN RESULTS",
+   "prop": "oil_viscosity",
+   "v": 0.31,
+   "unit": "centipoises",
+   "test": "UNKNOWN",
+   "P": "3430 psig",
+   "T": "225 F",
+   "basis": "reservoir fluid viscosity at Pb",
+   "snippet": "reservoir fluid viscosity (centipoises) : 0.46 0.31"
+  },
+  {
+   "page": 4,
+   "table": "SUMMARY AND MAIN RESULTS",
+   "prop": "oil_density",
+   "v": 0.693,
+   "unit": "g/cm3",
+   "test": "DL",
+   "P": "6950 PSIG",
+   "T": "225 F",
+   "basis": "main differential vaporization data at reservoir temperature; reservoir fluid density at Pi",
+   "snippet": "reservoir fluid density (g/cm3) : 0.693 0.663"
+  },
+  {
+   "page": 4,
+   "table": "SUMMARY AND MAIN RESULTS",
+   "prop": "oil_density",
+   "v": 0.663,
+   "unit": "g/cm3",
+   "test": "DL",
+   "P": "3430 psig",
+   "T": "225 F",
+   "basis": "main differential vaporization data at reservoir temperature; reservoir fluid density at Pb",
+   "snippet": "reservoir fluid density (g/cm3) : 0.693 0.663"
+  },
+  {
+   "page": 4,
+   "table": "SUMMARY AND MAIN RESULTS",
+   "prop": "oil_density",
+   "v": 0.86,
+   "unit": null,
+   "test": "DL",
+   "P": "0 psig",
+   "T": "60 F",
+   "basis": "residual oil gravity, specific gravity 60/60 F",
+   "snippet": "Residual oil gravity : 0.860 60/60 F 33.0 API"
+  },
+  {
+   "page": 4,
+   "table": "SUMMARY AND MAIN RESULTS",
+   "prop": "oil_density",
+   "v": 33.0,
+   "unit": "API",
+   "test": "DL",
+   "P": "0 psig",
+   "T": "60 F",
+   "basis": "residual oil",
+   "snippet": "Residual oil gravity : 0.860 60/60 F 33.0 API"
+  },
+  {
+   "page": 5,
+   "table": "TABLE 1 SAMPLING CONDITIONS",
+   "prop": "reservoir_pressure",
+   "v": 6950,
+   "unit": "PSIG",
+   "test": "UNKNOWN",
+   "basis": "static pressure (reservoir and well characteristics)",
+   "snippet": "Static pressure : 6950 PSIG"
+  },
+  {
+   "page": 5,
+   "table": "TABLE 1 SAMPLING CONDITIONS",
+   "prop": "reservoir_temperature",
+   "v": 225,
+   "unit": "F",
+   "test": "UNKNOWN",
+   "basis": "bottom hole temperature",
+   "snippet": "Bottom hole temperature : 225 F"
+  },
+  {
+   "page": 5,
+   "table": "TABLE 1 SAMPLING CONDITIONS",
+   "prop": "gas_gravity",
+   "v": 0.72,
+   "unit": "Air=1.00",
+   "test": "DST",
+   "P": "105 PSIG",
+   "T": "56 F",
+   "basis": "field separator gas gravity during surface sampling",
+   "snippet": "Gas gravity : 0.720 (Air=1.00)",
+   "flags": [
+    "label_question: gas gravity of the FIELD primary separator gas sample (sampling data, not a lab separator test): label as gas_gravity, and with which test_type?"
+   ]
+  },
+  {
+   "page": 5,
+   "table": "TABLE 1 SAMPLING CONDITIONS",
+   "prop": "solution_gor",
+   "v": 631.1,
+   "unit": "Std Cu Ft/bbl",
+   "test": "DST",
+   "P": "105 PSIG",
+   "T": "56 F",
+   "basis": "field G.L.R. at the separator (105 psig, 56 F)",
+   "snippet": "G.L.R. : 631.1 Std Cu Ft/bbl",
+   "flags": [
+    "label_question: a FIELD value from the well-data / sampling-conditions sheet (producing GOR or oil gravity during the test), not a lab PVT result. Reader A labeled it with test_type DST. Keep (and as which property/test type) or drop?"
+   ]
+  },
+  {
+   "page": 7,
+   "table": "TABLE 2 BUBBLE POINT PRESSURE DETERMINATION AT 80 F",
+   "prop": "bubble_point_pressure",
+   "v": 2785,
+   "unit": "psig",
+   "test": "UNKNOWN",
+   "T": "80 F",
+   "sample": "13266/13",
+   "basis": "bubble point of the bottom hole sample at 80 F (sample validity check)",
+   "snippet": "Pb= 2785 282.10",
+   "also": [
+    6
+   ]
+  },
+  {
+   "page": 12,
+   "table": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+   "prop": "bubble_point_pressure",
+   "v": 3430,
+   "unit": "psig",
+   "test": "CCE",
+   "T": "225 F",
+   "snippet": "Pb= 3430 1.0000"
+  },
+  {
+   "page": 12,
+   "table": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+   "prop": "oil_compressibility",
+   "v": 1.098e-05,
+   "unit": "psi-1",
+   "test": "CCE",
+   "P": "7000 psig",
+   "T": "225 F",
+   "basis": "compressibility factor between 7000 and 6950 psig (printed between the two rows)",
+   "snippet": "7000 0.9561 / 10.98 x 10-6 / 6950"
+  },
+  {
+   "page": 12,
+   "table": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+   "prop": "oil_compressibility",
+   "v": 1.123e-05,
+   "unit": "psi-1",
+   "test": "CCE",
+   "P": "6950 psig",
+   "T": "225 F",
+   "basis": "compressibility factor between 6950 and 6009 psig (printed between the two rows)",
+   "snippet": "6950 0.9566 / 11.23 x 10-6 / 6009"
+  },
+  {
+   "page": 12,
+   "table": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+   "prop": "oil_compressibility",
+   "v": 1.156e-05,
+   "unit": "psi-1",
+   "test": "CCE",
+   "P": "6009 psig",
+   "T": "225 F",
+   "basis": "compressibility factor between 6009 and 5506 psig (printed between the two rows)",
+   "snippet": "6009 0.9667 / 11.56 x 10-6 / 5506"
+  },
+  {
+   "page": 12,
+   "table": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+   "prop": "oil_compressibility",
+   "v": 1.191e-05,
+   "unit": "psi-1",
+   "test": "CCE",
+   "P": "5506 psig",
+   "T": "225 F",
+   "basis": "compressibility factor between 5506 and 5005 psig (printed between the two rows)",
+   "snippet": "5506 0.9724 / 11.91 x 10-6 / 5005"
+  },
+  {
+   "page": 12,
+   "table": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+   "prop": "oil_compressibility",
+   "v": 1.2479999999999999e-05,
+   "unit": "psi-1",
+   "test": "CCE",
+   "P": "5005 psig",
+   "T": "225 F",
+   "basis": "compressibility factor between 5005 and 4429 psig (printed between the two rows)",
+   "snippet": "5005 0.9782 / 12.48 x 10-6 / 4429"
+  },
+  {
+   "page": 12,
+   "table": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+   "prop": "oil_compressibility",
+   "v": 1.3259999999999998e-05,
+   "unit": "psi-1",
+   "test": "CCE",
+   "P": "4429 psig",
+   "T": "225 F",
+   "basis": "compressibility factor between 4429 and 4056 psig (printed between the two rows)",
+   "snippet": "4429 0.9852 / 13.26 x 10-6 / 4056"
+  },
+  {
+   "page": 12,
+   "table": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+   "prop": "oil_compressibility",
+   "v": 1.405e-05,
+   "unit": "psi-1",
+   "test": "CCE",
+   "P": "4056 psig",
+   "T": "225 F",
+   "basis": "compressibility factor between 4056 and 3856 psig (printed between the two rows)",
+   "snippet": "4056 0.9901 / 14.05 x 10-6 / 3856"
+  },
+  {
+   "page": 12,
+   "table": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+   "prop": "oil_compressibility",
+   "v": 1.536e-05,
+   "unit": "psi-1",
+   "test": "CCE",
+   "P": "3856 psig",
+   "T": "225 F",
+   "basis": "compressibility factor between 3856 and 3588 psig (printed between the two rows)",
+   "snippet": "3856 0.9928 / 15.36 x 10-6 / 3588"
+  },
+  {
+   "page": 12,
+   "table": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+   "prop": "oil_compressibility",
+   "v": 1.842e-05,
+   "unit": "psi-1",
+   "test": "CCE",
+   "P": "3588 psig",
+   "T": "225 F",
+   "basis": "compressibility factor between 3588 and 3453 psig (printed between the two rows)",
+   "snippet": "3588 0.9969 / 18.42 x 10-6 / 3453"
+  },
+  {
+   "page": 12,
+   "table": "TABLE 6 BUBBLE POINT PRESSURE DETERMINATION AND CONSTANT MASS STUDY AT 225 F",
+   "prop": "oil_compressibility",
+   "v": 2.583e-05,
+   "unit": "psi-1",
+   "test": "CCE",
+   "P": "3453 psig",
+   "T": "225 F",
+   "basis": "compressibility factor between 3453 and 3430 psig (printed between the two rows)",
+   "snippet": "3453 0.9994 / 25.83 x 10-6 / 3430"
+  },
+  {
+   "page": 15,
+   "table": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+   "prop": "oil_density",
+   "v": 0.86,
+   "unit": null,
+   "test": "DL",
+   "P": "0 psig",
+   "T": "60 F",
+   "basis": "residual oil gravity, specific gravity 60/60 F",
+   "snippet": "Residual oil gravity : 0.860 60/60 F 33.0 API"
+  },
+  {
+   "page": 15,
+   "table": "TABLE 7 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+   "prop": "oil_density",
+   "v": 33.0,
+   "unit": "API",
+   "test": "DL",
+   "P": "0 psig",
+   "T": "60 F",
+   "basis": "residual oil",
+   "snippet": "Residual oil gravity : 0.860 60/60 F 33.0 API"
+  },
+  {
+   "page": 25,
+   "table": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+   "prop": "solution_gor",
+   "v": 819,
+   "unit": "Std cu ft/std bbl",
+   "test": "SEPARATOR",
+   "P": "100 psig",
+   "T": "142 F",
+   "basis": "separator test 100 to 10 to 0 psig; first stage, separator gas; (1) gas volume at standard conditions per volume of stock tank oil at 60 F",
+   "snippet": "100 142 819 - - - 0.787 0.916 -",
+   "flags": []
+  },
+  {
+   "page": 25,
+   "table": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+   "prop": "solution_gor",
+   "v": 30,
+   "unit": "Std cu ft/std bbl",
+   "test": "SEPARATOR",
+   "P": "10 psig",
+   "T": "160 F",
+   "basis": "separator test 100 to 10 to 0 psig; second stage, separator gas; (1) gas volume at standard conditions per volume of stock tank oil at 60 F",
+   "snippet": "10 160 30 - - - 0.798 0.937 -",
+   "flags": []
+  },
+  {
+   "page": 25,
+   "table": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+   "prop": "solution_gor",
+   "v": 16,
+   "unit": "Std cu ft/std bbl",
+   "test": "SEPARATOR",
+   "P": "0 psig",
+   "T": "60 F",
+   "basis": "separator test 100 to 10 to 0 psig; stock-tank stage, tank gas; (1) gas volume at standard conditions per volume of stock tank oil at 60 F",
+   "snippet": "0 60 - 16 865 1.501 - 1.000 0.847",
+   "flags": []
+  },
+  {
+   "page": 25,
+   "table": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+   "prop": "solution_gor",
+   "v": 865,
+   "unit": "Std cu ft/std bbl",
+   "test": "SEPARATOR",
+   "P": "100 psig",
+   "T": "142 F",
+   "basis": "separator test 100 to 10 to 0 psig; total GOR of the test; (1) gas volume at standard conditions per volume of stock tank oil at 60 F",
+   "snippet": "0 60 - 16 865 1.501 - 1.000 0.847",
+   "flags": []
+  },
+  {
+   "page": 25,
+   "table": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+   "prop": "oil_fvf",
+   "v": 1.501,
+   "unit": "bbl/Std bbl",
+   "test": "SEPARATOR",
+   "P": "100 psig",
+   "T": "142 F",
+   "basis": "separator test 100 to 10 to 0 psig; Bofb; (2) volume of reservoir fluid at saturation pressure per volume of stock tank oil at 60 F",
+   "snippet": "0 60 - 16 865 1.501 - 1.000 0.847",
+   "flags": []
+  },
+  {
+   "page": 25,
+   "table": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+   "prop": "stock_tank_api_or_density",
+   "v": 0.847,
+   "unit": null,
+   "test": "SEPARATOR",
+   "P": "100 psig",
+   "T": "60 F",
+   "basis": "separator test 100 to 10 to 0 psig; sto gravity 60/60 F",
+   "snippet": "0 60 - 16 865 1.501 - 1.000 0.847",
+   "flags": [],
+   "also": [
+    9
+   ]
+  },
+  {
+   "page": 25,
+   "table": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+   "prop": "oil_density",
+   "v": 0.787,
+   "unit": "g/cm3",
+   "test": "SEPARATOR",
+   "P": "100 psig",
+   "T": "142 F",
+   "basis": "separator test 100 to 10 to 0 psig; separator liquid density at separator conditions",
+   "snippet": "100 142 819 - - - 0.787 0.916 -",
+   "flags": [
+    "label_question: separator LIQUID density at separator conditions (not reservoir oil, not stock-tank oil). Label as oil_density (SEPARATOR) or drop?"
+   ]
+  },
+  {
+   "page": 25,
+   "table": "TABLE 10 SEPARATION TEST OF RESERVOIR FLUID",
+   "prop": "oil_density",
+   "v": 0.798,
+   "unit": "g/cm3",
+   "test": "SEPARATOR",
+   "P": "10 psig",
+   "T": "160 F",
+   "basis": "separator test 100 to 10 to 0 psig; separator liquid density at separator conditions",
+   "snippet": "10 160 30 - - - 0.798 0.937 -",
+   "flags": [
+    "label_question: separator LIQUID density at separator conditions (not reservoir oil, not stock-tank oil). Label as oil_density (SEPARATOR) or drop?"
+   ]
+  },
+  {
+   "page": 26,
+   "table": "TABLE 11 SEPARATION TEST OF RESERVOIR FLUID (molecular composition of liberated gases)",
+   "prop": "gas_gravity",
+   "v": 0.76,
+   "unit": "Air=1",
+   "test": "SEPARATOR",
+   "P": "100 psig",
+   "T": "142 F",
+   "basis": "separator test 100 to 10 to 0 psig; gravity of the gas liberated at this stage",
+   "snippet": "Gravity (Air=1) 0.760 1.159 1.449",
+   "also": [
+    11
+   ]
+  },
+  {
+   "page": 26,
+   "table": "TABLE 11 SEPARATION TEST OF RESERVOIR FLUID (molecular composition of liberated gases)",
+   "prop": "gas_gravity",
+   "v": 1.159,
+   "unit": "Air=1",
+   "test": "SEPARATOR",
+   "P": "10 psig",
+   "T": "225 F",
+   "basis": "separator test 100 to 10 to 0 psig; gravity of the gas liberated at this stage; Table 11 prints 225 F for this stage, Table 10 prints 160 F",
+   "snippet": "Gravity (Air=1) 0.760 1.159 1.449",
+   "also": [
+    10
+   ]
+  },
+  {
+   "page": 26,
+   "table": "TABLE 11 SEPARATION TEST OF RESERVOIR FLUID (molecular composition of liberated gases)",
+   "prop": "gas_gravity",
+   "v": 1.449,
+   "unit": "Air=1",
+   "test": "SEPARATOR",
+   "P": "0 psig",
+   "T": "60 F",
+   "basis": "separator test 100 to 10 to 0 psig; gravity of the gas liberated at this stage",
+   "snippet": "Gravity (Air=1) 0.760 1.159 1.449",
+   "also": [
+    9
+   ]
+  }
+ ],
+ "report_date": null
+}
