@@ -16,11 +16,12 @@ Metrics (overall and per property):
     value_accuracy       matched pairs whose values agree after conversion to
                          field units, within a relative tolerance
     unit_accuracy        matched pairs whose unit_as_printed is the same text
-                         (case, spaces and dots ignored). Units are stored as
-                         printed, so this is a transcription score.
+                         up to typography (see unit_text_matches). Units are
+                         stored as printed, so this is a transcription score.
     completeness         recall: matched gold values / all gold values
-    precision            matched predicted values / all predicted values
-                         (1 - precision is the share of extra values)
+    precision            matched predicted values / predicted values not
+                         ignored as duplicates (1 - precision is the share of
+                         extra values)
     correct_recall       gold values matched AND with the right value / all
                          gold values: the single "did we get it" number
     provenance_accuracy  matched pairs whose predicted page is the gold page
@@ -28,10 +29,22 @@ Metrics (overall and per property):
 
 A value that can't be converted (an unrecognised unit, for example) is
 compared as printed: same number within the tolerance.
+
+Duplicates. Reports often print one value twice, e.g. a saturation pressure
+as "237 Barg" and again as "3452 psig", or a gas gravity in the summary and
+again on the separator page. The labels hold it once. A predicted value left
+unmatched after pairing that could match an already-matched gold value and
+has the same value after unit conversion is a restatement, not an extra: it
+is ignored (Score.ignored) and left out of the predicted count, so it costs
+no precision. A restatement with a different value is still an extra.
+
+Both rules were added on 2026-11-07, before any test-set run, and apply to
+every system alike (docs/findings.md, "Scorer fix before the test run").
 """
 
 from __future__ import annotations
 
+import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, field
 
@@ -62,8 +75,9 @@ class Counts:
     """Counts for one property (or overall); the metrics are ratios of these."""
 
     gold: int = 0
-    pred: int = 0
+    pred: int = 0  # predicted values, duplicates (ignored) not included
     matched: int = 0
+    ignored: int = 0  # predicted restatements of a matched gold value
     value_ok: int = 0
     unit_ok: int = 0
     page_ok: int = 0
@@ -98,7 +112,7 @@ class Counts:
 
     def metrics(self) -> dict[str, float | int | None]:
         return {"gold": self.gold, "pred": self.pred, "matched": self.matched,
-                "extra": self.pred - self.matched,
+                "extra": self.pred - self.matched, "ignored": self.ignored,
                 "value_accuracy": self.value_accuracy, "unit_accuracy": self.unit_accuracy,
                 "completeness": self.completeness, "precision": self.precision,
                 "correct_recall": self.correct_recall,
@@ -116,6 +130,7 @@ class Score:
     pairs: list[Pair]
     missed: list[int] = field(default_factory=list)  # gold indices with no match
     extra: list[int] = field(default_factory=list)  # pred indices with no match
+    ignored: list[int] = field(default_factory=list)  # pred indices that restate a match
 
     def summary(self) -> dict:
         return {"report_id": self.report_id, **self.overall.metrics(),
@@ -135,6 +150,35 @@ class Score:
                         f"{pct(c.completeness):>8}{pct(c.precision):>6}"
                         f"{pct(c.provenance_accuracy):>6}")
         return "\n".join(rows)
+
+
+# --------------------------------------------------------------------------
+# Unit text
+# --------------------------------------------------------------------------
+
+
+def score_unit_text(unit: str | None) -> str:
+    """Unit text as the scorer compares it: typography removed.
+
+    On top of labeling.normalize_unit_text (case, whitespace and every dot
+    ignored, so trailing periods too), Unicode compatibility forms are
+    folded: superscript and subscript digits become plain digits ("Sm³" ->
+    "sm3"), the superscript minus becomes "-", "℉" becomes "°f". The scans
+    print "m3" and "m³" for the same unit, and an extractor that writes
+    plain text should not lose unit accuracy for it.
+
+    This lives here, not in labeling.normalize_unit_text, because the frozen
+    label conventions use that one; changing it would change how labels are
+    settled.
+    """
+    # NFKC turns the superscript minus into U+2212; the scans type "-".
+    text = unicodedata.normalize("NFKC", unit or "").replace("\u2212", "-")
+    return normalize_unit_text(text)
+
+
+def unit_text_matches(a: str | None, b: str | None) -> bool:
+    """Same unit_as_printed up to typography (score_unit_text)."""
+    return score_unit_text(a) == score_unit_text(b)
 
 
 # --------------------------------------------------------------------------
@@ -192,7 +236,7 @@ def _same_pressure(a: PVTValue, b: PVTValue) -> bool:
     pa, pb = _pressure_psia(a.pressure), _pressure_psia(b.pressure)
     if pa is None or pb is None:  # unconvertible: same number and unit text
         return (a.pressure.value == b.pressure.value
-                and normalize_unit_text(a.pressure.unit) == normalize_unit_text(b.pressure.unit))
+                and unit_text_matches(a.pressure.unit, b.pressure.unit))
     return abs(pa - pb) <= max(PRESSURE_TOL_PSI, PRESSURE_TOL_REL * max(abs(pa), abs(pb)))
 
 
@@ -248,18 +292,24 @@ def score(pred: ExtractionRecord, gold: ExtractionRecord, rel_tol: float = DEFAU
         used_p.add(pi)
         g, p = gold.values[gi], pred.values[pi]
         pairs.append(Pair(gi, pi, value_matches(g, p, rel_tol),
-                          normalize_unit_text(g.unit_as_printed) == normalize_unit_text(p.unit_as_printed),
+                          unit_text_matches(g.unit_as_printed, p.unit_as_printed),
                           _page_ok(g, p)))
     pairs.sort(key=lambda x: x.gold)
+
+    # Restatements: an unmatched prediction equal to a matched gold value.
+    ignored = sorted({pi for _, _, _, gi, pi in cands
+                      if pi not in used_p and gi in used_g
+                      and value_matches(gold.values[gi], pred.values[pi], rel_tol)})
 
     overall = Counts()
     by_prop: dict[str, Counts] = defaultdict(Counts)
     for v in gold.values:
         overall.gold += 1
         by_prop[v.property.value].gold += 1
-    for v in pred.values:
-        overall.pred += 1
-        by_prop[v.property.value].pred += 1
+    for pi, v in enumerate(pred.values):
+        key = "ignored" if pi in ignored else "pred"
+        for c in (overall, by_prop[v.property.value]):
+            setattr(c, key, getattr(c, key) + 1)
     for pr in pairs:
         for c in (overall, by_prop[gold.values[pr.gold].property.value]):
             c.matched += 1
@@ -269,4 +319,6 @@ def score(pred: ExtractionRecord, gold: ExtractionRecord, rel_tol: float = DEFAU
 
     return Score(gold.report_id, overall, dict(by_prop), pairs,
                  missed=[i for i in range(len(gold.values)) if i not in used_g],
-                 extra=[i for i in range(len(pred.values)) if i not in used_p])
+                 extra=[i for i in range(len(pred.values))
+                        if i not in used_p and i not in ignored],
+                 ignored=ignored)

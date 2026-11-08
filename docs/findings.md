@@ -381,4 +381,54 @@ What this shows about the frozen system (recorded, not changed):
   frozen scorer also uses (`normalize_unit_text`), ignores only case,
   spaces and dots. So the unit text Itoro chooses for these labels
   decides whether an extractor's ASCII unit counts as right. These rows
-  are left to Itoro, as unit disagreements.
+  are left to Itoro, as unit disagreements. (Moot since the scorer fix below:
+  unit text is compared up to typography, and the labels keep Reader A's
+  spelling.)
+
+## Scorer fix before the test run
+
+Decided by Itoro on 2026-11-07, before any system has run on a test
+report. Eval code only (`src/pvt_agent/eval/score.py`); the agent,
+validation, prompts, `label_conventions.py` and `CONVENTIONS.md` are
+unchanged, and `check_frozen` still passes. The scorer is shared, so the
+change applies to the agent and both baselines alike.
+
+1. **Unit text is compared up to typography.** `score_unit_text` folds
+   Unicode compatibility forms (superscript digits to plain digits, the
+   superscript minus to "-", "℉" to "°F") on top of the old normalisation
+   (case, whitespace and every dot, so trailing periods too). `Sm³/Sm³`
+   and `Sm3/Sm3` now count as the same unit; `m3/m3` and `Sm3/Sm3` still
+   don't. The old normaliser, `labeling.normalize_unit_text`, is left as
+   it was, because the frozen label conventions use it.
+2. **Restatements are ignored, not extras.** A predicted value left
+   unmatched after pairing, which could match an already-matched gold
+   value (same property, test type and pressure) and has the same value
+   after unit conversion, is a second printing of one labeled value: a
+   saturation pressure in barg and psig, or a gas gravity repeated on the
+   separator page. It goes into `Score.ignored` and `Counts.ignored`, and
+   it is not counted as predicted, so it costs no precision. A
+   restatement with a different value is still an extra. Why: the labels
+   record such a value once (metric/field duplicates on 34/10-1 are
+   labeled once, in the units printed first; repeats elsewhere are
+   `also_on_pages`), so a system that transcribes both printings was
+   being penalised for reading the page correctly.
+
+Tests: `tests/test_score.py` (typography, a restatement in other units
+ignored, a restatement with another value still extra).
+
+Effect on the latest dev run of each system (rescored from the saved
+`record.json`; value accuracy, unit accuracy and recall are unchanged
+on every dev run, because no dev report prints superscript units):
+
+| Run | Report | Precision before | after | Ignored |
+|---|---|---|---|---|
+| agent-20261107-172009-512d | 34/10-7 | 0.921 | 0.921 | 0 |
+| agent-20261107-173533-f07a | 6407/9-1 | 0.968 | 0.987 | 3 |
+| rag-20261107-163830-7267 | 34/10-7 | 0.922 | 0.930 | 1 |
+| rag-20261107-164524-c26d | 6407/9-1 | 0.957 | 0.969 | 2 |
+| direct-20261107-165307-77c1 | 34/10-7 | 0.273 | 0.273 | 0 |
+| direct-20261107-171015-ae3f | 6407/9-1 | 0.625 | 0.714 | 1 |
+
+The `score.json` files of earlier runs keep the old numbers; the
+precision figures quoted in earlier sections of this file are under the
+old rule.

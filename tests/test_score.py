@@ -91,3 +91,36 @@ def test_page_counts_if_in_also_on_pages(gold) -> None:
 def test_different_reports_refused(gold) -> None:
     with pytest.raises(ValueError):
         score(gold.model_copy(update={"report_id": "other"}), gold)
+
+
+def test_unit_typography_ignored(gold) -> None:
+    # Superscripts, case, spaces and a trailing period are typography, not units.
+    i = idx(gold, P.SOLUTION_GOR, TT.DL, 1000)
+    g = changed(gold, i, unit_as_printed="Sm³/Sm³")
+    for printed in ("Sm3/Sm3", "sm3/sm3.", "Sm 3 / Sm 3"):
+        pr = next(p for p in score(changed(g, i, unit_as_printed=printed), g).pairs if p.gold == i)
+        assert pr.unit_ok, printed
+    pr = next(p for p in score(changed(g, i, unit_as_printed="m3/m3"), g).pairs if p.gold == i)
+    assert not pr.unit_ok  # a different unit still counts
+
+
+def test_restatement_in_other_units_is_ignored(gold) -> None:
+    # The bubble point printed again in barg is the same value, not an extra.
+    i = idx(gold, P.BUBBLE_POINT_PRESSURE, TT.CCE)
+    pred = gold.model_copy(deep=True)
+    pred.values.append(pred.values[i].model_copy(update={"value": 172.37,
+                                                         "unit_as_printed": "barg"}))
+    s = score(pred, gold)
+    assert s.ignored == [len(gold.values)] and s.extra == []
+    assert s.overall.precision == 1 and s.overall.ignored == 1
+    assert s.overall.pred == len(gold.values)
+
+
+def test_restatement_with_another_value_is_still_extra(gold) -> None:
+    i = idx(gold, P.BUBBLE_POINT_PRESSURE, TT.CCE)
+    pred = gold.model_copy(deep=True)
+    pred.values.append(pred.values[i].model_copy(update={"value": 180.0,
+                                                         "unit_as_printed": "barg"}))
+    s = score(pred, gold)
+    assert s.ignored == [] and s.extra == [len(gold.values)]
+    assert s.overall.precision < 1
