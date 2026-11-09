@@ -183,12 +183,15 @@ def per_property(runs: list[CleanRun]) -> tuple[str, dict[str, dict[str, Counts]
         for prop, c in r.by_property.items():
             add(pooled[prop][r.system], c)
     systems = [s for s in SYSTEMS if any(r.system == s for r in runs)]
-    head = ["property", "gold values per run"] + [f"{SYSTEM_NAMES[s]} recall" for s in systems] + \
+    head = ["property", "labeled values"] + [f"{SYSTEM_NAMES[s]} recall" for s in systems] + \
            [f"{SYSTEM_NAMES[s]} correct recall" for s in systems]
     rows = []
-    n_runs = {s: sum(r.system == s for r in runs) for s in systems}
+    # runs per report, to turn pooled gold counts back into the test set's count
+    reps = {s: sum(r.system == s for r in runs) / max(len({r.report_id for r in runs
+                                                           if r.system == s}), 1)
+            for s in systems}
     for prop in sorted(pooled, key=lambda p: -max(c.gold for c in pooled[p].values())):
-        g = max(pooled[prop][s].gold / max(n_runs[s], 1) for s in systems)
+        g = max(pooled[prop][s].gold / max(reps[s], 1) for s in systems)
         if g == 0:
             continue  # only extras, no labeled values
         rows.append([prop, f"{g:.0f}"] + [pct(pooled[prop][s].completeness) for s in systems]
@@ -353,14 +356,33 @@ Protocol `{protocol}`, fixed by Itoro on 2026-11-07 before any system ran
 on a test report. All runs are in final mode: the extractor is
 `{extractor}` for every system, with no fallback model (a call that stays
 rate-limited is a failed extraction). The agent is the frozen
-`agent-freeze-v2`; its tool loop runs on `{agent_model}`. Commit(s) of the
-runs: {commits}. Runs listed in `manifest.jsonl`; their records, summaries
+`agent-freeze-v2`, with one documented crash fix (`agent-freeze-v2-fix1`,
+below); its tool loop runs on `{agent_model}`. Commits of the runs:
+{commits} (each run's summary names its own). Runs listed in `manifest.jsonl`; their records, summaries
 and error-injection files are in `runs/<job key>/`. Everything here is
 rebuilt by `python scripts/final_report.py`.
 
 The test set is the 8 reports in `data/splits.json` (split "test"),
 {n_gold} labeled values in all, double-read and adjudicated by Itoro
 (`data/labels/`, `data/labels/LABEL_DECISIONS_TEST.md`).
+
+## Run history
+
+- **Daily quota.** The free extractor allows about 1,000 calls a day.
+  It ran out during the injection phase on 2026-11-08: two agent runs on
+  34/10-1 lost 5 and 8 extractor calls to HTTP 429. A lost call measures
+  the quota, not the system, so a run that lost any call is not counted
+  and was run again after the reset (`scripts/final_eval.py`, "Rate
+  limits"). No clean run lost a call.
+- **Crash fix.** Three rules-only injection jobs on the RAG records of
+  34/10-3 crashed in R7: a corrupted value made a correlation input
+  negative, which gave a complex number. One agent run
+  (`inject/agent_norecovery/34_10_3/s7`) got the same error from one
+  `run_checks` call. The fix (`docs/findings.md`, "Bug fixes after the
+  freeze") leaves such estimates out and gives identical results on every
+  input that didn't crash. All four affected runs were run again at the
+  fix; the agent run's first attempt is marked invalid in the manifest.
+  No other run hit the error.
 
 ## How a value is scored
 
@@ -408,8 +430,8 @@ nothing usable.
 {overall}
 
 **Per-property recall** (`per_property_recall.md`). Recall and correct
-recall per property, all runs of a system pooled. *Gold values per run*
-is how many labeled values of that property the test set has.
+recall per property, all runs of a system pooled. *Labeled values* is
+how many labeled values of that property the 8 test reports have.
 
 {per_property}
 
