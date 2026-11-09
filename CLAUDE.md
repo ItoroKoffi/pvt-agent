@@ -112,6 +112,8 @@ scripts/                  command-line data pipeline (see data/README.md)
   final_eval.py           the final test-set evaluation (resumable; results/final/)
   r11_dev_rate.py         how often R11 fires on the dev labels (false-alarm rate)
   r12_dev_rate.py         the same for R12 (table consistency)
+analysis/                 post-hoc error analysis of the final evaluation (read-only; reads runs/,
+                          writes analysis/out/; see docs/error_analysis.md)
 tests/                    pytest; data-dependent tests skip if data/ocr is missing
 data/
   splits.json             dev/test split (in git)
