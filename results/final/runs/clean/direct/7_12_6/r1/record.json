@@ -1,0 +1,2931 @@
+{
+  "schema_version": "1.0",
+  "report_id": "281_7_12_6_Reservoir_fluid_study_DST_NO_1",
+  "wellbore": "7/12-6",
+  "document_name": "281_7_12_6_Reservoir_fluid_study_DST_NO_1",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "baseline direct (OCR text only) (nvidia/nemotron-3.5-super-vl:free)",
+  "created_at": "2026-11-08T07:33:46.543073Z",
+  "notes": "run direct-20261108-011606-6623",
+  "values": [
+    {
+      "property": "bubble_point_pressure",
+      "value": 978.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "room temperature bubble point, cylinder 9214-322",
+      "sample_id": "9214-322",
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 2,
+        "table_label": null,
+        "raw_snippet": "Prior to analysis the room temperature bubble point pressures of the three samples were determined as 978 psig 970 psig and 980 psig for cylinders 9214-322, 9214- 181 and 9214-169.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 970.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "room temperature bubble point, cylinder 9214-181",
+      "sample_id": "9214-181",
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 2,
+        "table_label": null,
+        "raw_snippet": "Prior to analysis the room temperature bubble point pressures of the three samples were determined as 978 psig 970 psig and 980 psig for cylinders 9214-322, 9214- 181 and 9214-169.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 980.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "room temperature bubble point, cylinder 9214-169",
+      "sample_id": "9214-169",
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 2,
+        "table_label": null,
+        "raw_snippet": "Prior to analysis the room temperature bubble point pressures of the three samples were determined as 978 psig 970 psig and 980 psig for cylinders 9214-322, 9214- 181 and 9214-169.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 978.0,
+      "unit_as_printed": "psig",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "CCE saturation pressure at 60°F",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 2,
+        "table_label": null,
+        "raw_snippet": "A portion of reservoir fluid was placed in a high pressure visual cell and pressure-volume relations performed at the requested temperatures of 60°F, 180°F and 300°F. During these tests bubble point pressures of 978 psig, 1316 psig and 1602 psig respectively were observed.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 1316.0,
+      "unit_as_printed": "psig",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 180.0,
+        "unit": "°F"
+      },
+      "basis": "CCE saturation pressure at 180°F",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 2,
+        "table_label": null,
+        "raw_snippet": "A portion of reservoir fluid was placed in a high pressure visual cell and pressure-volume relations performed at the requested temperatures of 60°F, 180°F and 300°F. During these tests bubble point pressures of 978 psig, 1316 psig and 1602 psig respectively were observed.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 1602.0,
+      "unit_as_printed": "psig",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": "CCE saturation pressure at 300°F",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 2,
+        "table_label": null,
+        "raw_snippet": "A portion of reservoir fluid was placed in a high pressure visual cell and pressure-volume relations performed at the requested temperatures of 60°F, 180°F and 300°F. During these tests bubble point pressures of 978 psig, 1316 psig and 1602 psig respectively were observed.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.236,
+      "unit_as_printed": "centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "at saturation pressure",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 2,
+        "table_label": null,
+        "raw_snippet": "The viscosity of the reservoir fluid was determined over the full range of press-~ures in a rolling ball viscosimeter. The viscosity ranged from a minimum of 0.236 centipoise at saturation pressure to a maximum of 1.095 centipoise at atmospheric pressure.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.095,
+      "unit_as_printed": "centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "at atmospheric pressure",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 2,
+        "table_label": null,
+        "raw_snippet": "The viscosity of the reservoir fluid was determined over the full range of press-~ures in a rolling ball viscosimeter. The viscosity ranged from a minimum of 0.236 centipoise at saturation pressure to a maximum of 1.095 centipoise at atmospheric pressure.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 300.0,
+      "unit_as_printed": "°F",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 4,
+        "table_label": null,
+        "raw_snippet": "Reservoir Temperature 300 °F. @ M.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_pressure",
+      "value": 5611.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "Last Reservoir Pressure @ 3523 M, 10th July 1980",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 4,
+        "table_label": null,
+        "raw_snippet": "Last Reservoir Pressure 5611 PSIG @ 3523 M. Date 10th July , 1980",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 189.0,
+      "unit_as_printed": "SCF/Bb1",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "well production / sampling conditions",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 4,
+        "table_label": null,
+        "raw_snippet": "Gas-Oil Ratio 189 SCF/Bb1",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 978.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 6,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "1. Saturation pressure (bubble-point pressure) 978 PSIG @ 60 °F, V@ 60 °F.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9584,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 8000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "8000 0.9584",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.963,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 7000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "7000 0.9630",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.968,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 6000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "6000 0.9680",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9734,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 5000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "5000 0.9734",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9791,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 4000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "4000 0.9791",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9854,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "3000 0.9854",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9921,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 2000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "2000 0.9921",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9974,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1300.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "1300 0.9974",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9982,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1200.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "1200 0.9982",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.999,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1100.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "1100 0.9990",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.999,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "1000 0.9990",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 978.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "978 Saturation Pressure 1.0000",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0052,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 964.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "964 1.0052 2.771",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0114,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 948.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "948 1.0114 2.745",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0229,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 920.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "920 1.0229 2.709",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0459,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 870.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "870 1.0459 2.660",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0802,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 808.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "808 1.0802 2.576",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.1164,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 754.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "754 1.1164 2.502",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.1593,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "700 1.1593 2.440",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.207,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 651.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "651 1.2070 2.372",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.2678,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 599.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "599 1.2678 2.305",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.3451,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 544.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "544 1.3451 2.250",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.463,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 481.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "481 1.4630 2.164",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.5889,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 431.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "431 1.5889 2.083",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.7832,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 373.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "373 1.7832 1.991",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.987,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 328.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "328 1.9870 1.920",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.4349,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 260.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "260 2.4349 1.820",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.0664,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 202.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "202 2.0664 1.731",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 4.2259,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 144.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "V/Vsat",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 7,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 60°F.",
+        "raw_snippet": "144 4.2259 1.626",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 1316.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 180.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 8,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "1. Saturation pressure (bubble-point pressure) 1316 PSIG @ 180 °F. V@ 180 °F.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9422,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 8000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "8000 0.9422",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9487,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 7000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "7000 0.9487",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9557,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 6000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "6000 0.9557",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9635,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 5000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "5000 0.9635",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9721,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 4000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "4000 0.9721",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9816,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "3000 0.9816",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9923,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 2000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "2000 0.9923",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9958,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1700.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "1700 0.9958",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.997,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1600.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "1600 0.9970",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9983,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1500.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "1500 0.9983",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9996,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1400.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "1400 0.9996",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1316.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "1316 Saturation Pressure 1.0000",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0062,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1296.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "1296 1.0062",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.018,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1260.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "1260 1.0180",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0358,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1211.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "1211 1.0358",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0651,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1140.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "1140 1.0651",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.1055,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1058.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "1058 1.1055",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.1647,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 961.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "961 1.1647",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.2339,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 873.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "873 1.2339",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.3131,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 792.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "792 1.3131",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.4373,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 698.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "698 1.4373",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.5593,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 627.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "627 1.5593",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.7093,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 559.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "559 1.7093",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.9075,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 495.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "495 1.9075",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.3039,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 398.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "398 2.3039",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.8992,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 314.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "314 2.8992",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 3.8926,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 235.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "235 3.8926",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 1316.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": null,
+      "basis": "saturation pressure from CCE relative-volume table (V/Vsat = 1.0000)",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 9,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 180°F.",
+        "raw_snippet": "1316 Saturation Pressure 1.0000",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 1602.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": "bubble-point pressure (saturation pressure)",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 10,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "1. Saturation pressure (bubble-point pressure) 1602 PSIG @ 300 °F.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 9.86,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 8000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "from 8000 PSIG to 6000 PSIG; x 10-6",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 10,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From 8000 PSIG to 6000 PSIG = 9.86 x 10-6",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 12.48,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 6000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "from 6000 PSIG to 4000 PSIG; x 10-6",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 10,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From 6000 PSIG to 4000 PSIG = 12.48 x 10-6",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 17.21,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 4000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "from 4000 PSIG to 1602 PSIG; x 10-6",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 10,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From 4000 PSIG to 1602 PSIG = 17.21 x 10-6",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9164,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 8000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "8000 0.9164",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9251,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 7000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "7000 0.9251",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9348,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 6000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "6000 0.9348",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9459,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 5000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "5000 0.9459",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9587,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 4000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "4000 0.9587",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9734,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "3000 0.9734",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9914,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 2000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "2000 0.9914",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9935,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1900.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "1900 0.9935",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9957,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1800.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "1800 0.9957",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9979,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1700.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "1700 0.9979",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1602.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "1602 Saturation Pressure 1.0000",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0029,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1592.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "1592 1.0029",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0139,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1556.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "1556 1.0139",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0313,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1503.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "1503 1.0313",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0572,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1433.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "1433 1.0572",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0948,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1345.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "1345 1.0948",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.1491,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1240.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "1240 1.1491",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.2058,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1150.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "1150 1.2058",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.2794,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1055.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "1055 1.2794",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.3897,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 943.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "943 1.3897",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.537,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 831.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "831 1.5370",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.7211,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 728.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "728 1.7211",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.0922,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 588.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "588 2.0922",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.6451,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 466.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "466 2.6451",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 3.5697,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 350.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "350 3.5697",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 1602.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": null,
+      "basis": "saturation pressure from CCE relative-volume table (V/Vsat = 1.0000)",
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 11,
+        "table_label": "PRESSURE-VOLUME RELATIONS AT 300°F.",
+        "raw_snippet": "1602 Saturation Pressure 1.0000",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.487,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 8000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "8000 0.487",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.448,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 7000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "7000 0.448",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.411,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 6000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "6000 0.411",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.372,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 5000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "5000 0.372",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.332,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 4000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "4000 0.332",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.292,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 3000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "3000 0.292",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.252,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 2000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "2000 0.252",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.24,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1700.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "1700 0.240",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.236,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1602.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "1602 Saturation Pressure 0.236",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.258,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "1500 0.258 0.0169 15.27",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.293,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1300.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "1300 0.293 0.0162 18.09",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.336,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1100.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "1100 0.336 0.0156 21.54",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.381,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "900 0.381 0.0150 25.40",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.438,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "700 0.438 0.0144 30.42",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.5,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "500 0.500 0.0136 36.76",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.575,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "300 0.575 0.0126 45.63",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.618,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 200.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "200 0.618 0.0119 51.93",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.639,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 132.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "132 0.639 0.0112 57.05",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.697,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 93.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "93 0.697 0.0106 65.75",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.095,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 300.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+        "page": 15,
+        "table_label": "VISCOSITY DATA AT 300°F.",
+        "raw_snippet": "0 1.095",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    }
+  ]
+}

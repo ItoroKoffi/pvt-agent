@@ -1,0 +1,75 @@
+{
+  "run_id": "perturb-agent-20261108-081818",
+  "report_id": "289_2_11_6_S_PVT_study_DST1_3875-3900m",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.031305,
+  "agent_cost_usd": 0.031305,
+  "extractor_cost_usd": 0.0,
+  "values": 127,
+  "record_changes": 232,
+  "tool_counts": {
+    "page_index": 2,
+    "read_page_text": 23,
+    "extract_from_page": 21,
+    "add_values": 9,
+    "list_values": 4,
+    "skip_page": 8,
+    "run_checks": 4,
+    "update_value": 110,
+    "convert_units": 11,
+    "remove_value": 1,
+    "submit": 1
+  },
+  "rereads": {
+    "5": 1
+  },
+  "pages_extracted": [
+    4,
+    5,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    30
+  ],
+  "pages_skipped": {
+    "16": "plot page: differential vaporization curves (Bo vs P), only restates Pb=3430 psig already captured",
+    "17": "plot page: DL solution GOR vs pressure, no table values",
+    "18": "plot page: DL gas volume factor vs pressure, no table values",
+    "19": "plot page: DL reservoir oil density vs pressure, no table values",
+    "20": "molecular composition of liberated gases (not a target property)",
+    "22": "plot page: liberated gas viscosity vs pressure (data from Table 9 p.21)",
+    "23": "plot page: liberated gas gravity vs pressure (data from Table 9 p.21)",
+    "30": "nomenclature/definitions page, no measured values"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 66103,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

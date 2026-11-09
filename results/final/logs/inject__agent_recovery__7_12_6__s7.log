@@ -1,0 +1,17 @@
+/Users/itorokoffi/Desktop/CSC_Project/src/pvt_agent/agent/tools.py:298: UserWarning: nvidia/nemotron-3.5-super-vl:free: hit max_tokens=40000 before writing an answer (40000 reasoning tokens); raise max_tokens.
+  result = self.chat_fn([llm.image_message(png, prompt)], model=None,
+OpenRouter balance: $17.40 left of $25.00 ($7.60 used)
+  free-model requests left today: 916
+OpenRouter balance: $17.34 left of $25.00 ($7.66 used)
+  free-model requests left today: 872
+{"report_id": "281_7_12_6_Reservoir_fluid_study_DST_NO_1", "seed": 7, "share": 0.1, "system": "agent", "status": "submitted", "steps": 39, "cost_usd": 0.027124, "values_offered": 144, "corrupted": 12, "realised_share": 0.083}
+corrupted 12 of 144 values offered: realised share 8.3% (nominal 10%, seed 7)
+type                     n added  det  det% score  rec  rec%
+------------------------------------------------------------
+decimal_shift            6     6    4    67     6    1    17
+digit_swap               1     1    1   100     1    0     0
+gauge_absolute_mixup     5     5    5   100     5    0     0
+ALL                     12    12   10    83    12    1     8
+clean values named by a check: 29 of 127
+false fixes: 0 of 117 correct values (0 of them changed by the agent)
+-> /Users/itorokoffi/Desktop/CSC_Project/runs/perturb-agent-20261108-191953/perturb.json

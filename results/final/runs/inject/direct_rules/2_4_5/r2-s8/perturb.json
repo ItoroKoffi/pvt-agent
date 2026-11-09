@@ -1,0 +1,22 @@
+{
+  "settings": {
+    "report_id": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4",
+    "seed": 8,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-033900-48a9",
+    "cost_usd": 0.0,
+    "values_offered": 10,
+    "corrupted": 0,
+    "realised_share": 0.0,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/direct_rules/2_4_5/r2-s8"
+  },
+  "metrics": {
+    "by_type": {},
+    "clean_values_added": 10,
+    "clean_values_named_by_checks": 5
+  },
+  "corruptions": []
+}

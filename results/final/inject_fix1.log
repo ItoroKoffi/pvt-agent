@@ -1,0 +1,19 @@
+inject: 120 jobs, 116 already done, 4 to run
+OK       3145_15_9_19_A_COMPLETION_REPORT.json (15 values)
+OK       289_2_11_6_S_PVT_study_DST1_3875-3900m.json (137 values)
+OK       97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.json (140 values)
+OK       177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.json (135 values)
+OK       424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.json (148 values)
+OK       426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.json (145 values)
+OK       281_7_12_6_Reservoir_fluid_study_DST_NO_1.json (222 values)
+OK       28_04_7_8_3_Reservoir_Fluid_Study_DST1.json (124 values)
+commit a96b59004022da3e20282179fb38ee43c469f169, protocol final-2026-11-07, workers 2
+start   inject/agent_norecovery/34_10_3/s7
+start   inject/rag_rules/34_10_3/r1-s7
+done    inject/rag_rules/34_10_3/r1-s7 -> perturb-rag-20261108-002736-67fe-20261108-203429
+start   inject/rag_rules/34_10_3/r2-s7
+done    inject/rag_rules/34_10_3/r2-s7 -> perturb-rag-20261108-030937-4dbd-20261108-203434
+start   inject/rag_rules/34_10_3/r3-s7
+done    inject/rag_rules/34_10_3/r3-s7 -> perturb-rag-20261108-061227-1725-20261108-203439
+done    inject/agent_norecovery/34_10_3/s7 -> perturb-norecovery-20261108-203428
+finished: 120 of 120 jobs have a summary; 0 failed or not started

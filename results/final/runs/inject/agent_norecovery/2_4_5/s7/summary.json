@@ -1,0 +1,57 @@
+{
+  "run_id": "perturb-norecovery-20261108-100215",
+  "report_id": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.034133,
+  "agent_cost_usd": 0.034133,
+  "extractor_cost_usd": 0.0,
+  "values": 121,
+  "record_changes": 158,
+  "tool_counts": {
+    "page_index": 3,
+    "read_page_text": 34,
+    "extract_from_page": 14,
+    "add_values": 8,
+    "list_values": 6,
+    "skip_page": 1,
+    "run_checks": 3,
+    "convert_units": 6,
+    "update_value": 69,
+    "submit": 1
+  },
+  "rereads": {},
+  "pages_extracted": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "pages_skipped": {
+    "13": "viscosity-vs-pressure chart (plot axes only), no tabulated target values"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 95546,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

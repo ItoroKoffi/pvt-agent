@@ -1,0 +1,86 @@
+{
+  "run_id": "perturb-agent-20261108-081417",
+  "report_id": "289_2_11_6_S_PVT_study_DST1_3875-3900m",
+  "status": "step_budget",
+  "submitted": false,
+  "hit_step_budget": true,
+  "forced_submit": true,
+  "forced_submit_result": {
+    "error": "these errors need an 'unresolved: <why>' flag on one of their values (update_value flags) or a fix",
+    "errors": [
+      "R1 on ['v84']: value: unit 'bbl/Std bbl' not recognised, expected a fvf unit (oil_fvf 1.077 bbl/Std bbl (DL at 0 psig, p.15))",
+      "R1 on ['v85']: value: unit 'Std cu ft/Std bbl' not recognised, expected a gor unit (solution_gor 0 Std cu ft/Std bbl (DL at 0 psig, p.1",
+      "R6 on ['v60']: largest DL Bo (1.616) is at 3468 psia, not at Pb (3445 psia)"
+    ]
+  },
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.044238,
+  "agent_cost_usd": 0.044238,
+  "extractor_cost_usd": 0.0,
+  "values": 132,
+  "record_changes": 252,
+  "tool_counts": {
+    "page_index": 3,
+    "read_page_text": 27,
+    "extract_from_page": 39,
+    "add_values": 9,
+    "list_values": 15,
+    "skip_page": 4,
+    "run_checks": 4,
+    "convert_units": 4,
+    "update_value": 120
+  },
+  "rereads": {
+    "4": 5,
+    "9": 1,
+    "12": 1,
+    "13": 2,
+    "14": 2,
+    "15": 2,
+    "16": 1,
+    "17": 1,
+    "18": 1,
+    "27": 1
+  },
+  "pages_extracted": [
+    4,
+    5,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    25,
+    26,
+    27,
+    30
+  ],
+  "pages_skipped": {
+    "20": "Table 8 molecular composition of liberated gases (mole percent) - not a target property; gas gravity row duplicated in Table 9 p.21",
+    "22": "plot of liberated gas viscosity vs pressure (differential vaporization) - no tabulated target values",
+    "23": "plot of liberated gas gravity vs pressure - no tabulated target values",
+    "30": "Flopetrol definitions/derivations sheet (symbols, V/Vb, cP, cT formulas) - no tabulated PVT values"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 71883,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

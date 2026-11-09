@@ -1,0 +1,65 @@
+{
+  "run_id": "agent-20261108-023018-6cfb",
+  "report_id": "28_04_7_8_3_Reservoir_Fluid_Study_DST1",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 39,
+  "max_steps": 40,
+  "cost_usd": 0.023578,
+  "agent_cost_usd": 0.023578,
+  "extractor_cost_usd": 0.0,
+  "values": 129,
+  "record_changes": 138,
+  "tool_counts": {
+    "page_index": 2,
+    "read_page_text": 18,
+    "extract_from_page": 14,
+    "search_report": 3,
+    "add_values": 6,
+    "list_values": 12,
+    "run_checks": 5,
+    "update_value": 7,
+    "remove_value": 1,
+    "skip_page": 4,
+    "submit": 1
+  },
+  "rereads": {
+    "4": 2,
+    "5": 2,
+    "6": 1,
+    "7": 1,
+    "8": 1
+  },
+  "pages_extracted": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "pages_skipped": {
+    "2": "Cover letter / laboratory notes page; its numbers (310 F, 1274 psig, 175 scf/bbl) are narrative repeats of the tabulated values on pp.4-8",
+    "10": "Graph plot of DL solution gas-oil ratio vs pressure; data tabulated on p.8",
+    "11": "Graph plot of relative oil volume vs pressure; data tabulated on p.8",
+    "12": "Graph plot of viscosity vs pressure; data tabulated on p.9"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 73372,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/7_8_3/r2"
+}

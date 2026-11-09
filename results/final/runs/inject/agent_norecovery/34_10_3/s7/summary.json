@@ -1,0 +1,65 @@
+{
+  "run_id": "perturb-norecovery-20261108-203428",
+  "report_id": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.027976,
+  "agent_cost_usd": 0.027976,
+  "extractor_cost_usd": 0.0,
+  "values": 128,
+  "record_changes": 130,
+  "tool_counts": {
+    "page_index": 2,
+    "extract_from_page": 17,
+    "read_page_text": 17,
+    "add_values": 9,
+    "list_values": 18,
+    "search_report": 6,
+    "skip_page": 6,
+    "run_checks": 4,
+    "update_value": 3,
+    "submit": 1
+  },
+  "rereads": {},
+  "pages_extracted": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    17,
+    19,
+    21,
+    22
+  ],
+  "pages_skipped": {
+    "12": "Separator stream composition (mole fractions), not a target property table",
+    "14": "Figure 2 plot of Rs and relative oil volume vs pressure, no tabulated values",
+    "17": "Cover letter from Statoil requesting analyses; no measured PVT table values",
+    "19": "Letter on chromatographic analysis of stock tank streams; weight percentages, not target PVT values",
+    "21": "Cover letter transmitting corrected Table 9; no data",
+    "22": "Corrected Table 9 composition of separator streams (mole fractions); not a target property"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 79054,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

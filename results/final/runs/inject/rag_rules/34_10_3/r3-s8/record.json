@@ -1,0 +1,3385 @@
+{
+  "schema_version": "1.0",
+  "report_id": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE",
+  "wellbore": "34/10-3",
+  "document_name": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "baseline rag (nvidia/nemotron-3.5-super-vl:free)",
+  "created_at": "2026-11-08T12:29:14.890018Z",
+  "notes": "run rag-20261108-061227-1725",
+  "values": [
+    {
+      "property": "bubble_point_pressure",
+      "value": 218.3,
+      "unit_as_printed": "bar",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 346.45,
+        "unit": "K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 3,
+        "table_label": null,
+        "raw_snippet": "bubble point pressure of 218.3 bar at 346.450K",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 190.3,
+      "unit_as_printed": "bar",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 290.55,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 3,
+        "table_label": null,
+        "raw_snippet": "190.3 bar at 290.55°K",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 81.6,
+      "unit_as_printed": "standard cubic meter of vapor per cubic meter of stock tank oil",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "per cubic meter of stock tank oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 3,
+        "table_label": null,
+        "raw_snippet": "A one-stage test separation resulted in a total GOR of 81.6 standard cubic meter of vapor per cubic meter of stock tank oil.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.23,
+      "unit_as_printed": "cubic meter of fluid at saturation pressure per cubic meter of stock tank oil",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "per cubic meter of stock tank oil at saturation pressure",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 3,
+        "table_label": null,
+        "raw_snippet": "The formation volume factor measured was 1.230 cubic meter of fluid at saturation pressure per cubic meter of stock tank oil.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.706,
+      "unit_as_printed": "mPa-s",
+      "test_type": "DL",
+      "pressure": {
+        "value": 400.0,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 3,
+        "table_label": null,
+        "raw_snippet": "decreased from a value of 1.706 mPa-s at 400 bar",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 281.3,
+      "unit_as_printed": "bar",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 4,
+        "table_label": "Table 1. Summary of Fluid Properties",
+        "raw_snippet": "1. Bubble point pressure 218.3 bar at 346.45°K",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 190.3,
+      "unit_as_printed": "bar",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 290.55,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 4,
+        "table_label": "Table 1. Summary of Fluid Properties",
+        "raw_snippet": "190.3 bar at 290.55°K",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7723,
+      "unit_as_printed": "gm/cc",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "bubble point oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 4,
+        "table_label": "Table 1. Summary of Fluid Properties",
+        "raw_snippet": "2. Density of bubble point oil 0.7723 gm/cc",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.317,
+      "unit_as_printed": "mPa-s",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "bubble point oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 4,
+        "table_label": "Table 1. Summary of Fluid Properties",
+        "raw_snippet": "3. Viscosity of bubble point oil 1.317 mPa-s",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 81.6,
+      "unit_as_printed": "m³/m³",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "1-stage flash",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 4,
+        "table_label": "Table 1. Summary of Fluid Properties",
+        "raw_snippet": "b. 1-stage flash 81.6 m³/m³",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.23,
+      "unit_as_printed": "m³/m³",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "bubble point oil, 1-stage flash",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 4,
+        "table_label": "Table 1. Summary of Fluid Properties",
+        "raw_snippet": "6. Formation volume factor of bubble point oil, I-stage flash 1.230 m³/m³",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.0000899,
+      "unit_as_printed": "bar⁻¹",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 400.0,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "varies almost linearly from 400 bar to 220 bar",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 4,
+        "table_label": "Table 1. Summary of Fluid Properties",
+        "raw_snippet": "7. Compressibility of undersaturated reservoir oil Varies almost linearly from 8.99·10⁻⁵ bar⁻¹ at 400 bar to 12.52·10⁻⁵ bar⁻¹ at 220 bar.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.0001252,
+      "unit_as_printed": "bar⁻¹",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 220.0,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "varies almost linearly from 400 bar to 220 bar",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 4,
+        "table_label": "Table 1. Summary of Fluid Properties",
+        "raw_snippet": "7. Compressibility of undersaturated reservoir oil Varies almost linearly from 8.99·10⁻⁵ bar⁻¹ at 400 bar to 12.52·10⁻⁵ bar⁻¹ at 220 bar.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 346.45,
+      "unit_as_printed": "°K",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 5,
+        "table_label": "Table 2. Reservoir and Sample Data",
+        "raw_snippet": "Reservoir temperature 346.45 °K at",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9853,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 348.7,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 8,
+        "table_label": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "348.7 0.9853",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9904,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 299.6,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 8,
+        "table_label": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "299.6 0.9904",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.996,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 250.6,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 8,
+        "table_label": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "250.6 0.9960",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9989,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 225.6,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 8,
+        "table_label": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "225.6 0.9989",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 218.3,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 8,
+        "table_label": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "218.3 1.0000",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 218.3,
+      "unit_as_printed": "bar",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 8,
+        "table_label": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "218.3 1.0000",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0094,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 210.4,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 8,
+        "table_label": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "210.4 1.0094 3.9754*)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0344,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 189.8,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 8,
+        "table_label": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "189.8 1.0344 4.3631",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0585,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 174.1,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 8,
+        "table_label": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "174.1 1.0585 4.3333",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.1114,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 150.6,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 8,
+        "table_label": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "150.6 1.1114 4.0332",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.1917,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 125.1,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 8,
+        "table_label": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "125.1 1.1971 3.7792",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.3335,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 100.5,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 8,
+        "table_label": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "100.5 1.3335 3.5113",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.5927,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 75.1,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 8,
+        "table_label": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "75.1 1.5927 3.2172",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.9231,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 57.4,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 8,
+        "table_label": "Table 5. Experimental Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "57.4 1.9231 3.0338",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9805,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 400.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "400 0.9805 0.8994-04",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9823,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 380.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "380 0.9823 0.9395-04",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.09842000000000001,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 360.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "360 0.9842 0.9794-04",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9862,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 340.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "340 0.9862 1.0191-04",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9882,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 320.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "320 0.9882 1.0585-04",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9094,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 300.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "300 0.9904 1.0976-04",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9916,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 280.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "280 0.9916 1.1365-04",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9949,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 260.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "260 0.9949 1.1751-04",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9972,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 240.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "240 0.9972 1.2135-04",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9997,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 220.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "220 0.9997 1.2515-04",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 218.3,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "218.3 1.0000 4.7348",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 218.3,
+      "unit_as_printed": "bar",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "218.3 1.0000 4.7348",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0201,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 200.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "200 1.0201 4.5430",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0491,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 180.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "180 1.0491 4.3333",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0884,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 160.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "160 1.0884 4.1236",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.1429,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 140.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "140 1.1429 3.9190",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.2211,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 120.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "120 1.2211 3.7042",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.3385,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 100.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 6,
+        "table_label": "Table 3. Smoothed Constant-Composition Pressure-Volume Data at 346.45°K",
+        "raw_snippet": "100 1.3385 3.4945",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 346.45,
+      "unit_as_printed": "°K",
+      "test_type": "DL",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 218.3,
+      "unit_as_printed": "bar",
+      "test_type": "DL",
+      "pressure": null,
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "NOTES: (1)",
+        "raw_snippet": "(1) Reservoir fluid bubble point pressure is 218.3 bar at 346.45°K.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 79.2,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 218.3,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of gas at 1.013 bar and 288.15°K per cubic meter of residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "218.3 - 79.2 1.2262 0.7723 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.2262,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 218.3,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of saturated reservoir oil per cubic meter residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "218.3 - 79.2 1.2262 0.7723 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7723,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 218.3,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "218.3 - 79.2 1.2262 0.7723 - -",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 72.0,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 198.6,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of gas at 1.013 bar and 288.15°K per cubic meter of residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "198.6 7.2 72.0 1.2101 0.7780 0.864 0.626",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.2101,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 198.6,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of saturated reservoir oil per cubic meter residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "198.6 7.2 72.0 1.2101 0.7780 0.864 0.626",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.778,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 198.6,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "198.6 7.2 72.0 1.2101 0.7780 0.864 0.626",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.864,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 198.6,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "198.6 7.2 72.0 1.2101 0.7780 0.864 0.626",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.626,
+      "unit_as_printed": "air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 198.6,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "198.6 7.2 72.0 1.2101 0.7780 0.864 0.626",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 65.5,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 179.7,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of gas at 1.013 bar and 288.15°K per cubic meter of residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "179.7 13.6 65.5 1.1956 0.7834 0.862 0.615",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.1956,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 179.7,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of saturated reservoir oil per cubic meter residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "179.7 13.6 65.5 1.1956 0.7834 0.862 0.615",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7834,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 179.7,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "179.7 13.6 65.5 1.1956 0.7834 0.862 0.615",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.862,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 179.7,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "179.7 13.6 65.5 1.1956 0.7834 0.862 0.615",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.615,
+      "unit_as_printed": "°K",
+      "test_type": "DL",
+      "pressure": {
+        "value": 179.7,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "179.7 13.6 65.5 1.1956 0.7834 0.862 0.615",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 59.1,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 159.4,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of gas at 1.013 bar and 288.15°K per cubic meter of residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "159.4 20.0 59.1 1.1814 0.7888 0.863 0.611",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.1814,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 159.4,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of saturated reservoir oil per cubic meter residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "159.4 20.0 59.1 1.1814 0.7888 0.863 0.611",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7888,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 159.4,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "159.4 20.0 59.1 1.1814 0.7888 0.863 0.611",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.863,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 159.4,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "159.4 20.0 59.1 1.1814 0.7888 0.863 0.611",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.611,
+      "unit_as_printed": "air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 159.4,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "159.4 20.0 59.1 1.1814 0.7888 0.863 0.611",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 52.4,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 140.3,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of gas at 1.013 bar and 288.15°K per cubic meter of residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "140.3 26.7 52.4 1.1670 0.7943 0.870 0.609",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.167,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 140.3,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of saturated reservoir oil per cubic meter residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "140.3 26.7 52.4 1.1670 0.7943 0.870 0.609",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7943,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 140.3,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "140.3 26.7 52.4 1.1670 0.7943 0.870 0.609",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.78,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 140.3,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "140.3 26.7 52.4 1.1670 0.7943 0.870 0.609",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.609,
+      "unit_as_printed": "air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 140.3,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "140.3 26.7 52.4 1.1670 0.7943 0.870 0.609",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 460.0,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 120.7,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of gas at 1.013 bar and 288.15°K per cubic meter of residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "120.7 33.1 46.0 1.1516 0.8007 0.882 0.610",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.1516,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 120.7,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of saturated reservoir oil per cubic meter residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "120.7 33.1 46.0 1.1516 0.8007 0.882 0.610",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.8007,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 120.7,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "120.7 33.1 46.0 1.1516 0.8007 0.882 0.610",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.882,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 120.7,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "120.7 33.1 46.0 1.1516 0.8007 0.882 0.610",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.61,
+      "unit_as_printed": "air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 120.7,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "120.7 33.1 46.0 1.1516 0.8007 0.882 0.610",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 37.3,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 97.1,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of gas at 1.013 bar and 288.15°K per cubic meter of residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "97.1 41.9 37.3 1.1327 0.8083 0.892 0.613",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.1327,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 97.1,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of saturated reservoir oil per cubic meter residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "97.1 41.9 37.3 1.1327 0.8083 0.892 0.613",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.8083,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 97.1,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "97.1 41.9 37.3 1.1327 0.8083 0.892 0.613",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.892,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 97.1,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "97.1 41.9 37.3 1.1327 0.8083 0.892 0.613",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.613,
+      "unit_as_printed": "air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 97.1,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "97.1 41.9 37.3 1.1327 0.8083 0.892 0.613",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 28.9,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 73.6,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of gas at 1.013 bar and 288.15°K per cubic meter of residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "73.6 50.3 28.9 1.1144 0.8153 0.912 0.620",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.1144,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 73.6,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of saturated reservoir oil per cubic meter residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "73.6 50.3 28.9 1.1144 0.8153 0.912 0.620",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.8153,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 73.6,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "73.6 50.3 28.9 1.1144 0.8153 0.912 0.620",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.912,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 73.6,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "73.6 50.3 28.9 1.1144 0.8153 0.912 0.620",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.62,
+      "unit_as_printed": "air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 73.6,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "73.6 50.3 28.9 1.1144 0.8153 0.912 0.620",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 19.9,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 50.0,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of gas at 1.013 bar and 288.15°K per cubic meter of residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "50.0 59.3 19.9 1.0962 0.8231 0.943 0.632",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.0962,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 50.0,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of saturated reservoir oil per cubic meter residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "50.0 59.3 19.9 1.0962 0.8231 0.943 0.632",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.8231,
+      "unit_as_printed": "°K",
+      "test_type": "DL",
+      "pressure": {
+        "value": 50.0,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "50.0 59.3 19.9 1.0962 0.8231 0.943 0.632",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.943,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 50.0,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "50.0 59.3 19.9 1.0962 0.8231 0.943 0.632",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.623,
+      "unit_as_printed": "air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 50.0,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "50.0 59.3 19.9 1.0962 0.8231 0.943 0.632",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 10.9,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 26.5,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of gas at 1.013 bar and 288.15°K per cubic meter of residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "26.5 68.3 10.9 1.0771 0.8306 0.982 0.693",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.0771,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 26.5,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of saturated reservoir oil per cubic meter residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "26.5 68.3 10.9 1.0771 0.8306 0.982 0.693",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.8306,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 26.5,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "26.5 68.3 10.9 1.0771 0.8306 0.982 0.693",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.982,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 26.5,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "26.5 68.3 10.9 1.0771 0.8306 0.982 0.693",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.693,
+      "unit_as_printed": "air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 26.5,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "26.5 68.3 10.9 1.0771 0.8306 0.982 0.693",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.0512,
+      "unit_as_printed": "m3/m3",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1.0,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "cubic meter of saturated reservoir oil per cubic meter residual oil at 1.013 bar and 288.15°K",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "1.0 79.2 - 1.0512 0.8390 0.948 0.948",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.839,
+      "unit_as_printed": "bar",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1.0,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "1.0 79.2 - 1.0512 0.8390 0.948 0.948",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.948,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1.0,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "1.0 79.2 - 1.0512 0.8390 0.948 0.948",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.948,
+      "unit_as_printed": "air=1",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1.0,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 10,
+        "table_label": "Table 7. Experimental Differential Gas Liberation Data at 346.45°K",
+        "raw_snippet": "1.0 79.2 - 1.0512 0.8390 0.948 0.948",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.706,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 400.0,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 3,
+        "table_label": "INTRODUCTION",
+        "raw_snippet": "The viscosity of the liquid phase decreased from a value of 1.706 mPa·s at 400 bar",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 3.15,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "atmospheric pressure",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 3,
+        "table_label": "INTRODUCTION",
+        "raw_snippet": "increased to a maximum of 3.150 mPa·s at atmospheric pressure during differential depletion.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 81.6,
+      "unit_as_printed": "m³/m³",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1.013,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 288.15,
+        "unit": "°K"
+      },
+      "basis": "per cubic meter of stock tank oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 11,
+        "table_label": "Table 8. Separator Tests of Reservoir Fluid Sample",
+        "raw_snippet": "Separator gas/oil ratio, m³/m³ 81.6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 6.726,
+      "unit_as_printed": "air = 1",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1.013,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 288.15,
+        "unit": "°K"
+      },
+      "basis": "separator gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 11,
+        "table_label": "Table 8. Separator Tests of Reservoir Fluid Sample",
+        "raw_snippet": "Separator gas gravity, air = 1 0.6726",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 28.8,
+      "unit_as_printed": "°API",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1.013,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 288.15,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 11,
+        "table_label": "Table 8. Separator Tests of Reservoir Fluid Sample",
+        "raw_snippet": "Stocktank oil gravity, °API 28.8",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.32,
+      "unit_as_printed": "m³/m³",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1.013,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 288.15,
+        "unit": "°K"
+      },
+      "basis": "per cubic meter of stock tank oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 11,
+        "table_label": "Table 8. Separator Tests of Reservoir Fluid Sample",
+        "raw_snippet": "Bubble point formation volume factor, m³/m³ 1.230",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.1635,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 366.3,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 9,
+        "table_label": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+        "raw_snippet": "366.3 1.635",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.51,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 306.5,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 9,
+        "table_label": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+        "raw_snippet": "306.5 1.510",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.46,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 286.9,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 9,
+        "table_label": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+        "raw_snippet": "286.9 1.460",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.42,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 272.2,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 9,
+        "table_label": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+        "raw_snippet": "272.2 1.420",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.38,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 249.6,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 9,
+        "table_label": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+        "raw_snippet": "249.6 1.380",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.345,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 226.6,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 9,
+        "table_label": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+        "raw_snippet": "226.6 1.345",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.325,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 204.5,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 9,
+        "table_label": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+        "raw_snippet": "204.5 1.325",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.355,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 178.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 9,
+        "table_label": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+        "raw_snippet": "178.0 1.355",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.4,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 156.5,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 9,
+        "table_label": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+        "raw_snippet": "156.5 1.400",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.51,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 130.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 9,
+        "table_label": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+        "raw_snippet": "130.0 1.510",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 16.4,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 109.4,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 9,
+        "table_label": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+        "raw_snippet": "109.4 1.640",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.885,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 77.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 9,
+        "table_label": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+        "raw_snippet": "77.0 1.885",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.233,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 37.8,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 9,
+        "table_label": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+        "raw_snippet": "37.8 2.330",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 3.15,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 9,
+        "table_label": "Table 6. Experimental Liquid Phase Viscosity Data at 346.45°K",
+        "raw_snippet": "1.0 3.150",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.704,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 400.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "400 1.704",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.661,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 380.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "380 1.661",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.618,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 360.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "360 1.618",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.576,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 340.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "340 1.576",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.534,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 320.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "320 1.534",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.491,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 300.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "300 1.491",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.448,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 280.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "280 1.448",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.406,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 260.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "260 1.406",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.363,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 240.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "240 1.363",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.321,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 220.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "220 1.321",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.317,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 218.3,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "218.3 1.317",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.327,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 200.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "200 1.327",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.346,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 180.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "180 1.346",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.392,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 160.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "160 1.392",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.467,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 140.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "140 1.467",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.569,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 120.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "120 1.569",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.7,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 100.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "100 1.700",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.86,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 80.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "80 1.860",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 2.047,
+      "unit_as_printed": "mPa·s",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 60.0,
+        "unit": "bar"
+      },
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 7,
+        "table_label": "Table 4. Smoothed Liquid and Gas Viscosity Data at 346.45°K",
+        "raw_snippet": "60 2.047",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    }
+  ]
+}

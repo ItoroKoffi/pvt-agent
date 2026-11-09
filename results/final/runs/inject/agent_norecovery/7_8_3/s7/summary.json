@@ -1,0 +1,59 @@
+{
+  "run_id": "perturb-norecovery-20261108-200845",
+  "report_id": "28_04_7_8_3_Reservoir_Fluid_Study_DST1",
+  "status": "step_budget",
+  "submitted": false,
+  "hit_step_budget": true,
+  "forced_submit": true,
+  "forced_submit_result": {
+    "error": "these errors need an 'unresolved: <why>' flag on one of their values (update_value flags) or a fix",
+    "errors": [
+      "R3 on ['v80', 'v86']: DL oil_density should rise as pressure drops below Pb, but goes 0.7574 -> 0.6724 (oil_density 0.7574 gm/cc (DL at 141 PS"
+    ]
+  },
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.030678,
+  "agent_cost_usd": 0.030678,
+  "extractor_cost_usd": 0.0,
+  "values": 105,
+  "record_changes": 114,
+  "tool_counts": {
+    "page_index": 2,
+    "read_page_text": 21,
+    "extract_from_page": 12,
+    "add_values": 6,
+    "list_values": 10,
+    "update_value": 12,
+    "run_checks": 4,
+    "search_report": 7,
+    "skip_page": 4,
+    "submit": 1
+  },
+  "rereads": {},
+  "pages_extracted": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "pages_skipped": {
+    "2": "out of steps: narrative cover/letter page",
+    "10": "out of steps: DL plot (Rs vs pressure), data already in p.8 table",
+    "11": "out of steps: plot page, data already in p.7/p.8 tables",
+    "12": "out of steps: viscosity plot page, data already in p.9 table"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 79744,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

@@ -11,6 +11,8 @@ data/pages/
 
 # LLM call logs: pvt_agent.llm
 runs/
+# ...but the final evaluation's copies of each run's summary, score and record are kept
+!results/final/runs/
 
 # Python
 __pycache__/

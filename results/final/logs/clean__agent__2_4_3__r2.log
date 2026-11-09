@@ -1,0 +1,21 @@
+OpenRouter balance: $18.63 left of $25.00 ($6.37 used)
+  free-model requests left today: 722
+agent qwen/qwen3.8-flash, extractor nvidia/nemotron-3.5-super-vl:free
+submitted after 40 steps, $0.0317, 114 values -> /Users/itorokoffi/Desktop/CSC_Project/runs/agent-20261108-014348-7681
+property                   gold pred match value% unit% recall% prec% page%
+---------------------------------------------------------------------------
+bubble_point_pressure         2    2     1    100   100      50    50   100
+gas_gravity                  18   19    17    100    94      94    89   100
+gas_z_factor                 11   12    11    100   100     100    92   100
+oil_compressibility           3    0     0      -     -       0     -     -
+oil_density                  15   14    14    100     0      93   100   100
+oil_fvf                      24    1     1    100   100       4   100   100
+oil_viscosity                18   18     0      -     -       0     0     -
+relative_volume              23   23    22    100     0      96    96   100
+reservoir_pressure            1    1     1      0   100     100   100   100
+reservoir_temperature         1    1     1    100   100     100   100   100
+solution_gor                 22   20    17    100    18      77    85   100
+stock_tank_api_or_density     2    2     1    100   100      50    50   100
+OVERALL                     140  113    86     99    41      61    76   100
+OpenRouter balance: $18.56 left of $25.00 ($6.44 used)
+  free-model requests left today: 692

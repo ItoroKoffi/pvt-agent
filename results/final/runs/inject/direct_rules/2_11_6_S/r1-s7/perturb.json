@@ -1,0 +1,312 @@
+{
+  "settings": {
+    "report_id": "289_2_11_6_S_PVT_study_DST1_3875-3900m",
+    "seed": 7,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-004518-6d2f",
+    "cost_usd": 0.0,
+    "values_offered": 48,
+    "corrupted": 5,
+    "realised_share": 0.104,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/direct_rules/2_11_6_S/r1-s7"
+  },
+  "metrics": {
+    "by_type": {
+      "decimal_shift": {
+        "n": 2,
+        "added": 2,
+        "detected": 2,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      },
+      "digit_swap": {
+        "n": 3,
+        "added": 3,
+        "detected": 3,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      }
+    },
+    "clean_values_added": 43,
+    "clean_values_named_by_checks": 25
+  },
+  "corruptions": [
+    {
+      "n": 1,
+      "type": "digit_swap",
+      "page": 4,
+      "description": "6950 -> 6590",
+      "original": {
+        "property": "reservoir_pressure",
+        "value": 6950.0,
+        "unit_as_printed": "PSIG",
+        "test_type": "UNKNOWN",
+        "pressure": null,
+        "temperature": null,
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 4,
+          "table_label": "SUMMARY AND MAIN RESULTS",
+          "raw_snippet": "6950 PSIG",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "reservoir_pressure",
+        "value": 6590.0,
+        "unit_as_printed": "PSIG",
+        "test_type": "UNKNOWN",
+        "pressure": null,
+        "temperature": null,
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 4,
+          "table_label": "SUMMARY AND MAIN RESULTS",
+          "raw_snippet": "6950 PSIG",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "0",
+      "detected_by": [
+        "R9"
+      ]
+    },
+    {
+      "n": 2,
+      "type": "digit_swap",
+      "page": 16,
+      "description": "225 -> 252",
+      "original": {
+        "property": "reservoir_temperature",
+        "value": 225.0,
+        "unit_as_printed": "\u00b0F",
+        "test_type": "UNKNOWN",
+        "pressure": null,
+        "temperature": null,
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 16,
+          "table_label": "DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+          "raw_snippet": "DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "reservoir_temperature",
+        "value": 252.0,
+        "unit_as_printed": "\u00b0F",
+        "test_type": "UNKNOWN",
+        "pressure": null,
+        "temperature": null,
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 16,
+          "table_label": "DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+          "raw_snippet": "DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "12",
+      "detected_by": [
+        "R9"
+      ]
+    },
+    {
+      "n": 3,
+      "type": "digit_swap",
+      "page": 17,
+      "description": "3430 -> 3403",
+      "original": {
+        "property": "bubble_point_pressure",
+        "value": 3430.0,
+        "unit_as_printed": "psig",
+        "test_type": "DL",
+        "pressure": null,
+        "temperature": null,
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 17,
+          "table_label": "VAPORIZATION OF RESERVOIR FLUID AT 225\u00b0F",
+          "raw_snippet": "3430 psig",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "bubble_point_pressure",
+        "value": 3403.0,
+        "unit_as_printed": "psig",
+        "test_type": "DL",
+        "pressure": null,
+        "temperature": null,
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 17,
+          "table_label": "VAPORIZATION OF RESERVOIR FLUID AT 225\u00b0F",
+          "raw_snippet": "3430 psig",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "14",
+      "detected_by": [
+        "R9"
+      ]
+    },
+    {
+      "n": 4,
+      "type": "decimal_shift",
+      "page": 21,
+      "description": "0.773 -> 0.0773",
+      "original": {
+        "property": "gas_z_factor",
+        "value": 0.773,
+        "unit_as_printed": null,
+        "test_type": "DL",
+        "pressure": {
+          "value": 3185.0,
+          "unit": "psig"
+        },
+        "temperature": {
+          "value": 225.0,
+          "unit": "\u00b0F"
+        },
+        "basis": "gas compressibility factor",
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 21,
+          "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225\u00b0F",
+          "raw_snippet": "3185 0.0205 \u2014 0.773",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "gas_z_factor",
+        "value": 0.07730000000000001,
+        "unit_as_printed": null,
+        "test_type": "DL",
+        "pressure": {
+          "value": 3185.0,
+          "unit": "psig"
+        },
+        "temperature": {
+          "value": 225.0,
+          "unit": "\u00b0F"
+        },
+        "basis": "gas compressibility factor",
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 21,
+          "table_label": "TABLE 9 DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225\u00b0F",
+          "raw_snippet": "3185 0.0205 \u2014 0.773",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "18",
+      "detected_by": [
+        "R7"
+      ]
+    },
+    {
+      "n": 5,
+      "type": "decimal_shift",
+      "page": 26,
+      "description": "1.19 -> 0.119",
+      "original": {
+        "property": "gas_gravity",
+        "value": 1.19,
+        "unit_as_printed": "Air=1",
+        "test_type": "SEPARATOR",
+        "pressure": {
+          "value": 10.0,
+          "unit": "psig"
+        },
+        "temperature": {
+          "value": 225.0,
+          "unit": "F"
+        },
+        "basis": "liberated gas",
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 26,
+          "table_label": "MOLECULAR COMPOSITION OF LIBERATED GASES",
+          "raw_snippet": "1.19",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "gas_gravity",
+        "value": 0.119,
+        "unit_as_printed": "Air=1",
+        "test_type": "SEPARATOR",
+        "pressure": {
+          "value": 10.0,
+          "unit": "psig"
+        },
+        "temperature": {
+          "value": 225.0,
+          "unit": "F"
+        },
+        "basis": "liberated gas",
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 26,
+          "table_label": "MOLECULAR COMPOSITION OF LIBERATED GASES",
+          "raw_snippet": "1.19",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "32",
+      "detected_by": [
+        "R2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "run_id": "agent-20261108-015845-cc0d",
+  "report_id": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample",
+  "status": "step_budget",
+  "submitted": false,
+  "hit_step_budget": true,
+  "forced_submit": true,
+  "forced_submit_result": {
+    "error": "these errors need an 'unresolved: <why>' flag on one of their values (update_value flags) or a fix",
+    "errors": [
+      "R10 on ['v6']: solution_gor 584.4 SCF/STB (DL at 1 atm, p.2): a DL value should be per residual oil barrel, but its unit/basis says sto"
+    ]
+  },
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.038751,
+  "agent_cost_usd": 0.038751,
+  "extractor_cost_usd": 0.0,
+  "values": 117,
+  "record_changes": 161,
+  "tool_counts": {
+    "page_index": 3,
+    "read_page_text": 15,
+    "extract_from_page": 15,
+    "add_values": 9,
+    "skip_page": 1,
+    "run_checks": 5,
+    "list_values": 11,
+    "search_report": 5,
+    "update_value": 44,
+    "submit": 1
+  },
+  "rereads": {
+    "2": 1,
+    "6": 2
+  },
+  "pages_extracted": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13
+  ],
+  "pages_skipped": {
+    "13": "Fig. 3 plot of oil and gas viscosities vs pressure; no tabulated values"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 88139,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/34_10_1/r2"
+}

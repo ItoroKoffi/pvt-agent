@@ -1,0 +1,205 @@
+{
+  "schema_version": "1.0",
+  "report_id": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6",
+  "wellbore": "2/4-3",
+  "document_name": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "baseline direct (OCR text only) (nvidia/nemotron-3.5-super-vl:free)",
+  "created_at": "2026-11-08T07:02:21.784022Z",
+  "notes": "run direct-20261108-005103-7456",
+  "values": [
+    {
+      "property": "solution_gor",
+      "value": 1165.0,
+      "unit_as_printed": "standard cubic feet per barrel",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "per barrel of separator liquid at 70°F",
+      "sample_id": null,
+      "provenance": {
+        "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+        "page": 2,
+        "table_label": "RESERVOIR FLUID ANALYSIS",
+        "raw_snippet": "The well stream gas-liquid ratio was calculated to be 1165 standard cubic feet of primary separator gas per barrel of separator liquid at 70° F.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 5990.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 268.0,
+        "unit": "°F"
+      },
+      "basis": "saturation pressure measured",
+      "sample_id": null,
+      "provenance": {
+        "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+        "page": 3,
+        "table_label": "RESERVOIR FLUID ANALYSIS",
+        "raw_snippet": "The saturation pressure of the fluid was measured to be 5990 psig at the reservoir temperature of 268° F.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 268.0,
+      "unit_as_printed": "°F",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+        "page": 3,
+        "table_label": "RESERVOIR FLUID ANALYSIS",
+        "raw_snippet": "The saturation pressure of the fluid was measured to be 5990 psig at the reservoir temperature of 268° F.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 1209.0,
+      "unit_as_printed": "SCF/Bbl",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "original produced",
+      "sample_id": null,
+      "provenance": {
+        "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+        "page": 4,
+        "table_label": "CORE LABORATORIES, INC. Petroleum Reservoir Engineering data sheet",
+        "raw_snippet": "Original Produced Gas-Liquid Ratio 1209 SCF/Bb]",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 35.3,
+      "unit_as_printed": "° API",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "liquid gravity at 60°F",
+      "sample_id": null,
+      "provenance": {
+        "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+        "page": 4,
+        "table_label": "CORE LABORATORIES, INC. Petroleum Reservoir Engineering data sheet",
+        "raw_snippet": "Liquid Gravity at 60° F. 35,3 ° API",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 268.0,
+      "unit_as_printed": "°R",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "at 10530 Ft",
+      "sample_id": null,
+      "provenance": {
+        "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+        "page": 4,
+        "table_label": "CORE LABORATORIES, INC. Petroleum Reservoir Engineering data sheet",
+        "raw_snippet": "Reservoir Temperature 268 °R@ 10530 Ft.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 35.3,
+      "unit_as_printed": "° API",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "field stock tank",
+      "sample_id": null,
+      "provenance": {
+        "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+        "page": 4,
+        "table_label": "CORE LABORATORIES, INC. Petroleum Reservoir Engineering data sheet",
+        "raw_snippet": "Field Stock Tank Liquid Gravity 35.3 ° API @ 60° F.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.661,
+      "unit_as_printed": null,
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "laboratory",
+      "sample_id": null,
+      "provenance": {
+        "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+        "page": 4,
+        "table_label": "CORE LABORATORIES, INC. Petroleum Reservoir Engineering data sheet",
+        "raw_snippet": "Gas Gravity (Laboratory) 0. 661",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 1.049,
+      "unit_as_printed": null,
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+        "page": 4,
+        "table_label": "CORE LABORATORIES, INC. Petroleum Reservoir Engineering data sheet",
+        "raw_snippet": "Compressibility Factor (F,,) 1, 049",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    }
+  ]
+}

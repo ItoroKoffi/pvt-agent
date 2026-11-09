@@ -1,0 +1,71 @@
+{
+  "run_id": "perturb-agent-20261108-192018",
+  "report_id": "281_7_12_6_Reservoir_fluid_study_DST_NO_1",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.028483,
+  "agent_cost_usd": 0.028483,
+  "extractor_cost_usd": 0.0,
+  "values": 99,
+  "record_changes": 120,
+  "tool_counts": {
+    "page_index": 2,
+    "read_page_text": 13,
+    "extract_from_page": 18,
+    "add_values": 8,
+    "skip_page": 12,
+    "list_values": 7,
+    "run_checks": 6,
+    "update_value": 21,
+    "search_report": 1,
+    "submit": 1
+  },
+  "rereads": {
+    "6": 1,
+    "7": 2,
+    "8": 1,
+    "9": 2,
+    "10": 2,
+    "11": 2
+  },
+  "pages_extracted": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "pages_skipped": {
+    "2": "Cover letter; narrative only repeats table values (Pb, DL Rs/Bo, viscosity range) reported in later tables",
+    "5": "Hydrocarbon composition table (mole % / weight % / density / API per fraction); not a target PVT property table",
+    "13": "out of steps",
+    "14": "out of steps",
+    "15": "out of steps",
+    "16": "out of steps",
+    "17": "out of steps",
+    "18": "out of steps",
+    "19": "out of steps",
+    "20": "out of steps",
+    "21": "out of steps",
+    "22": "out of steps"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 64192,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

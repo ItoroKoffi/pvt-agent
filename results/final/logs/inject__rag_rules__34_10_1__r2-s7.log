@@ -1,0 +1,10 @@
+{"report_id": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample", "seed": 7, "share": 0.1, "system": "baseline", "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/rag-20261108-025921-01bd", "cost_usd": 0.0, "values_offered": 68, "corrupted": 12, "realised_share": 0.176}
+corrupted 12 of 68 values offered: realised share 17.6% (nominal 10%, seed 7)
+type                     n added  det  det% score  rec  rec%
+------------------------------------------------------------
+decimal_shift            4     4    4   100     0    0     -
+digit_swap               6     6    5    83     0    0     -
+unit_swap                2     2    2   100     0    0     -
+ALL                     12    12   11    92     0    0     -
+clean values named by a check: 47 of 56
+-> /Users/itorokoffi/Desktop/CSC_Project/runs/perturb-rag-20261108-025921-01bd-20261108-104128/perturb.json

@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "report_id": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4",
+  "wellbore": "2/4-5",
+  "document_name": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "baseline direct (OCR text only) (nvidia/nemotron-3.5-super-vl:free)",
+  "created_at": "2026-11-08T13:24:36.778962Z",
+  "notes": "run direct-20261108-070558-bb6a",
+  "values": [
+    {
+      "property": "gas_gravity",
+      "value": 0.695,
+      "unit_as_printed": "air=1",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1000.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 150.0,
+        "unit": "°F"
+      },
+      "basis": "separator gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 9,
+        "table_label": "HYDROCARBON ANALYSIS OF Separator GAS SAMPLE",
+        "raw_snippet": "Calculated gas gravity (air == 1.000) =: 0.695",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.8506,
+      "unit_as_printed": null,
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "reservoir fluid sample",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 10,
+        "table_label": "HYDROCARBON ANALYSIS OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "0.8506",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "run_id": "perturb-agent-20261108-080611",
+  "report_id": "3145_15_9_19_A_COMPLETION_REPORT",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 39,
+  "max_steps": 40,
+  "cost_usd": 0.02553,
+  "agent_cost_usd": 0.02553,
+  "extractor_cost_usd": 0.0,
+  "values": 13,
+  "record_changes": 27,
+  "tool_counts": {
+    "page_index": 5,
+    "read_page_text": 20,
+    "extract_from_page": 9,
+    "add_values": 2,
+    "list_values": 13,
+    "run_checks": 5,
+    "search_report": 4,
+    "remove_value": 4,
+    "update_value": 6,
+    "skip_page": 14,
+    "submit": 1
+  },
+  "rereads": {
+    "39": 4
+  },
+  "pages_extracted": [
+    39,
+    46
+  ],
+  "pages_skipped": {
+    "37": "prose narrative (formation pressure summary / test 1 description), no PVT table values",
+    "49": "drilling/coring narrative prose, no PVT table",
+    "38": "test 2A/2B narrative summary, no PVT table values",
+    "35": "Figure 3.1 pressure composite plot (pore/overburden/fracture gradients), no PVT values",
+    "31": "hydrocarbon shows narrative, no PVT table",
+    "52": "drilling/casing operations narrative, no PVT table",
+    "112": "MudCADE drilling fluids properties record (mud), not reservoir fluid PVT",
+    "113": "drilling fluids (mud) properties record, not reservoir fluid PVT",
+    "115": "drilling fluids (mud) properties record, not reservoir fluid PVT",
+    "111": "drilling fluids (mud) administration/properties record, not reservoir fluid PVT",
+    "118": "Halliburton cementing parameters summary, not reservoir fluid PVT",
+    "6": "table of contents, no PVT values",
+    "11": "coring interval recovery table, no PVT values",
+    "12": "logging run programme table, no PVT values"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 71439,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

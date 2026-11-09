@@ -1,0 +1,169 @@
+{
+  "settings": {
+    "report_id": "28_04_7_8_3_Reservoir_Fluid_Study_DST1",
+    "seed": 7,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-012837-32d7",
+    "cost_usd": 0.0,
+    "values_offered": 22,
+    "corrupted": 2,
+    "realised_share": 0.091,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/direct_rules/7_8_3/r1-s7"
+  },
+  "metrics": {
+    "by_type": {
+      "decimal_shift": {
+        "n": 1,
+        "added": 1,
+        "detected": 0,
+        "detection_rate": 0.0,
+        "recovery_rate": null
+      },
+      "unit_swap": {
+        "n": 1,
+        "added": 1,
+        "detected": 1,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      }
+    },
+    "clean_values_added": 20,
+    "clean_values_named_by_checks": 3
+  },
+  "corruptions": [
+    {
+      "n": 1,
+      "type": "decimal_shift",
+      "page": 9,
+      "description": "0.725 -> 7.25",
+      "original": {
+        "property": "oil_viscosity",
+        "value": 0.725,
+        "unit_as_printed": "Centipoise",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 4500.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 310.0,
+          "unit": "\u00b0F"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+          "page": 9,
+          "table_label": "Viscosity Data at 310 \u00b0F. Calculated",
+          "raw_snippet": "0.725 4500 LSU 6H",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [
+          "calculated"
+        ],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_viscosity",
+        "value": 7.25,
+        "unit_as_printed": "Centipoise",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 4500.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 310.0,
+          "unit": "\u00b0F"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+          "page": 9,
+          "table_label": "Viscosity Data at 310 \u00b0F. Calculated",
+          "raw_snippet": "0.725 4500 LSU 6H",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [
+          "calculated"
+        ],
+        "label_source": null
+      },
+      "candidate": "8",
+      "detected_by": []
+    },
+    {
+      "n": 2,
+      "type": "unit_swap",
+      "page": 9,
+      "description": "unit Centipoise -> PSIG",
+      "original": {
+        "property": "oil_viscosity",
+        "value": 0.891,
+        "unit_as_printed": "Centipoise",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 105.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 310.0,
+          "unit": "\u00b0F"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+          "page": 9,
+          "table_label": "Viscosity Data at 310 \u00b0F. Calculated",
+          "raw_snippet": "105 09. @e 0.891 0.0112 79",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [
+          "calculated"
+        ],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_viscosity",
+        "value": 0.891,
+        "unit_as_printed": "PSIG",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 105.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 310.0,
+          "unit": "\u00b0F"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+          "page": 9,
+          "table_label": "Viscosity Data at 310 \u00b0F. Calculated",
+          "raw_snippet": "105 09. @e 0.891 0.0112 79",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [
+          "calculated"
+        ],
+        "label_source": null
+      },
+      "candidate": "21",
+      "detected_by": [
+        "R1",
+        "R12"
+      ]
+    }
+  ]
+}

@@ -460,3 +460,31 @@ on every dev run, because no dev report prints superscript units):
 The `score.json` files of earlier runs keep the old numbers; the
 precision figures quoted in earlier sections of this file are under the
 old rule.
+
+## Final test-set evaluation
+
+Run 2026-11-08/09 under protocol `final-2026-11-07` (`scripts/final_eval.py`):
+3 clean runs per test report of the agent v2, conventional RAG and direct
+extraction (72 runs), then error injection (120 runs). All 192 runs have
+a summary. Full tables, charts and a plain-language explanation are in
+`results/final/README.md`; nothing in the agent, rules, prompts,
+conventions or scorer was changed because of these results. The two
+events during the run (the free model's daily quota, and the R7 crash
+fix above) and the reruns they caused are described there.
+
+Micro-averaged over all 3,198 labeled values (1,066 labels x 3 runs):
+
+| system | recall | correct recall | precision | value | unit | page | submit rate |
+|---|---|---|---|---|---|---|---|
+| Agent v2 | 79.6 | 77.3 | 89.9 | 97.2 | 74.8 | 99.3 | 79.2 |
+| Conventional RAG | 58.8 | 58.0 | 83.3 | 98.7 | 83.9 | 98.5 | 100.0 |
+| Direct (OCR text) | 20.5 | 18.9 | 86.1 | 92.4 | 87.3 | 98.0 | 91.7 |
+
+Error injection, all corruption types: the agent with recovery detects
+89.9% of the corrupted values in its record and ends with 42.5% of the
+recoverable ones correct; without recovery 80.2% and 21.8%. The rules
+alone detect 95.3% on the RAG records and 85.2% on the direct records.
+The cost of recovery is false fixes: 206 of 1,099 correct values
+(18.7%) were changed to wrong ones, against 13 of 565 (2.3%) without
+recovery. The checks also name about half of the uncorrupted values
+(36-52% by system), so a flag alone is a weak signal.

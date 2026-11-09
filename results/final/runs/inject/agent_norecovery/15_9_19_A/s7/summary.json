@@ -1,0 +1,61 @@
+{
+  "run_id": "perturb-norecovery-20261108-081227",
+  "report_id": "3145_15_9_19_A_COMPLETION_REPORT",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 39,
+  "max_steps": 40,
+  "cost_usd": 0.03744,
+  "agent_cost_usd": 0.03744,
+  "extractor_cost_usd": 0.0,
+  "values": 17,
+  "record_changes": 27,
+  "tool_counts": {
+    "page_index": 3,
+    "search_report": 11,
+    "extract_from_page": 5,
+    "read_page_text": 19,
+    "add_values": 1,
+    "list_values": 12,
+    "run_checks": 8,
+    "update_value": 17,
+    "skip_page": 15,
+    "submit": 1
+  },
+  "rereads": {},
+  "pages_extracted": [
+    37,
+    39
+  ],
+  "pages_skipped": {
+    "6": "Table of contents / list of figures; no PVT values",
+    "11": "Section 1.5.4 coring/core recovery table; no PVT values",
+    "12": "Section 1.5.7 logging runs table; no PVT values",
+    "31": "Hydrocarbon shows / drilling gas chromatography ratios; not reservoir fluid PVT data",
+    "35": "Pressure gradient / leak-off figure (plot), no tabulated PVT values",
+    "37": "Formation pressure summary is a narrative/plot page; extraction returned no candidates; pressures already captured from p.39 summary",
+    "38": "Narrative on tests 2A/2B and PVT sampling; no tabulated PVT values (they are on p.39)",
+    "46": "Drilling/casing narrative; no PVT values",
+    "49": "Mud system / gel strength recommendations table; drilling fluids, not PVT",
+    "52": "Cementing job data table; no PVT values",
+    "111": "Drilling fluids services MudCAKE administration/mud log data; no PVT values",
+    "112": "Drilling fluids services mud data sheet; no PVT values",
+    "113": "Drilling fluids services administration data; no PVT values",
+    "115": "Drilling fluids services mud data; no PVT values",
+    "118": "Halliburton cementing parameters / thickening time table; no PVT values"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 95103,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

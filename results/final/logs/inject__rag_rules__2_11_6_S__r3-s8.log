@@ -1,0 +1,10 @@
+{"report_id": "289_2_11_6_S_PVT_study_DST1_3875-3900m", "seed": 8, "share": 0.1, "system": "baseline", "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/rag-20261108-053838-a4eb", "cost_usd": 0.0, "values_offered": 59, "corrupted": 6, "realised_share": 0.102}
+corrupted 6 of 59 values offered: realised share 10.2% (nominal 10%, seed 8)
+type                     n added  det  det% score  rec  rec%
+------------------------------------------------------------
+digit_swap               1     1    1   100     0    0     -
+gauge_absolute_mixup     3     3    3   100     0    0     -
+unit_swap                2     2    2   100     0    0     -
+ALL                      6     6    6   100     0    0     -
+clean values named by a check: 24 of 53
+-> /Users/itorokoffi/Desktop/CSC_Project/runs/perturb-rag-20261108-053838-a4eb-20261108-103930/perturb.json

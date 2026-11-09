@@ -1,0 +1,127 @@
+{
+  "run_id": "rag-20261108-024840-dcc1",
+  "system": "rag",
+  "report_id": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6",
+  "values": 112,
+  "final_mode": true,
+  "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+  "calls": 5,
+  "failed_calls": 1,
+  "no_valid_page": 0,
+  "truncated_calls": 1,
+  "prompt_tokens": 66739,
+  "completion_tokens": 112652,
+  "cost_usd": 0,
+  "models_used": [
+    "nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "k": 3,
+  "retrieved_pages": {
+    "summary, bubble point and reservoir conditions": [
+      6,
+      4,
+      3
+    ],
+    "CCE: relative volume and compressibility": [
+      6,
+      7,
+      13
+    ],
+    "DL: Rs, Bo, density, Bg, Z": [
+      13,
+      9,
+      3
+    ],
+    "separator and flash tests": [
+      10,
+      4,
+      3
+    ],
+    "viscosity": [
+      3,
+      8,
+      7
+    ]
+  },
+  "duplicates_dropped": 5,
+  "call_log": [
+    {
+      "pages": [
+        6,
+        4,
+        3
+      ],
+      "values": 8,
+      "no_valid_page": 0,
+      "error": null,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "prompt_tokens": 13266,
+      "completion_tokens": 13886,
+      "finish_reason": "stop",
+      "cost": 0
+    },
+    {
+      "pages": [
+        6,
+        7,
+        13
+      ],
+      "values": 50,
+      "no_valid_page": 0,
+      "error": null,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "prompt_tokens": 13420,
+      "completion_tokens": 18926,
+      "finish_reason": "stop",
+      "cost": 0
+    },
+    {
+      "pages": [
+        13,
+        9,
+        3
+      ],
+      "values": 43,
+      "no_valid_page": 0,
+      "error": null,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "prompt_tokens": 13051,
+      "completion_tokens": 17843,
+      "finish_reason": "stop",
+      "cost": 0
+    },
+    {
+      "pages": [
+        10,
+        4,
+        3
+      ],
+      "values": 16,
+      "no_valid_page": 0,
+      "error": null,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "prompt_tokens": 13437,
+      "completion_tokens": 21997,
+      "finish_reason": "stop",
+      "cost": 0
+    },
+    {
+      "pages": [
+        3,
+        8,
+        7
+      ],
+      "values": 0,
+      "no_valid_page": 0,
+      "error": "empty or cut off at 40000 tokens",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "prompt_tokens": 13565,
+      "completion_tokens": 40000,
+      "finish_reason": "length",
+      "cost": 0
+    }
+  ],
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/rag/2_4_3/r2"
+}

@@ -1,0 +1,68 @@
+{
+  "run_id": "perturb-agent-20261108-190441",
+  "report_id": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 39,
+  "max_steps": 40,
+  "cost_usd": 0.024442,
+  "agent_cost_usd": 0.024442,
+  "extractor_cost_usd": 0.0,
+  "values": 127,
+  "record_changes": 133,
+  "tool_counts": {
+    "page_index": 5,
+    "read_page_text": 18,
+    "extract_from_page": 18,
+    "add_values": 8,
+    "list_values": 6,
+    "skip_page": 7,
+    "run_checks": 2,
+    "update_value": 6,
+    "submit": 1
+  },
+  "rereads": {
+    "6": 2,
+    "10": 1,
+    "11": 1
+  },
+  "pages_extracted": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    17,
+    21,
+    22
+  ],
+  "pages_skipped": {
+    "3": "Introduction narrative; only repeats Table 1/3/4/8 numbers (Pb 218.3/190.3, DL 79.2, Bo 1.226, flash 81.6/1.230, viscosities) - not new values",
+    "12": "Table 9 separator stream composition (mole fractions) - not a target property",
+    "14": "Figure 2 plot of DL solubility/relative volume - no tabulated values",
+    "17": "Statoil cover letter requesting analyses (sampling instructions), no measured PVT table values",
+    "19": "Letter commenting on chromatographic analysis; C14+ SG 0.9053 / MW 283.4 are composition data, not target PVT properties",
+    "21": "SINTEF transmittal letter with corrected Table 9; no target PVT values",
+    "22": "Corrected Table 9 separator stream composition (mole fractions, C11+ MW 293.4 / SG 0.917) - composition data, not target PVT properties"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 65384,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

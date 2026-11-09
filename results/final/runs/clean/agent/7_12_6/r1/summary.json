@@ -1,0 +1,77 @@
+{
+  "run_id": "agent-20261107-234837-db20",
+  "report_id": "281_7_12_6_Reservoir_fluid_study_DST_NO_1",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": true,
+  "forced_submit": true,
+  "forced_submit_result": {
+    "submitted": true,
+    "values": 218,
+    "warnings_left": 42
+  },
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.022737,
+  "agent_cost_usd": 0.022737,
+  "extractor_cost_usd": 0.0,
+  "values": 218,
+  "record_changes": 224,
+  "tool_counts": {
+    "page_index": 2,
+    "extract_from_page": 26,
+    "read_page_text": 16,
+    "add_values": 13,
+    "skip_page": 5,
+    "list_values": 6,
+    "run_checks": 1,
+    "update_value": 6
+  },
+  "rereads": {
+    "6": 2,
+    "8": 2,
+    "19": 1
+  },
+  "pages_extracted": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "pages_skipped": {
+    "5": "Hydrocarbon composition table (mole/weight percent, component densities) - not a target property",
+    "13": "Plot of DL relative volume vs pressure (no tabulated values)",
+    "14": "Plot: differential vaporisation Rs vs pressure at 300F (no table)",
+    "16": "Plot: viscosity of reservoir fluid vs pressure at 300F (no table)",
+    "22": "Report conclusions/appendix page - out of steps; narrative restating tabulated values"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 54532,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/7_12_6/r1"
+}

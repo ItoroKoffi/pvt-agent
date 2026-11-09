@@ -1,0 +1,74 @@
+{
+  "run_id": "agent-20261108-041449-5178",
+  "report_id": "3145_15_9_19_A_COMPLETION_REPORT",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 39,
+  "max_steps": 40,
+  "cost_usd": 0.026124,
+  "agent_cost_usd": 0.026124,
+  "extractor_cost_usd": 0.0,
+  "values": 17,
+  "record_changes": 26,
+  "tool_counts": {
+    "page_index": 2,
+    "read_page_text": 19,
+    "extract_from_page": 15,
+    "add_values": 1,
+    "skip_page": 15,
+    "search_report": 10,
+    "list_values": 11,
+    "run_checks": 5,
+    "update_value": 9,
+    "submit": 1
+  },
+  "rereads": {
+    "39": 4
+  },
+  "pages_extracted": [
+    37,
+    39,
+    46,
+    49,
+    52,
+    111,
+    112,
+    113,
+    115,
+    118
+  ],
+  "pages_skipped": {
+    "31": "Prose on hydrocarbon shows, no PVT table",
+    "111": "Drilling fluids properties record (MudCADE), not PVT",
+    "112": "Drilling fluids properties record (MudCADE), not PVT",
+    "6": "Table of contents",
+    "12": "Logging programme table, no PVT",
+    "11": "Coring recovery table, no PVT",
+    "35": "Pressure gradient plot (Figure 3.1), no PVT table",
+    "37": "Prose: FMT/MDT failure and test summary narrative, no PVT table",
+    "38": "Prose: Test 2A/2B narrative, no PVT table",
+    "46": "Drilling narrative prose, no PVT",
+    "49": "Drilling narrative prose, no PVT",
+    "52": "Drilling/casing and logging narrative prose, no PVT",
+    "113": "Drilling fluids properties record (MudCADE), not PVT",
+    "115": "Drilling fluids properties record (MudCADE), not PVT",
+    "118": "Cementing parameters summary, not PVT"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 66477,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/15_9_19_A/r3"
+}

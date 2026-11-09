@@ -1,0 +1,82 @@
+{
+  "run_id": "agent-20261108-042125-932d",
+  "report_id": "289_2_11_6_S_PVT_study_DST1_3875-3900m",
+  "status": "step_budget",
+  "submitted": false,
+  "hit_step_budget": true,
+  "forced_submit": true,
+  "forced_submit_result": {
+    "error": "these errors need an 'unresolved: <why>' flag on one of their values (update_value flags) or a fix",
+    "errors": [
+      "R1 on ['v78']: value: unit 'bbl/Std bbl' not recognised, expected a fvf unit (oil_fvf 1.077 bbl/Std bbl (DL at 0 psig, p.15))",
+      "R1 on ['v99']: value: unit 'bbl/Std bbl' not recognised, expected a fvf unit (oil_fvf 1.501 bbl/Std bbl (SEPARATOR at 100 psig, p.25))",
+      "R6 on ['v58']: largest DL Bo (1.616) is at 3468 psia, not at Pb (3445 psia)"
+    ]
+  },
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.039541,
+  "agent_cost_usd": 0.039541,
+  "extractor_cost_usd": 0.0,
+  "values": 113,
+  "record_changes": 213,
+  "tool_counts": {
+    "page_index": 3,
+    "read_page_text": 23,
+    "extract_from_page": 18,
+    "add_values": 7,
+    "list_values": 15,
+    "skip_page": 10,
+    "run_checks": 5,
+    "convert_units": 26,
+    "update_value": 96,
+    "remove_value": 2
+  },
+  "rereads": {
+    "4": 1,
+    "12": 1,
+    "25": 1,
+    "27": 1
+  },
+  "pages_extracted": [
+    4,
+    5,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    20,
+    21,
+    25,
+    27
+  ],
+  "pages_skipped": {
+    "9": "Table 3: molecular composition of flash/separator liquids - no target PVT values",
+    "16": "DL plot (oil volume factor vs pressure), no tabulated values",
+    "17": "DL plot (solution GOR vs pressure)",
+    "18": "DL plot (gas volume factor vs pressure)",
+    "19": "DL plot (reservoir oil density vs pressure)",
+    "20": "Table 8: molecular composition of DL liberated gases; gas gravity row duplicated in Table 9 p.21",
+    "22": "DL plot (liberated gas viscosity vs pressure)",
+    "23": "DL plot (liberated gas gravity vs pressure)",
+    "30": "Nomenclature / symbol definitions page, no data values",
+    "26": "Table 11: molecular composition of separator liberated gases; gas gravities already taken from p.10-11"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 89215,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/2_11_6_S/r3"
+}

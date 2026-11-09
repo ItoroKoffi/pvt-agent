@@ -1,0 +1,13 @@
+OpenRouter balance: $18.11 left of $25.00 ($6.89 used)
+  free-model requests left today: 212
+OpenRouter balance: $18.05 left of $25.00 ($6.95 used)
+  free-model requests left today: 206
+{"report_id": "3145_15_9_19_A_COMPLETION_REPORT", "seed": 7, "share": 0.1, "system": "norecovery", "status": "submitted", "steps": 39, "cost_usd": 0.03744, "values_offered": 17, "corrupted": 2, "realised_share": 0.118}
+corrupted 2 of 17 values offered: realised share 11.8% (nominal 10%, seed 7)
+type                     n added  det  det% score  rec  rec%
+------------------------------------------------------------
+digit_swap               2     2    2   100     2    0     0
+ALL                      2     2    2   100     2    0     0
+clean values named by a check: 9 of 15
+false fixes: 0 of 5 correct values (0 of them changed by the agent)
+-> /Users/itorokoffi/Desktop/CSC_Project/runs/perturb-norecovery-20261108-081227/perturb.json

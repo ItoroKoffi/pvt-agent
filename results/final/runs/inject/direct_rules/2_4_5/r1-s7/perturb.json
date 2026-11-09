@@ -1,0 +1,87 @@
+{
+  "settings": {
+    "report_id": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4",
+    "seed": 7,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-010224-8ca2",
+    "cost_usd": 0.0,
+    "values_offered": 10,
+    "corrupted": 1,
+    "realised_share": 0.1,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/direct_rules/2_4_5/r1-s7"
+  },
+  "metrics": {
+    "by_type": {
+      "decimal_shift": {
+        "n": 1,
+        "added": 1,
+        "detected": 1,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      }
+    },
+    "clean_values_added": 9,
+    "clean_values_named_by_checks": 3
+  },
+  "corruptions": [
+    {
+      "n": 1,
+      "type": "decimal_shift",
+      "page": 4,
+      "description": "20 -> 2",
+      "original": {
+        "property": "oil_compressibility",
+        "value": 20.0,
+        "unit_as_printed": "x 10^-6 Vol/Vol/PSI",
+        "test_type": "CCE",
+        "pressure": {
+          "value": 7000.0,
+          "unit": "PSI"
+        },
+        "temperature": null,
+        "basis": "from 7000 to 6500 PSI",
+        "sample_id": null,
+        "provenance": {
+          "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+          "page": 4,
+          "table_label": "VOLUMETRIC DATA OF Reservoir Fluid SAMPLE",
+          "raw_snippet": "From 7000 PSI to 6500 PSI = 20.00 x 10-6",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_compressibility",
+        "value": 2.0,
+        "unit_as_printed": "x 10^-6 Vol/Vol/PSI",
+        "test_type": "CCE",
+        "pressure": {
+          "value": 7000.0,
+          "unit": "PSI"
+        },
+        "temperature": null,
+        "basis": "from 7000 to 6500 PSI",
+        "sample_id": null,
+        "provenance": {
+          "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+          "page": 4,
+          "table_label": "VOLUMETRIC DATA OF Reservoir Fluid SAMPLE",
+          "raw_snippet": "From 7000 PSI to 6500 PSI = 20.00 x 10-6",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "7",
+      "detected_by": [
+        "R1"
+      ]
+    }
+  ]
+}

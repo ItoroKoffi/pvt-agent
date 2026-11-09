@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "report_id": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE",
+  "wellbore": "34/10-3",
+  "document_name": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "baseline direct (OCR text only) (nvidia/nemotron-3.5-super-vl:free)",
+  "created_at": "2026-11-08T13:42:56.078301Z",
+  "notes": "run direct-20261108-072450-a375",
+  "values": [
+    {
+      "property": "bubble_point_pressure",
+      "value": 281.3,
+      "unit_as_printed": "bar",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 346.45,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 4,
+        "table_label": "Table 1. Summary of Fluid Properties",
+        "raw_snippet": "218.3 bar at 346.45°K 1. Bubble point pressure",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 190.3,
+      "unit_as_printed": "bar",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 290.55,
+        "unit": "°K"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 4,
+        "table_label": "Table 1. Summary of Fluid Properties",
+        "raw_snippet": "190.3 bar at 290.55°K",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7723,
+      "unit_as_printed": "gm/cc",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "bubble point oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 4,
+        "table_label": "Table 1. Summary of Fluid Properties",
+        "raw_snippet": "2. Density of bubble point oi] 0.7723 gm/cc",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.317,
+      "unit_as_printed": "mPa-s",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "bubble point oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 4,
+        "table_label": "Table 1. Summary of Fluid Properties",
+        "raw_snippet": "3. Viscosity of bubble point oi] 1.317 mPa-s",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 81.6,
+      "unit_as_printed": "m³/m³",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "per cubic meter of stock tank oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 4,
+        "table_label": "Table 1. Summary of Fluid Properties",
+        "raw_snippet": "b. JI-stage flash 81.6 m2 /m>",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.23,
+      "unit_as_printed": "m³/m³",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": "per stock-tank barrel",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 4,
+        "table_label": "Table 1. Summary of Fluid Properties",
+        "raw_snippet": "6. Formation volume factor of bubble point oil, I-stage flash 1.230 m>/m°>",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.706,
+      "unit_as_printed": "mPa-s",
+      "test_type": "DL",
+      "pressure": {
+        "value": 400.0,
+        "unit": "bar"
+      },
+      "temperature": null,
+      "basis": "during differential depletion",
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 3,
+        "table_label": null,
+        "raw_snippet": "The viscosity of the liquid phase decreased from a value of 1.706 mPa-s at 400 bar",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 346.0,
+      "unit_as_printed": null,
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 13,
+        "table_label": "Figure 1.",
+        "raw_snippet": "Temperature 346",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 346.45,
+      "unit_as_printed": "°K",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 14,
+        "table_label": "Figure 2.",
+        "raw_snippet": "Temperature 346.45°K.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 346.0,
+      "unit_as_printed": null,
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+        "page": 15,
+        "table_label": "Figure 3.",
+        "raw_snippet": "Temperature 346.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "run_id": "agent-20261107-230947-3d0a",
+  "report_id": "3145_15_9_19_A_COMPLETION_REPORT",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.026959,
+  "agent_cost_usd": 0.026959,
+  "extractor_cost_usd": 0.0,
+  "values": 17,
+  "record_changes": 19,
+  "tool_counts": {
+    "page_index": 2,
+    "read_page_text": 20,
+    "extract_from_page": 6,
+    "add_values": 1,
+    "list_values": 11,
+    "skip_page": 15,
+    "run_checks": 6,
+    "search_report": 9,
+    "update_value": 2,
+    "submit": 1
+  },
+  "rereads": {
+    "39": 2
+  },
+  "pages_extracted": [
+    31,
+    39
+  ],
+  "pages_skipped": {
+    "111": "Drilling fluids (mud) properties record from MudCADE \u2014 no PVT data",
+    "6": "Table of contents \u2014 no PVT data",
+    "112": "Drilling fluids (mud) properties record \u2014 no PVT data",
+    "113": "Drilling fluids (mud) properties record \u2014 no PVT data",
+    "115": "Drilling fluids (mud) properties record \u2014 no PVT data",
+    "118": "Cementing parameters summary \u2014 no PVT data",
+    "11": "Coring interval / recovery table \u2014 no PVT data",
+    "12": "Electric logging programme table \u2014 no PVT data",
+    "35": "Figure 3.1 pressure gradient / mud density plot \u2014 no PVT table",
+    "37": "Narrative section 3.3/3.4 formation pressure summary and test description \u2014 prose, no PVT table",
+    "38": "Narrative test 2A/2B summary \u2014 prose, no PVT table",
+    "46": "Drilling narrative / sidetrack discussion \u2014 no PVT data",
+    "49": "Drilling narrative / recommendations \u2014 no PVT data",
+    "52": "Drilling/completion narrative \u2014 no PVT data",
+    "42": "Figure 3.5 reservoir pressure gradient plot \u2014 no PVT table"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 66547,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/15_9_19_A/r1"
+}

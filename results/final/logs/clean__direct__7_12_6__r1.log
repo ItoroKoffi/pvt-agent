@@ -1,0 +1,23 @@
+/Users/itorokoffi/Desktop/CSC_Project/src/pvt_agent/baselines/common.py:100: UserWarning: nvidia/nemotron-3.5-super-vl:free: hit max_tokens=40000 before writing an answer (40000 reasoning tokens); raise max_tokens.
+  result = llm.chat(messages, model=llm.extractor_model(), max_tokens=MAX_EXTRACTOR_TOKENS,
+OpenRouter balance: $18.67 left of $25.00 ($6.33 used)
+  free-model requests left today: 755
+baseline direct (OCR text only), extractor nvidia/nemotron-3.5-super-vl:free
+direct (OCR text only): 120 values, 6 calls (2 failed, 2 cut off), 0 without a valid page, $0.0000, 25982 + 183257 tokens -> /Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-011606-6623
+property                   gold pred match value% unit% recall% prec% page%
+---------------------------------------------------------------------------
+bubble_point_pressure         9    9     9    100   100     100   100    89
+gas_fvf                      10    0     0      -     -       0     -     -
+gas_gravity                  18    0     0      -     -       0     -     -
+gas_z_factor                 10    0     0      -     -       0     -     -
+oil_compressibility          11    3     3      0   100      27   100   100
+oil_density                  13    0     0      -     -       0     -     -
+oil_fvf                      16    0     0      -     -       0     -     -
+oil_viscosity                20   22    20    100   100     100    91   100
+relative_volume              81   81    81    100   100     100   100   100
+reservoir_pressure            1    1     1    100   100     100   100   100
+reservoir_temperature         2    1     1    100   100      50   100   100
+solution_gor                 28    1     0      -     -       0     0     -
+stock_tank_api_or_density     3    0     0      -     -       0     -     -
+OVERALL                     222  118   115     97   100      52    97    99
+recall: 51.8% overall, 59.3% on completed chunks (194 of 222 labeled values are on them)

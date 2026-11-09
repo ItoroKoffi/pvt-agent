@@ -1,0 +1,10 @@
+{"report_id": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE", "seed": 8, "share": 0.1, "system": "baseline", "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/rag-20261108-061227-1725", "cost_usd": 0.0, "values_offered": 139, "corrupted": 16, "realised_share": 0.115}
+corrupted 16 of 139 values offered: realised share 11.5% (nominal 10%, seed 8)
+type                     n added  det  det% score  rec  rec%
+------------------------------------------------------------
+decimal_shift            6     6    6   100     0    0     -
+digit_swap               6     6    6   100     0    0     -
+unit_swap                4     4    4   100     0    0     -
+ALL                     16    16   16   100     0    0     -
+clean values named by a check: 118 of 123
+-> /Users/itorokoffi/Desktop/CSC_Project/runs/perturb-rag-20261108-061227-1725-20261108-104219/perturb.json

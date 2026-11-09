@@ -1,0 +1,1919 @@
+{
+  "schema_version": "1.0",
+  "report_id": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4",
+  "wellbore": "2/4-5",
+  "document_name": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "baseline rag (nvidia/nemotron-3.5-super-vl:free)",
+  "created_at": "2026-11-08T12:25:10.277255Z",
+  "notes": "run rag-20261108-055345-3a44",
+  "values": [
+    {
+      "property": "bubble_point_pressure",
+      "value": 5534.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 4,
+        "table_label": "VOLUMETRIC DATA OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "1. Saturation pressure (bubble-point pressure) 5534 PSIG @ 258 °F.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 258.0,
+      "unit_as_printed": "°F",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 1,
+        "table_label": null,
+        "raw_snippet": "At the reservoir temperature of 258° F. the fluid was found to have a bubble point pressure of 5534 psig.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 5534.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 1,
+        "table_label": null,
+        "raw_snippet": "At the reservoir temperature of 258° F. the fluid was found to have a bubble point pressure of 5534 psig.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.203,
+      "unit_as_printed": "centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "at saturation pressure",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 1,
+        "table_label": null,
+        "raw_snippet": "minimum of 0.203 centipoise at the saturation pressure",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.0793,
+      "unit_as_printed": "V/Vsat",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1610.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "1610 2.0793",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.535,
+      "unit_as_printed": "CENTIPOISES",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1400.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "1400 0.553 1740 399 1.355",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.7138,
+      "unit_as_printed": "V/Vsat",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1197.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "1197 2.7138",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.63,
+      "unit_as_printed": "CENTIPOISES",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "900 0.630 1848 291 1.303",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 399.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1400.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "per barrel of residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "1400 0.553 1740 399 1.355",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 291.0,
+      "unit_as_printed": null,
+      "test_type": "CORRECTED_TO_SEPARATOR",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "per barrel of residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "900 0.630 1848 291 1.303",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 3.7586,
+      "unit_as_printed": "V/Vsat",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 840.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "840 3.7586",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.763,
+      "unit_as_printed": "CENTIPOISES",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 400.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "400 0.763 1957 182 1.244",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 182.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 400.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "per barrel of residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "400 0.763 1957 182 1.244",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 99.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "per barrel of residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "118 2040 99 1.185",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.211,
+      "unit_as_printed": "CENTIPOISES",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "0 1.211 2139 0 1.094",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 0.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "per barrel of residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "0 1.211 2139 0 1.094",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 5534.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 4,
+        "table_label": "VOLUMETRIC DATA OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "1. Saturation pressure (bubble-point pressure) 5534 PSIG @ 258 °F.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00002,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 7000.0,
+        "unit": "PSI"
+      },
+      "temperature": null,
+      "basis": "From 7000 PSI to 6500 PSI",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 4,
+        "table_label": "VOLUMETRIC DATA OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "From 7000 PSI to 6500 PSI = 20.00 x 10-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00002315,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 6500.0,
+        "unit": "PSI"
+      },
+      "temperature": null,
+      "basis": "From 6500 PSI to 6000 PSI",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 4,
+        "table_label": "VOLUMETRIC DATA OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "From 6500 PSI to 6000 PSI = 23.15 x 10-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00002599,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 6000.0,
+        "unit": "PSI"
+      },
+      "temperature": null,
+      "basis": "From 6000 PSI to 5534 PSI",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 4,
+        "table_label": "VOLUMETRIC DATA OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "From 6000 PSI to 5534 PSI = 25.99 x 10-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.5709,
+      "unit_as_printed": "Gms/Cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 5534.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "5534 0.5709",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.5862,
+      "unit_as_printed": "Gms/Cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 5285.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "5285 0.5862 0.982 1.032",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.982,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 5285.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "5285 0.5862 0.982 1.032",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 1.032,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 5285.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "5285 0.5862 0.982 1.032",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.6095,
+      "unit_as_printed": "Gms/Cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 4900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "4900 0.6059 0.946 0.985",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.964,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 4900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "4900 0.6059 0.946 0.985",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.985,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 4900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "4900 0.6059 0.946 0.985",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.6265,
+      "unit_as_printed": "Gms/Cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 4400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "4400. 0.6265 0.896 0.949",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.896,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 4400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "4400. 0.6265 0.896 0.949",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.949,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 4400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "4400. 0.6265 0.896 0.949",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.6442,
+      "unit_as_printed": "Gms/Cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "3900 0.6442 0.854 0.925",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.854,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 3900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "3900 0.6442 0.854 0.925",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.925,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 3900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "3900 0.6442 0.854 0.925",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.6603,
+      "unit_as_printed": "Gms/Cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 3400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "3400 0.6603 0.816 0.915",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.816,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 3400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "3400 0.6603 0.816 0.915",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.915,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 3400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "3400 0.6603 0.816 0.915",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.675,
+      "unit_as_printed": "Gms/Cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 2900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "2900 0.6750 0.792 0.906",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.792,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 2900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "2900 0.6750 0.792 0.906",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.906,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 2900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "2900 0.6750 0.792 0.906",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.6892,
+      "unit_as_printed": "Gms/Cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 2400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "2400 0.6892 0.777 0.902",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.777,
+      "unit_as_printed": null,
+      "test_type": "CORRECTED_TO_SEPARATOR",
+      "pressure": {
+        "value": 2400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "2400 0.6892 0.777 0.902",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.902,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 2400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "2400 0.6892 0.777 0.902",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7036,
+      "unit_as_printed": "Gms/Cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "1900 0.7036 0.775 0.909",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.775,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "1900 0.7036 0.775 0.909",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.909,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "1900 0.7036 0.775 0.909",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7175,
+      "unit_as_printed": "Gms/Cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "1400 0.7175 0.787 0.930",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.787,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "1400 0.7175 0.787 0.930",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.93,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "1400 0.7175 0.787 0.930",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7315,
+      "unit_as_printed": "Gms/Cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "900 0.7315 0.820 0.952",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.82,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "900 0.7315 0.820 0.952",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.952,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "900 0.7315 0.820 0.952",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7481,
+      "unit_as_printed": "Gms/Cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "400 0.7481 0.948 0.978",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.948,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "400 0.7481 0.948 0.978",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.978,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 400.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "400 0.7481 0.948 0.978",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7636,
+      "unit_as_printed": "Gms/Cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "118 0.7636 1.444",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.444,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 118.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "118 0.7636 1.444",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 7.831,
+      "unit_as_printed": "Gms/Cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "0 0.7831 2.244",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 2.244,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 7,
+        "table_label": "Differential Pressure Depletion at 258° F.",
+        "raw_snippet": "0 0.7831 2.244",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.553,
+      "unit_as_printed": "Centipoises",
+      "test_type": "CORRECTED_TO_SEPARATOR",
+      "pressure": {
+        "value": 1400.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "1400 0.553 1740 399 1.355",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.63,
+      "unit_as_printed": "Centipoises",
+      "test_type": "DL",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "900 0.630 1848 291 1.303",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.763,
+      "unit_as_printed": "Centipoises",
+      "test_type": "DL",
+      "pressure": {
+        "value": 400.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "400 0.763 1957 182 1.244",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.211,
+      "unit_as_printed": "Centipoises",
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 6,
+        "table_label": "Reservoir Fluid SAMPLE TABULAR DATA",
+        "raw_snippet": "0 1.211 2139 0 1.094",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 1333.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1000.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 150.0,
+        "unit": "°F"
+      },
+      "basis": "(2) Gas/Oil Ratio in cubic feet of gas @ 60° F. and 14.7 PSI absolute per barrel of stock tank oil @ 60° F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 8,
+        "table_label": "SEPARATOR TESTS OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "1000 150 1141 1333 1.168 0.695",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.695,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1000.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 150.0,
+        "unit": "°F"
+      },
+      "basis": "separator gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 8,
+        "table_label": "SEPARATOR TESTS OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "1000 150 1141 1333 1.168 0.695",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 143.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 250.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 80.0,
+        "unit": "°F"
+      },
+      "basis": "(2) Gas/Oil Ratio in cubic feet of gas @ 60° F. and 14.7 PSI absolute per barrel of stock tank oil @ 60° F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 8,
+        "table_label": "SEPARATOR TESTS OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "250 80 134 143 1.069 0.720",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.72,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 250.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 80.0,
+        "unit": "°F"
+      },
+      "basis": "separator gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 8,
+        "table_label": "SEPARATOR TESTS OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "250 80 134 143 1.069 0.720",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 123.0,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "(2) Gas/Oil Ratio in cubic feet of gas @ 60° F. and 14.7 PSI absolute per barrel of stock tank oil @ 60° F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 8,
+        "table_label": "SEPARATOR TESTS OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "0 60 123 123 38.9 1.895 1.000 1.102",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 38.9,
+      "unit_as_printed": "°API",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1000.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 150.0,
+        "unit": "°F"
+      },
+      "basis": "stock-tank oil from separator test",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 8,
+        "table_label": "SEPARATOR TESTS OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "0 60 123 123 38.9 1.895 1.000 1.102",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.895,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 1000.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 150.0,
+        "unit": "°F"
+      },
+      "basis": "(3) Formation Volume Factor is barrels of saturated oil @ 5534 PSI gauge and 258° F. per barrel of stock tank oil @ 60° F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 8,
+        "table_label": "SEPARATOR TESTS OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "0 60 123 123 38.9 1.895 1.000 1.102",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.102,
+      "unit_as_printed": null,
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSI GAUGE"
+      },
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": "stock-tank gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 8,
+        "table_label": "SEPARATOR TESTS OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "0 60 123 123 38.9 1.895 1.000 1.102",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.211,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "at atmospheric pressure",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 1,
+        "table_label": null,
+        "raw_snippet": "to a maximum of 1.211 centipoises at atmospheric pressure.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 258.0,
+      "unit_as_printed": "°F",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 3,
+        "table_label": null,
+        "raw_snippet": "Reservoir Temperature 258 °F. @ 10035 Ft.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 37.5,
+      "unit_as_printed": "°API",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 3,
+        "table_label": null,
+        "raw_snippet": "Oil Gravity at 60° F. 37.5 °API",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 1637.0,
+      "unit_as_printed": "SCF/Bbl",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 3,
+        "table_label": null,
+        "raw_snippet": "Gas-Oil Ratio 1637 SCF/Bbl",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.203,
+      "unit_as_printed": "centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 5534.0,
+        "unit": "psig"
+      },
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "at saturation pressure",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 1,
+        "table_label": null,
+        "raw_snippet": "a minimum of 0.203 centipoise at the saturation pressure",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    }
+  ]
+}

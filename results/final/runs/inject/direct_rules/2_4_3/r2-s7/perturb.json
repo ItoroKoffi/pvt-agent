@@ -1,0 +1,93 @@
+{
+  "settings": {
+    "report_id": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6",
+    "seed": 7,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-032709-f155",
+    "cost_usd": 0.0,
+    "values_offered": 24,
+    "corrupted": 1,
+    "realised_share": 0.042,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/direct_rules/2_4_3/r2-s7"
+  },
+  "metrics": {
+    "by_type": {
+      "dl_corrected_mixup": {
+        "n": 1,
+        "added": 1,
+        "detected": 1,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      }
+    },
+    "clean_values_added": 23,
+    "clean_values_named_by_checks": 14
+  },
+  "corruptions": [
+    {
+      "n": 1,
+      "type": "dl_corrected_mixup",
+      "page": 9,
+      "description": "test type DL -> CORRECTED_TO_SEPARATOR",
+      "original": {
+        "property": "oil_density",
+        "value": 0.7232,
+        "unit_as_printed": "Gms/Cc",
+        "test_type": "DL",
+        "pressure": {
+          "value": 2100.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 268.0,
+          "unit": "\u00b0F"
+        },
+        "basis": "residual oil",
+        "sample_id": null,
+        "provenance": {
+          "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+          "page": 9,
+          "table_label": "Differential Pressure Depletion at 268\u00b0 F.",
+          "raw_snippet": "2100 0.7232",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_density",
+        "value": 0.7232,
+        "unit_as_printed": "Gms/Cc",
+        "test_type": "CORRECTED_TO_SEPARATOR",
+        "pressure": {
+          "value": 2100.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 268.0,
+          "unit": "\u00b0F"
+        },
+        "basis": "residual oil",
+        "sample_id": null,
+        "provenance": {
+          "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+          "page": 9,
+          "table_label": "Differential Pressure Depletion at 268\u00b0 F.",
+          "raw_snippet": "2100 0.7232",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "12",
+      "detected_by": [
+        "R1"
+      ]
+    }
+  ]
+}

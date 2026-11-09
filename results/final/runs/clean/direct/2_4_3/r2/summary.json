@@ -1,0 +1,91 @@
+{
+  "run_id": "direct-20261108-032709-f155",
+  "system": "direct (OCR text only)",
+  "report_id": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6",
+  "values": 24,
+  "final_mode": true,
+  "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+  "calls": 4,
+  "failed_calls": 1,
+  "no_valid_page": 0,
+  "truncated_calls": 1,
+  "prompt_tokens": 15596,
+  "completion_tokens": 104024,
+  "cost_usd": 0,
+  "models_used": [
+    "nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "chunks": 4,
+  "chunk_pages": 4,
+  "truncated_chunks": 1,
+  "completed_chunks": 3,
+  "duplicates_dropped": 0,
+  "call_log": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "values": 3,
+      "no_valid_page": 0,
+      "error": null,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "prompt_tokens": 3541,
+      "completion_tokens": 37058,
+      "finish_reason": "stop",
+      "cost": 0
+    },
+    {
+      "pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "values": 0,
+      "no_valid_page": 0,
+      "error": "empty or cut off at 40000 tokens",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "prompt_tokens": 4171,
+      "completion_tokens": 40000,
+      "finish_reason": "length",
+      "cost": 0
+    },
+    {
+      "pages": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "values": 21,
+      "no_valid_page": 0,
+      "error": null,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "prompt_tokens": 4993,
+      "completion_tokens": 23758,
+      "finish_reason": "stop",
+      "cost": 0
+    },
+    {
+      "pages": [
+        13,
+        14,
+        15
+      ],
+      "values": 0,
+      "no_valid_page": 0,
+      "error": null,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "prompt_tokens": 2891,
+      "completion_tokens": 3208,
+      "finish_reason": "stop",
+      "cost": 0
+    }
+  ],
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/direct/2_4_3/r2"
+}

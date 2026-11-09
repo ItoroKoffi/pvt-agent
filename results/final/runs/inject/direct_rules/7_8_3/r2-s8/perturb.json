@@ -1,0 +1,166 @@
+{
+  "settings": {
+    "report_id": "28_04_7_8_3_Reservoir_Fluid_Study_DST1",
+    "seed": 8,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-040303-9228",
+    "cost_usd": 0.0,
+    "values_offered": 22,
+    "corrupted": 2,
+    "realised_share": 0.091,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/direct_rules/7_8_3/r2-s8"
+  },
+  "metrics": {
+    "by_type": {
+      "decimal_shift": {
+        "n": 1,
+        "added": 1,
+        "detected": 1,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      },
+      "gauge_absolute_mixup": {
+        "n": 1,
+        "added": 1,
+        "detected": 1,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      }
+    },
+    "clean_values_added": 20,
+    "clean_values_named_by_checks": 3
+  },
+  "corruptions": [
+    {
+      "n": 1,
+      "type": "decimal_shift",
+      "page": 2,
+      "description": "175 -> 1750",
+      "original": {
+        "property": "solution_gor",
+        "value": 175.0,
+        "unit_as_printed": "cubic feet of gas at 14.696 PSIA and 60\u00b0F per barrel of separator oil at 45 PSIG and 56\u00b0F",
+        "test_type": "SEPARATOR",
+        "pressure": {
+          "value": 45.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 56.0,
+          "unit": "\u00b0F"
+        },
+        "basis": "per barrel of separator oil",
+        "sample_id": null,
+        "provenance": {
+          "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+          "page": 2,
+          "table_label": null,
+          "raw_snippet": "the producing gas/oil ratio was calculated to be 175 cubic feet of gas at 14.696 PSIA and 60\u00b0F per barrel of separator oil at 45 PSIG and 56\u00b0F.",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "solution_gor",
+        "value": 1750.0,
+        "unit_as_printed": "cubic feet of gas at 14.696 PSIA and 60\u00b0F per barrel of separator oil at 45 PSIG and 56\u00b0F",
+        "test_type": "SEPARATOR",
+        "pressure": {
+          "value": 45.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 56.0,
+          "unit": "\u00b0F"
+        },
+        "basis": "per barrel of separator oil",
+        "sample_id": null,
+        "provenance": {
+          "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+          "page": 2,
+          "table_label": null,
+          "raw_snippet": "the producing gas/oil ratio was calculated to be 175 cubic feet of gas at 14.696 PSIA and 60\u00b0F per barrel of separator oil at 45 PSIG and 56\u00b0F.",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "1",
+      "detected_by": [
+        "R1"
+      ]
+    },
+    {
+      "n": 2,
+      "type": "gauge_absolute_mixup",
+      "page": 9,
+      "description": "row pressure unit PSIG -> psia",
+      "original": {
+        "property": "oil_viscosity",
+        "value": 0.782,
+        "unit_as_printed": "Centipoise",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 200.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 310.0,
+          "unit": "\u00b0F"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+          "page": 9,
+          "table_label": "Viscosity Data at 310 \u00b0F. Calculated",
+          "raw_snippet": "200 0.782",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [
+          "calculated"
+        ],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_viscosity",
+        "value": 0.782,
+        "unit_as_printed": "Centipoise",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 200.0,
+          "unit": "psia"
+        },
+        "temperature": {
+          "value": 310.0,
+          "unit": "\u00b0F"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+          "page": 9,
+          "table_label": "Viscosity Data at 310 \u00b0F. Calculated",
+          "raw_snippet": "200 0.782",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [
+          "calculated"
+        ],
+        "label_source": null
+      },
+      "candidate": "19",
+      "detected_by": [
+        "R12"
+      ]
+    }
+  ]
+}

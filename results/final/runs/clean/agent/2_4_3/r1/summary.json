@@ -1,0 +1,67 @@
+{
+  "run_id": "agent-20261107-231400-8544",
+  "report_id": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 39,
+  "max_steps": 40,
+  "cost_usd": 0.037023,
+  "agent_cost_usd": 0.037023,
+  "extractor_cost_usd": 0.0,
+  "values": 126,
+  "record_changes": 160,
+  "tool_counts": {
+    "page_index": 1,
+    "read_page_text": 32,
+    "extract_from_page": 16,
+    "add_values": 7,
+    "list_values": 9,
+    "skip_page": 3,
+    "run_checks": 4,
+    "convert_units": 6,
+    "update_value": 34,
+    "submit": 1
+  },
+  "rereads": {
+    "4": 1,
+    "6": 1,
+    "7": 1,
+    "8": 1,
+    "12": 1,
+    "14": 1
+  },
+  "pages_extracted": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14
+  ],
+  "pages_skipped": {
+    "14": "p.14 is a plotted viscosity-vs-pressure graph (no numeric table); viscosity data already in p.7 table",
+    "2": "cover letter / narrative text (no new table values); out of steps",
+    "13": "graphical plot of gas liberated vs pressure (no numeric table); out of steps"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 94630,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/2_4_3/r1"
+}

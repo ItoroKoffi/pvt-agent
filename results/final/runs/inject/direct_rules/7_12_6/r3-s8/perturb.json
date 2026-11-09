@@ -1,0 +1,613 @@
+{
+  "settings": {
+    "report_id": "281_7_12_6_Reservoir_fluid_study_DST_NO_1",
+    "seed": 8,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-074222-f983",
+    "cost_usd": 0.0,
+    "values_offered": 125,
+    "corrupted": 10,
+    "realised_share": 0.08,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/direct_rules/7_12_6/r3-s8"
+  },
+  "metrics": {
+    "by_type": {
+      "decimal_shift": {
+        "n": 3,
+        "added": 3,
+        "detected": 3,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      },
+      "digit_swap": {
+        "n": 3,
+        "added": 3,
+        "detected": 0,
+        "detection_rate": 0.0,
+        "recovery_rate": null
+      },
+      "gauge_absolute_mixup": {
+        "n": 4,
+        "added": 4,
+        "detected": 4,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      }
+    },
+    "clean_values_added": 115,
+    "clean_values_named_by_checks": 24
+  },
+  "corruptions": [
+    {
+      "n": 1,
+      "type": "decimal_shift",
+      "page": 7,
+      "description": "0.9982 -> 9.982",
+      "original": {
+        "property": "relative_volume",
+        "value": 0.9982,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 1200.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 60.0,
+          "unit": "\u00b0F"
+        },
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 7,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 60\u00b0F.",
+          "raw_snippet": "1200 0.9982",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "relative_volume",
+        "value": 9.982,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 1200.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 60.0,
+          "unit": "\u00b0F"
+        },
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 7,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 60\u00b0F.",
+          "raw_snippet": "1200 0.9982",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "24",
+      "detected_by": [
+        "R7"
+      ]
+    },
+    {
+      "n": 2,
+      "type": "digit_swap",
+      "page": 8,
+      "description": "1316 -> 1136",
+      "original": {
+        "property": "bubble_point_pressure",
+        "value": 1316.0,
+        "unit_as_printed": "PSIG",
+        "test_type": "UNKNOWN",
+        "pressure": null,
+        "temperature": {
+          "value": 180.0,
+          "unit": "\u00b0F"
+        },
+        "basis": "Saturation pressure (bubble-point pressure) @ 180 \u00b0F",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 8,
+          "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+          "raw_snippet": "1. Saturation pressure (bubble-point pressure) 1316 PSIG @ 180 \u00b0F. V@ 180 \u00b0F.",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "bubble_point_pressure",
+        "value": 1136.0,
+        "unit_as_printed": "PSIG",
+        "test_type": "UNKNOWN",
+        "pressure": null,
+        "temperature": {
+          "value": 180.0,
+          "unit": "\u00b0F"
+        },
+        "basis": "Saturation pressure (bubble-point pressure) @ 180 \u00b0F",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 8,
+          "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+          "raw_snippet": "1. Saturation pressure (bubble-point pressure) 1316 PSIG @ 180 \u00b0F. V@ 180 \u00b0F.",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "45",
+      "detected_by": []
+    },
+    {
+      "n": 3,
+      "type": "gauge_absolute_mixup",
+      "page": 9,
+      "description": "row pressure unit PSIG -> psia",
+      "original": {
+        "property": "relative_volume",
+        "value": 0.9635,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 5000.0,
+          "unit": "PSIG"
+        },
+        "temperature": null,
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 9,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 180\u00b0F.",
+          "raw_snippet": "5000 PSIG Relative Volume 0.9635",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "relative_volume",
+        "value": 0.9635,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 5000.0,
+          "unit": "psia"
+        },
+        "temperature": null,
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 9,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 180\u00b0F.",
+          "raw_snippet": "5000 PSIG Relative Volume 0.9635",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "53",
+      "detected_by": [
+        "R9",
+        "R12"
+      ]
+    },
+    {
+      "n": 4,
+      "type": "decimal_shift",
+      "page": 9,
+      "description": "0.9983 -> 9.983",
+      "original": {
+        "property": "relative_volume",
+        "value": 0.9983,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 1500.0,
+          "unit": "PSIG"
+        },
+        "temperature": null,
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 9,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 180\u00b0F.",
+          "raw_snippet": "1500 PSIG Relative Volume 0.9983",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "relative_volume",
+        "value": 9.983,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 1500.0,
+          "unit": "PSIG"
+        },
+        "temperature": null,
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 9,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 180\u00b0F.",
+          "raw_snippet": "1500 PSIG Relative Volume 0.9983",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "59",
+      "detected_by": [
+        "R7"
+      ]
+    },
+    {
+      "n": 5,
+      "type": "digit_swap",
+      "page": 9,
+      "description": "1.1055 -> 1.0155",
+      "original": {
+        "property": "relative_volume",
+        "value": 1.1055,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 1058.0,
+          "unit": "PSIG"
+        },
+        "temperature": null,
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 9,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 180\u00b0F.",
+          "raw_snippet": "1058 PSIG Relative Volume 1.1055 Y Function 2.280",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "relative_volume",
+        "value": 1.0155,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 1058.0,
+          "unit": "PSIG"
+        },
+        "temperature": null,
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 9,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 180\u00b0F.",
+          "raw_snippet": "1058 PSIG Relative Volume 1.1055 Y Function 2.280",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "67",
+      "detected_by": []
+    },
+    {
+      "n": 6,
+      "type": "digit_swap",
+      "page": 9,
+      "description": "2.3039 -> 2.3309",
+      "original": {
+        "property": "relative_volume",
+        "value": 2.3039,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 398.0,
+          "unit": "PSIG"
+        },
+        "temperature": null,
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 9,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 180\u00b0F.",
+          "raw_snippet": "398 PSIG Relative Volume 2.3039 Y Function 1.703",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "relative_volume",
+        "value": 2.3309,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 398.0,
+          "unit": "PSIG"
+        },
+        "temperature": null,
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 9,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 180\u00b0F.",
+          "raw_snippet": "398 PSIG Relative Volume 2.3039 Y Function 1.703",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "75",
+      "detected_by": []
+    },
+    {
+      "n": 7,
+      "type": "gauge_absolute_mixup",
+      "page": 11,
+      "description": "row pressure unit PSIG -> psia",
+      "original": {
+        "property": "relative_volume",
+        "value": 0.9348,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 6000.0,
+          "unit": "PSIG"
+        },
+        "temperature": null,
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 11,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 300\u00b0F.",
+          "raw_snippet": "6000 PSIG Relative Volume 0.9348",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "relative_volume",
+        "value": 0.9348,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 6000.0,
+          "unit": "psia"
+        },
+        "temperature": null,
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 11,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 300\u00b0F.",
+          "raw_snippet": "6000 PSIG Relative Volume 0.9348",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "81",
+      "detected_by": [
+        "R12"
+      ]
+    },
+    {
+      "n": 8,
+      "type": "gauge_absolute_mixup",
+      "page": 11,
+      "description": "row pressure unit PSIG -> psia",
+      "original": {
+        "property": "relative_volume",
+        "value": 0.9459,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 5000.0,
+          "unit": "PSIG"
+        },
+        "temperature": null,
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 11,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 300\u00b0F.",
+          "raw_snippet": "5000 PSIG Relative Volume 0.9459",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "relative_volume",
+        "value": 0.9459,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 5000.0,
+          "unit": "psia"
+        },
+        "temperature": null,
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 11,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 300\u00b0F.",
+          "raw_snippet": "5000 PSIG Relative Volume 0.9459",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "82",
+      "detected_by": [
+        "R9",
+        "R12"
+      ]
+    },
+    {
+      "n": 9,
+      "type": "gauge_absolute_mixup",
+      "page": 11,
+      "description": "row pressure unit PSIG -> psia",
+      "original": {
+        "property": "relative_volume",
+        "value": 2.0922,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 588.0,
+          "unit": "PSIG"
+        },
+        "temperature": null,
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 11,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 300\u00b0F.",
+          "raw_snippet": "588 PSIG Relative Volume 2.0922 Y Function 1.540",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "relative_volume",
+        "value": 2.0922,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 588.0,
+          "unit": "psia"
+        },
+        "temperature": null,
+        "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure",
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 11,
+          "table_label": "PRESSURE-VOLUME RELATIONS AT 300\u00b0F.",
+          "raw_snippet": "588 PSIG Relative Volume 2.0922 Y Function 1.540",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "102",
+      "detected_by": [
+        "R12"
+      ]
+    },
+    {
+      "n": 10,
+      "type": "decimal_shift",
+      "page": 15,
+      "description": "0.293 -> 0.0293",
+      "original": {
+        "property": "oil_viscosity",
+        "value": 0.293,
+        "unit_as_printed": "Centipoise",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 1300.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 300.0,
+          "unit": "\u00b0F"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 15,
+          "table_label": "VISCOSITY DATA AT 300\u00b0F.",
+          "raw_snippet": "1300 0.293",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_viscosity",
+        "value": 0.0293,
+        "unit_as_printed": "Centipoise",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 1300.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 300.0,
+          "unit": "\u00b0F"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "281_7_12_6_Reservoir_fluid_study_DST_NO_1.pdf",
+          "page": 15,
+          "table_label": "VISCOSITY DATA AT 300\u00b0F.",
+          "raw_snippet": "1300 0.293",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "115",
+      "detected_by": [
+        "R2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "run_id": "perturb-norecovery-20261108-194056",
+  "report_id": "281_7_12_6_Reservoir_fluid_study_DST_NO_1",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": true,
+  "forced_submit": true,
+  "forced_submit_result": {
+    "submitted": true,
+    "values": 130,
+    "warnings_left": 4
+  },
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.030499,
+  "agent_cost_usd": 0.030499,
+  "extractor_cost_usd": 0.0,
+  "values": 130,
+  "record_changes": 152,
+  "tool_counts": {
+    "page_index": 5,
+    "read_page_text": 19,
+    "extract_from_page": 23,
+    "add_values": 8,
+    "skip_page": 8,
+    "list_values": 6,
+    "update_value": 24,
+    "search_report": 2,
+    "run_checks": 1
+  },
+  "rereads": {},
+  "pages_extracted": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "pages_skipped": {
+    "2": "Cover letter narrative; repeats table values (blend bubble points, DL Rs/Bo, viscosity range) already in tables",
+    "5": "Hydrocarbon composition (component mole/wt percents, component densities) - not a target property",
+    "13": "Graph/plot of differential vaporisation relative volume vs pressure (axis labels only, no tabulated values)",
+    "14": "Graph/plot of differential vaporisation solution GOR vs pressure (axis labels only)",
+    "16": "Graph of viscosity of reservoir fluid at 300F vs pressure (axis labels only, no tabulated values)",
+    "20": "out of steps",
+    "21": "out of steps",
+    "22": "out of steps"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 73776,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

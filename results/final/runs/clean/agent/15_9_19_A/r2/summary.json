@@ -1,0 +1,71 @@
+{
+  "run_id": "agent-20261108-013347-d090",
+  "report_id": "3145_15_9_19_A_COMPLETION_REPORT",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.035279,
+  "agent_cost_usd": 0.035279,
+  "extractor_cost_usd": 0.0,
+  "values": 13,
+  "record_changes": 30,
+  "tool_counts": {
+    "page_index": 2,
+    "read_page_text": 15,
+    "search_report": 13,
+    "extract_from_page": 13,
+    "add_values": 1,
+    "list_values": 5,
+    "remove_value": 4,
+    "skip_page": 15,
+    "run_checks": 5,
+    "update_value": 9,
+    "submit": 1
+  },
+  "rereads": {
+    "37": 1,
+    "38": 1,
+    "39": 6
+  },
+  "pages_extracted": [
+    37,
+    38,
+    39,
+    118
+  ],
+  "pages_skipped": {
+    "38": "Prose describing DST Test 2A/2B results (rates, pressures, comments); extractor found no tabulated target PVT values",
+    "37": "Formation pressure summary (MDT/pressure traverse by depth); no target PVT property values found",
+    "6": "List of figures/tables contents; no PVT data",
+    "35": "Pressure gradient plot (figure 3.1); no tabulated PVT values",
+    "118": "Cementing/plug operations table (temperatures at liner lap / 7\" casing / squeeze perforations, MD 4131-4844 m); drilling-operations data, not reservoir PVT values",
+    "11": "Conventional coring description / hydrocarbon shows prose; no PVT table values",
+    "31": "Hydrocarbon shows and chromatographic gas ratio narrative; no tabulated PVT values",
+    "46": "Drilling/mud operations narrative (stuck string); no PVT values",
+    "49": "Section 4.4.3 recommendations prose; no PVT values",
+    "52": "Section 4.5.3/4.5.4 recommendations prose; no PVT values",
+    "111": "MudCADE drilling fluids administration data sheet; not reservoir fluid PVT",
+    "112": "MudCADE drilling fluids administration data sheet; not reservoir fluid PVT",
+    "113": "MudCADE drilling fluids administration data sheet; not reservoir fluid PVT",
+    "115": "MudCADE drilling fluids properties table (sand %, funnel viscosity, mud weights); not reservoir fluid PVT",
+    "12": "out of steps; page 12 is coring/lithology description prose, no PVT table values found by search"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 69697,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/15_9_19_A/r2"
+}

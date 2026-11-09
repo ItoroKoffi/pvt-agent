@@ -1,0 +1,73 @@
+{
+  "run_id": "agent-20261108-021512-f2f7",
+  "report_id": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.018383,
+  "agent_cost_usd": 0.018383,
+  "extractor_cost_usd": 0.0,
+  "values": 131,
+  "record_changes": 131,
+  "tool_counts": {
+    "page_index": 5,
+    "extract_from_page": 23,
+    "read_page_text": 15,
+    "add_values": 7,
+    "list_values": 4,
+    "run_checks": 2,
+    "search_report": 2,
+    "skip_page": 5,
+    "submit": 1
+  },
+  "rereads": {
+    "5": 2,
+    "6": 2,
+    "12": 1,
+    "14": 1,
+    "17": 1,
+    "19": 1,
+    "22": 1
+  },
+  "pages_extracted": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    17,
+    19,
+    22
+  ],
+  "pages_skipped": {
+    "12": "Table 9 duplicate: component mole-fraction composition of separator streams (no target PVT properties)",
+    "22": "Table 9: component mole-fraction composition of separator streams and reservoir fluid (no target PVT properties)",
+    "14": "Figure 2: plot of experimental gas solubility and relative oil volume vs pressure (no tabulated values)",
+    "17": "Cover letter from Statoil requesting analyses (Norwegian text, no PVT data)",
+    "21": "out of steps: p.21 is a repeated separator-stream analysis/composition listing (Table 9 duplicate); no new target PVT properties, all summary/separator values already captured from pp.4, 10, 11"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 47104,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/34_10_3/r2"
+}

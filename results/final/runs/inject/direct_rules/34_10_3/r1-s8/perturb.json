@@ -1,0 +1,87 @@
+{
+  "settings": {
+    "report_id": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE",
+    "seed": 8,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-011431-a270",
+    "cost_usd": 0.0,
+    "values_offered": 9,
+    "corrupted": 1,
+    "realised_share": 0.111,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/direct_rules/34_10_3/r1-s8"
+  },
+  "metrics": {
+    "by_type": {
+      "digit_swap": {
+        "n": 1,
+        "added": 1,
+        "detected": 1,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      }
+    },
+    "clean_values_added": 8,
+    "clean_values_named_by_checks": 4
+  },
+  "corruptions": [
+    {
+      "n": 1,
+      "type": "digit_swap",
+      "page": 4,
+      "description": "218.3 -> 281.3",
+      "original": {
+        "property": "bubble_point_pressure",
+        "value": 218.3,
+        "unit_as_printed": "bar",
+        "test_type": "UNKNOWN",
+        "pressure": null,
+        "temperature": {
+          "value": 346.45,
+          "unit": "\u00b0K"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+          "page": 4,
+          "table_label": "Table 1. Summary of Fluid Properties",
+          "raw_snippet": "218.3 bar at 346.45\u00b0K",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "bubble_point_pressure",
+        "value": 281.3,
+        "unit_as_printed": "bar",
+        "test_type": "UNKNOWN",
+        "pressure": null,
+        "temperature": {
+          "value": 346.45,
+          "unit": "\u00b0K"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+          "page": 4,
+          "table_label": "Table 1. Summary of Fluid Properties",
+          "raw_snippet": "218.3 bar at 346.45\u00b0K",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "0",
+      "detected_by": [
+        "R1"
+      ]
+    }
+  ]
+}

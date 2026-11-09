@@ -1,0 +1,150 @@
+{
+  "settings": {
+    "report_id": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE",
+    "seed": 7,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-072450-a375",
+    "cost_usd": 0.0,
+    "values_offered": 10,
+    "corrupted": 2,
+    "realised_share": 0.2,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/direct_rules/34_10_3/r3-s7"
+  },
+  "metrics": {
+    "by_type": {
+      "decimal_shift": {
+        "n": 1,
+        "added": 1,
+        "detected": 1,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      },
+      "digit_swap": {
+        "n": 1,
+        "added": 1,
+        "detected": 1,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      }
+    },
+    "clean_values_added": 8,
+    "clean_values_named_by_checks": 3
+  },
+  "corruptions": [
+    {
+      "n": 1,
+      "type": "digit_swap",
+      "page": 3,
+      "description": "1.706 -> 1.760",
+      "original": {
+        "property": "oil_viscosity",
+        "value": 1.706,
+        "unit_as_printed": "mPa-s",
+        "test_type": "DL",
+        "pressure": {
+          "value": 400.0,
+          "unit": "bar"
+        },
+        "temperature": null,
+        "basis": "during differential depletion",
+        "sample_id": null,
+        "provenance": {
+          "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+          "page": 3,
+          "table_label": null,
+          "raw_snippet": "The viscosity of the liquid phase decreased from a value of 1.706 mPa-s at 400 bar",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_viscosity",
+        "value": 1.76,
+        "unit_as_printed": "mPa-s",
+        "test_type": "DL",
+        "pressure": {
+          "value": 400.0,
+          "unit": "bar"
+        },
+        "temperature": null,
+        "basis": "during differential depletion",
+        "sample_id": null,
+        "provenance": {
+          "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+          "page": 3,
+          "table_label": null,
+          "raw_snippet": "The viscosity of the liquid phase decreased from a value of 1.706 mPa-s at 400 bar",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "6",
+      "detected_by": [
+        "R1"
+      ]
+    },
+    {
+      "n": 2,
+      "type": "decimal_shift",
+      "page": 4,
+      "description": "218.3 -> 21.83",
+      "original": {
+        "property": "bubble_point_pressure",
+        "value": 218.3,
+        "unit_as_printed": "bar",
+        "test_type": "UNKNOWN",
+        "pressure": null,
+        "temperature": {
+          "value": 346.45,
+          "unit": "\u00b0K"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+          "page": 4,
+          "table_label": "Table 1. Summary of Fluid Properties",
+          "raw_snippet": "218.3 bar at 346.45\u00b0K 1. Bubble point pressure",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "bubble_point_pressure",
+        "value": 21.830000000000002,
+        "unit_as_printed": "bar",
+        "test_type": "UNKNOWN",
+        "pressure": null,
+        "temperature": {
+          "value": 346.45,
+          "unit": "\u00b0K"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.pdf",
+          "page": 4,
+          "table_label": "Table 1. Summary of Fluid Properties",
+          "raw_snippet": "218.3 bar at 346.45\u00b0K 1. Bubble point pressure",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "0",
+      "detected_by": [
+        "R1"
+      ]
+    }
+  ]
+}

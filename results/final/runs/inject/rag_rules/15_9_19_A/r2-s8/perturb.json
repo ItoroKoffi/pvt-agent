@@ -1,0 +1,82 @@
+{
+  "settings": {
+    "report_id": "3145_15_9_19_A_COMPLETION_REPORT",
+    "seed": 8,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/rag-20261108-024349-036d",
+    "cost_usd": 0.0,
+    "values_offered": 19,
+    "corrupted": 1,
+    "realised_share": 0.053,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/rag_rules/15_9_19_A/r2-s8"
+  },
+  "metrics": {
+    "by_type": {
+      "unit_swap": {
+        "n": 1,
+        "added": 1,
+        "detected": 1,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      }
+    },
+    "clean_values_added": 18,
+    "clean_values_named_by_checks": 6
+  },
+  "corruptions": [
+    {
+      "n": 1,
+      "type": "unit_swap",
+      "page": 39,
+      "description": "unit bar -> kg/m3",
+      "original": {
+        "property": "reservoir_pressure",
+        "value": 336.5,
+        "unit_as_printed": "bar",
+        "test_type": "DST",
+        "pressure": null,
+        "temperature": null,
+        "basis": "estimated initial pressure +/- 0.5 bar",
+        "sample_id": "2A",
+        "provenance": {
+          "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+          "page": 39,
+          "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+          "raw_snippet": "Estimated initial pressure 336.5 bar +/- 0.5 bar",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "reservoir_pressure",
+        "value": 336.5,
+        "unit_as_printed": "kg/m3",
+        "test_type": "DST",
+        "pressure": null,
+        "temperature": null,
+        "basis": "estimated initial pressure +/- 0.5 bar",
+        "sample_id": "2A",
+        "provenance": {
+          "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+          "page": 39,
+          "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+          "raw_snippet": "Estimated initial pressure 336.5 bar +/- 0.5 bar",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "16",
+      "detected_by": [
+        "R1",
+        "R12"
+      ]
+    }
+  ]
+}

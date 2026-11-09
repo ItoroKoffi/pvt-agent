@@ -1,0 +1,71 @@
+{
+  "run_id": "perturb-agent-20261108-093957",
+  "report_id": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": true,
+  "forced_submit": true,
+  "forced_submit_result": {
+    "submitted": true,
+    "values": 131,
+    "warnings_left": 20
+  },
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.033225,
+  "agent_cost_usd": 0.033225,
+  "extractor_cost_usd": 0.0,
+  "values": 131,
+  "record_changes": 167,
+  "tool_counts": {
+    "page_index": 4,
+    "read_page_text": 30,
+    "extract_from_page": 22,
+    "add_values": 7,
+    "skip_page": 4,
+    "run_checks": 3,
+    "convert_units": 7,
+    "list_values": 1,
+    "update_value": 36
+  },
+  "rereads": {
+    "3": 1,
+    "4": 2,
+    "6": 2,
+    "7": 2,
+    "8": 1,
+    "10": 1,
+    "11": 1
+  },
+  "pages_extracted": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "pages_skipped": {
+    "10": "Hydrocarbon (component) analysis of reservoir fluid sample - composition table, not a target PVT property table",
+    "11": "Pressure-volume relations plot (graph only, no tabular data)",
+    "12": "Differential liberation graph (plot axes only, no tabular data)",
+    "13": "Viscosity vs pressure plot (graph axes only, no tabular data)"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 84401,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

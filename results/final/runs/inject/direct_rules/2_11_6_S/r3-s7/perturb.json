@@ -1,0 +1,200 @@
+{
+  "settings": {
+    "report_id": "289_2_11_6_S_PVT_study_DST1_3875-3900m",
+    "seed": 7,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-064556-7348",
+    "cost_usd": 0.0,
+    "values_offered": 13,
+    "corrupted": 3,
+    "realised_share": 0.231,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/direct_rules/2_11_6_S/r3-s7"
+  },
+  "metrics": {
+    "by_type": {
+      "digit_swap": {
+        "n": 1,
+        "added": 1,
+        "detected": 1,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      },
+      "unit_swap": {
+        "n": 2,
+        "added": 2,
+        "detected": 2,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      }
+    },
+    "clean_values_added": 10,
+    "clean_values_named_by_checks": 3
+  },
+  "corruptions": [
+    {
+      "n": 1,
+      "type": "digit_swap",
+      "page": 4,
+      "description": "6950 -> 6590",
+      "original": {
+        "property": "reservoir_pressure",
+        "value": 6950.0,
+        "unit_as_printed": "PSIG",
+        "test_type": "UNKNOWN",
+        "pressure": null,
+        "temperature": null,
+        "basis": "initial reservoir conditions",
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 4,
+          "table_label": "SUMMARY AND MAIN RESULTS",
+          "raw_snippet": "6950 PSIG 225 FP",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "reservoir_pressure",
+        "value": 6590.0,
+        "unit_as_printed": "PSIG",
+        "test_type": "UNKNOWN",
+        "pressure": null,
+        "temperature": null,
+        "basis": "initial reservoir conditions",
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 4,
+          "table_label": "SUMMARY AND MAIN RESULTS",
+          "raw_snippet": "6950 PSIG 225 FP",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "0",
+      "detected_by": [
+        "R9"
+      ]
+    },
+    {
+      "n": 2,
+      "type": "unit_swap",
+      "page": 5,
+      "description": "unit Std Cu Ft/bbi -> PSIG",
+      "original": {
+        "property": "solution_gor",
+        "value": 631.1,
+        "unit_as_printed": "Std Cu Ft/bbi",
+        "test_type": "SEPARATOR",
+        "pressure": {
+          "value": 105.0,
+          "unit": "PSTG"
+        },
+        "temperature": {
+          "value": 56.0,
+          "unit": "F"
+        },
+        "basis": "separator",
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 5,
+          "table_label": "TABLE 1",
+          "raw_snippet": "GeLeR 631.1 Std Cu Ft/bbi",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "solution_gor",
+        "value": 631.1,
+        "unit_as_printed": "PSIG",
+        "test_type": "SEPARATOR",
+        "pressure": {
+          "value": 105.0,
+          "unit": "PSTG"
+        },
+        "temperature": {
+          "value": 56.0,
+          "unit": "F"
+        },
+        "basis": "separator",
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 5,
+          "table_label": "TABLE 1",
+          "raw_snippet": "GeLeR 631.1 Std Cu Ft/bbi",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "7",
+      "detected_by": [
+        "R1"
+      ]
+    },
+    {
+      "n": 3,
+      "type": "unit_swap",
+      "page": 16,
+      "description": "unit \u00b0F -> psig",
+      "original": {
+        "property": "reservoir_temperature",
+        "value": 225.0,
+        "unit_as_printed": "\u00b0F",
+        "test_type": "UNKNOWN",
+        "pressure": null,
+        "temperature": null,
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 16,
+          "table_label": "DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+          "raw_snippet": "DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "reservoir_temperature",
+        "value": 225.0,
+        "unit_as_printed": "psig",
+        "test_type": "UNKNOWN",
+        "pressure": null,
+        "temperature": null,
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+          "page": 16,
+          "table_label": "DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+          "raw_snippet": "DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "11",
+      "detected_by": [
+        "R1"
+      ]
+    }
+  ]
+}

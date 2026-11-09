@@ -1,0 +1,62 @@
+{
+  "run_id": "perturb-agent-20261108-080609",
+  "report_id": "3145_15_9_19_A_COMPLETION_REPORT",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.03304,
+  "agent_cost_usd": 0.03304,
+  "extractor_cost_usd": 0.0,
+  "values": 17,
+  "record_changes": 34,
+  "tool_counts": {
+    "page_index": 2,
+    "read_page_text": 20,
+    "extract_from_page": 11,
+    "add_values": 2,
+    "list_values": 12,
+    "run_checks": 6,
+    "search_report": 14,
+    "skip_page": 15,
+    "update_value": 17,
+    "submit": 1
+  },
+  "rereads": {
+    "39": 8
+  },
+  "pages_extracted": [
+    39
+  ],
+  "pages_skipped": {
+    "37": "Prose section 3.3/3.4 Formation Pressure Summary & FMT sampling narrative; no PVT table values",
+    "6": "Table of contents list of figures/tables; no PVT data",
+    "11": "Section 1.5 coring / conventional core data tables; no PVT data",
+    "12": "Section 1.5.7 logging / electrical properties table; no PVT data",
+    "31": "Hydrocarbon shows / chromatography cut table; no PVT data",
+    "35": "Pressure gradient vs stratigraphy chart (figure), no PVT table values",
+    "38": "Prose section 3.4.2 DST objectives/sampling narrative; no PVT table values",
+    "46": "Section 4.4 recommendations / drilling data table; no PVT values",
+    "49": "Section 4.4.3/4.4.4 recommendations text table; no PVT values",
+    "52": "Section 4.5.3/4.5.4 recommendations text; no PVT values",
+    "111": "MudCADE drilling-fluids administration data; no PVT values",
+    "112": "MudCADE drilling-fluids administration data; no PVT values",
+    "113": "MudCADE drilling-fluids administration data; no PVT values",
+    "115": "MudCADE drilling-fluids administration data; no PVT values",
+    "118": "Halliburton cementing parameters summary; no PVT values"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 70969,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

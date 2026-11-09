@@ -1,0 +1,16 @@
+OpenRouter balance: $17.53 left of $25.00 ($7.47 used)
+  free-model requests left today: 970
+OpenRouter balance: $17.47 left of $25.00 ($7.53 used)
+  free-model requests left today: 947
+{"report_id": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE", "seed": 7, "share": 0.1, "system": "agent", "status": "submitted", "steps": 40, "cost_usd": 0.035921, "values_offered": 117, "corrupted": 10, "realised_share": 0.085}
+corrupted 10 of 117 values offered: realised share 8.5% (nominal 10%, seed 7)
+type                     n added  det  det% score  rec  rec%
+------------------------------------------------------------
+decimal_shift            4     3    3   100     2    1    50
+digit_swap               4     4    4   100     3    0     0
+dl_corrected_mixup       1     1    1   100     0    0     -
+unit_swap                1     0    0     -     1    0     0
+ALL                     10     8    8   100     6    1    17
+clean values named by a check: 102 of 109
+false fixes: 1 of 74 correct values (1 of them changed by the agent)
+-> /Users/itorokoffi/Desktop/CSC_Project/runs/perturb-agent-20261108-184443/perturb.json

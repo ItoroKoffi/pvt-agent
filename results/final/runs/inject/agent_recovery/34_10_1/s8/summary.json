@@ -1,0 +1,66 @@
+{
+  "run_id": "perturb-agent-20261108-181503",
+  "report_id": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample",
+  "status": "step_budget",
+  "submitted": false,
+  "hit_step_budget": true,
+  "forced_submit": true,
+  "forced_submit_result": {
+    "error": "these errors need an 'unresolved: <why>' flag on one of their values (update_value flags) or a fix",
+    "errors": [
+      "R2 on ['v78']: solution_gor 1058 m\u00b3/m\u00b3 (FLASH at 1 atm, p.2) = 5940.23 scf/bbl is outside 0-3000; it would fit if the unit were scf/STB"
+    ]
+  },
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.052852,
+  "agent_cost_usd": 0.052852,
+  "extractor_cost_usd": 0.0,
+  "values": 109,
+  "record_changes": 231,
+  "tool_counts": {
+    "page_index": 2,
+    "extract_from_page": 17,
+    "read_page_text": 14,
+    "add_values": 6,
+    "run_checks": 7,
+    "list_values": 14,
+    "convert_units": 7,
+    "search_report": 1,
+    "update_value": 122,
+    "skip_page": 1
+  },
+  "rereads": {
+    "2": 1,
+    "5": 1,
+    "6": 2,
+    "7": 1,
+    "9": 2
+  },
+  "pages_extracted": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13
+  ],
+  "pages_skipped": {
+    "13": "Narrative/discussion page (DST no. 2 reservoir fluid analysis commentary); extraction returned no table values not already on p.2-p.10"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 135347,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

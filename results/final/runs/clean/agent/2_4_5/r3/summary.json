@@ -1,0 +1,69 @@
+{
+  "run_id": "agent-20261108-044037-f379",
+  "report_id": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 39,
+  "max_steps": 40,
+  "cost_usd": 0.028057,
+  "agent_cost_usd": 0.028057,
+  "extractor_cost_usd": 0.0,
+  "values": 136,
+  "record_changes": 174,
+  "tool_counts": {
+    "page_index": 2,
+    "read_page_text": 17,
+    "extract_from_page": 15,
+    "add_values": 7,
+    "list_values": 3,
+    "search_report": 2,
+    "skip_page": 5,
+    "run_checks": 4,
+    "convert_units": 10,
+    "update_value": 38,
+    "submit": 1
+  },
+  "rereads": {
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1
+  },
+  "pages_extracted": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "pages_skipped": {
+    "10": "Hydrocarbon composition of reservoir fluid (mol %, wt %, densities per component) - not a target PVT table",
+    "11": "Pressure-volume relations plot (graph of V/Vb vs pressure), no tabular values",
+    "12": "Differential vaporization plot (gas liberated vs relative liquid volume), no tabular values",
+    "13": "Viscosity vs pressure plot, no tabular values",
+    "1": "Cover letter/transmittal page of the report; out of steps, no separate table values"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 67213,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/2_4_5/r3"
+}

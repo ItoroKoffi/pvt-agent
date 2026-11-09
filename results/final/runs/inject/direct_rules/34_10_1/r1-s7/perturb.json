@@ -1,0 +1,348 @@
+{
+  "settings": {
+    "report_id": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample",
+    "seed": 7,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-010354-88ac",
+    "cost_usd": 0.0,
+    "values_offered": 14,
+    "corrupted": 5,
+    "realised_share": 0.357,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/direct_rules/34_10_1/r1-s7"
+  },
+  "metrics": {
+    "by_type": {
+      "decimal_shift": {
+        "n": 2,
+        "added": 2,
+        "detected": 2,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      },
+      "digit_swap": {
+        "n": 3,
+        "added": 3,
+        "detected": 3,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      }
+    },
+    "clean_values_added": 9,
+    "clean_values_named_by_checks": 9
+  },
+  "corruptions": [
+    {
+      "n": 1,
+      "type": "decimal_shift",
+      "page": 9,
+      "description": "1.256 -> 12.56",
+      "original": {
+        "property": "oil_viscosity",
+        "value": 1.256,
+        "unit_as_printed": "CENTIPOISE",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 392.7,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 9,
+          "table_label": "TABLE 6. Viscosity of reservoir fluid vs pressure at 71.67\u00b0C (161\u00b0F)",
+          "raw_snippet": "392.7 (5696) 1.256",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_viscosity",
+        "value": 12.56,
+        "unit_as_printed": "CENTIPOISE",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 392.7,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 9,
+          "table_label": "TABLE 6. Viscosity of reservoir fluid vs pressure at 71.67\u00b0C (161\u00b0F)",
+          "raw_snippet": "392.7 (5696) 1.256",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "0",
+      "detected_by": [
+        "R1"
+      ]
+    },
+    {
+      "n": 2,
+      "type": "digit_swap",
+      "page": 9,
+      "description": "1.135 -> 1.315",
+      "original": {
+        "property": "oil_viscosity",
+        "value": 1.135,
+        "unit_as_printed": "CENTIPOISE",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 293.9,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 9,
+          "table_label": "TABLE 6. Viscosity of reservoir fluid vs pressure at 71.67\u00b0C (161\u00b0F)",
+          "raw_snippet": "293.9 (4263) 1.135",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_viscosity",
+        "value": 1.315,
+        "unit_as_printed": "CENTIPOISE",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 293.9,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 9,
+          "table_label": "TABLE 6. Viscosity of reservoir fluid vs pressure at 71.67\u00b0C (161\u00b0F)",
+          "raw_snippet": "293.9 (4263) 1.135",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "4",
+      "detected_by": [
+        "R1"
+      ]
+    },
+    {
+      "n": 3,
+      "type": "digit_swap",
+      "page": 9,
+      "description": "1.08 -> 1.80",
+      "original": {
+        "property": "oil_viscosity",
+        "value": 1.08,
+        "unit_as_printed": "CENTIPOISE",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 260.2,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 9,
+          "table_label": "TABLE 6. Viscosity of reservoir fluid vs pressure at 71.67\u00b0C (161\u00b0F)",
+          "raw_snippet": "260.2 (3774) 1.080",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_viscosity",
+        "value": 1.8,
+        "unit_as_printed": "CENTIPOISE",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 260.2,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 9,
+          "table_label": "TABLE 6. Viscosity of reservoir fluid vs pressure at 71.67\u00b0C (161\u00b0F)",
+          "raw_snippet": "260.2 (3774) 1.080",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "6",
+      "detected_by": [
+        "R1"
+      ]
+    },
+    {
+      "n": 4,
+      "type": "decimal_shift",
+      "page": 9,
+      "description": "1.085 -> 10.85",
+      "original": {
+        "property": "oil_viscosity",
+        "value": 1.085,
+        "unit_as_printed": "CENTIPOISE",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 246.1,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 9,
+          "table_label": "TABLE 6. Viscosity of reservoir fluid vs pressure at 71.67\u00b0C (161\u00b0F)",
+          "raw_snippet": "246.1 (3570) 1.085",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_viscosity",
+        "value": 10.85,
+        "unit_as_printed": "CENTIPOISE",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 246.1,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 9,
+          "table_label": "TABLE 6. Viscosity of reservoir fluid vs pressure at 71.67\u00b0C (161\u00b0F)",
+          "raw_snippet": "246.1 (3570) 1.085",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "7",
+      "detected_by": [
+        "R1"
+      ]
+    },
+    {
+      "n": 5,
+      "type": "digit_swap",
+      "page": 9,
+      "description": "1.169 -> 1.619",
+      "original": {
+        "property": "oil_viscosity",
+        "value": 1.169,
+        "unit_as_printed": "CENTIPOISE",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 214.6,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 9,
+          "table_label": "TABLE 6. Viscosity of reservoir fluid vs pressure at 71.67\u00b0C (161\u00b0F)",
+          "raw_snippet": "214.6 (3115) 1.169 0.0190 61.5",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_viscosity",
+        "value": 1.619,
+        "unit_as_printed": "CENTIPOISE",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 214.6,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 9,
+          "table_label": "TABLE 6. Viscosity of reservoir fluid vs pressure at 71.67\u00b0C (161\u00b0F)",
+          "raw_snippet": "214.6 (3115) 1.169 0.0190 61.5",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "8",
+      "detected_by": [
+        "R1"
+      ]
+    }
+  ]
+}

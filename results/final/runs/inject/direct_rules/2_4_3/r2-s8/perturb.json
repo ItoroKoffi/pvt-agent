@@ -1,0 +1,225 @@
+{
+  "settings": {
+    "report_id": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6",
+    "seed": 8,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-032709-f155",
+    "cost_usd": 0.0,
+    "values_offered": 24,
+    "corrupted": 3,
+    "realised_share": 0.125,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/direct_rules/2_4_3/r2-s8"
+  },
+  "metrics": {
+    "by_type": {
+      "decimal_shift": {
+        "n": 1,
+        "added": 1,
+        "detected": 1,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      },
+      "digit_swap": {
+        "n": 1,
+        "added": 1,
+        "detected": 1,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      },
+      "gauge_absolute_mixup": {
+        "n": 1,
+        "added": 1,
+        "detected": 1,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      }
+    },
+    "clean_values_added": 21,
+    "clean_values_named_by_checks": 15
+  },
+  "corruptions": [
+    {
+      "n": 1,
+      "type": "gauge_absolute_mixup",
+      "page": 3,
+      "description": "unit psig -> psia",
+      "original": {
+        "property": "bubble_point_pressure",
+        "value": 5990.0,
+        "unit_as_printed": "psig",
+        "test_type": "CCE",
+        "pressure": null,
+        "temperature": {
+          "value": 268.0,
+          "unit": "\u00b0F"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+          "page": 3,
+          "table_label": "Reservoir Fluid Study cover letter (Page Two)",
+          "raw_snippet": "The saturation pressure of the fluid was measured to be 5990 psig at the reservoir temperature of 268\u00b0 F.",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "bubble_point_pressure",
+        "value": 5990.0,
+        "unit_as_printed": "psia",
+        "test_type": "CCE",
+        "pressure": null,
+        "temperature": {
+          "value": 268.0,
+          "unit": "\u00b0F"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+          "page": 3,
+          "table_label": "Reservoir Fluid Study cover letter (Page Two)",
+          "raw_snippet": "The saturation pressure of the fluid was measured to be 5990 psig at the reservoir temperature of 268\u00b0 F.",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "1",
+      "detected_by": [
+        "R8"
+      ]
+    },
+    {
+      "n": 2,
+      "type": "digit_swap",
+      "page": 9,
+      "description": "0.7386 -> 0.7368",
+      "original": {
+        "property": "oil_density",
+        "value": 0.7386,
+        "unit_as_printed": "Gms/Cc",
+        "test_type": "DL",
+        "pressure": {
+          "value": 1500.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 268.0,
+          "unit": "\u00b0F"
+        },
+        "basis": "residual oil",
+        "sample_id": null,
+        "provenance": {
+          "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+          "page": 9,
+          "table_label": "Differential Pressure Depletion at 268\u00b0 F.",
+          "raw_snippet": "1500 0. 7386",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_density",
+        "value": 0.7368,
+        "unit_as_printed": "Gms/Cc",
+        "test_type": "DL",
+        "pressure": {
+          "value": 1500.0,
+          "unit": "PSIG"
+        },
+        "temperature": {
+          "value": 268.0,
+          "unit": "\u00b0F"
+        },
+        "basis": "residual oil",
+        "sample_id": null,
+        "provenance": {
+          "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+          "page": 9,
+          "table_label": "Differential Pressure Depletion at 268\u00b0 F.",
+          "raw_snippet": "1500 0. 7386",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "13",
+      "detected_by": [
+        "R1"
+      ]
+    },
+    {
+      "n": 3,
+      "type": "decimal_shift",
+      "page": 10,
+      "description": "0.7 -> 7",
+      "original": {
+        "property": "gas_gravity",
+        "value": 0.7,
+        "unit_as_printed": null,
+        "test_type": "SEPARATOR",
+        "pressure": {
+          "value": 1000.0,
+          "unit": "PSI GAUGE"
+        },
+        "temperature": {
+          "value": 150.0,
+          "unit": "oF"
+        },
+        "basis": "separator gas",
+        "sample_id": null,
+        "provenance": {
+          "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+          "page": 10,
+          "table_label": "SEPARATOR TESTS OF Reservoir Fluid SAMPLE",
+          "raw_snippet": "1000 150 1108 1278 1,153 0.700 to",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "gas_gravity",
+        "value": 7.0,
+        "unit_as_printed": null,
+        "test_type": "SEPARATOR",
+        "pressure": {
+          "value": 1000.0,
+          "unit": "PSI GAUGE"
+        },
+        "temperature": {
+          "value": 150.0,
+          "unit": "oF"
+        },
+        "basis": "separator gas",
+        "sample_id": null,
+        "provenance": {
+          "file": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.pdf",
+          "page": 10,
+          "table_label": "SEPARATOR TESTS OF Reservoir Fluid SAMPLE",
+          "raw_snippet": "1000 150 1108 1278 1,153 0.700 to",
+          "extraction_method": "ocr_text",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "20",
+      "detected_by": [
+        "R2"
+      ]
+    }
+  ]
+}

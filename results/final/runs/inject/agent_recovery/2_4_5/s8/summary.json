@@ -1,0 +1,70 @@
+{
+  "run_id": "perturb-agent-20261108-094012",
+  "report_id": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4",
+  "status": "step_budget",
+  "submitted": false,
+  "hit_step_budget": true,
+  "forced_submit": true,
+  "forced_submit_result": {
+    "error": "these errors need an 'unresolved: <why>' flag on one of their values (update_value flags) or a fix",
+    "errors": [
+      "R6 on ['v10']: largest DL Bo (2.292) is at 6515 psia, not at Pb (5549 psia)"
+    ]
+  },
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.046998,
+  "agent_cost_usd": 0.046998,
+  "extractor_cost_usd": 0.0,
+  "values": 133,
+  "record_changes": 176,
+  "tool_counts": {
+    "page_index": 4,
+    "extract_from_page": 23,
+    "read_page_text": 17,
+    "add_values": 8,
+    "list_values": 14,
+    "run_checks": 6,
+    "search_report": 3,
+    "convert_units": 7,
+    "update_value": 41,
+    "remove_value": 1,
+    "skip_page": 1
+  },
+  "rereads": {
+    "4": 2,
+    "5": 4,
+    "6": 1,
+    "7": 1,
+    "9": 1,
+    "10": 1,
+    "11": 1
+  },
+  "pages_extracted": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "pages_skipped": {
+    "13": "plot page (viscosity vs pressure curves), no tabular target values; out of steps"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 120267,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

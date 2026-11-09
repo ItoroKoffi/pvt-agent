@@ -1,0 +1,70 @@
+{
+  "run_id": "agent-20261108-014348-7681",
+  "report_id": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": true,
+  "forced_submit": true,
+  "forced_submit_result": {
+    "submitted": true,
+    "values": 114,
+    "warnings_left": 7
+  },
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.031747,
+  "agent_cost_usd": 0.031747,
+  "extractor_cost_usd": 0.0,
+  "values": 114,
+  "record_changes": 158,
+  "tool_counts": {
+    "page_index": 4,
+    "extract_from_page": 16,
+    "read_page_text": 17,
+    "add_values": 8,
+    "list_values": 6,
+    "search_report": 2,
+    "skip_page": 3,
+    "run_checks": 4,
+    "convert_units": 12,
+    "update_value": 44
+  },
+  "rereads": {
+    "4": 2,
+    "6": 1,
+    "8": 1
+  },
+  "pages_extracted": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "pages_skipped": {
+    "13": "plot pages (differential vaporization and viscosity curves), no tabular values",
+    "12": "plot page (pressure-volume relations graph); the 5990 psig saturation annotation duplicates the tabulated bubble point on p.6",
+    "14": "plot page (viscosity vs pressure curve), no tabular values"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 63688,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/2_4_3/r2"
+}

@@ -1,0 +1,14 @@
+OpenRouter balance: $18.68 left of $25.00 ($6.32 used)
+  free-model requests left today: 864
+baseline rag, extractor nvidia/nemotron-3.5-super-vl:free
+rag: 21 values, 5 calls (0 failed, 0 cut off), 0 without a valid page, $0.0000, 71041 + 40641 tokens -> /Users/itorokoffi/Desktop/CSC_Project/runs/rag-20261108-000609-383d
+property                   gold pred match value% unit% recall% prec% page%
+---------------------------------------------------------------------------
+bubble_point_pressure         2    2     0      -     -       0     0     -
+gas_gravity                   2    2     2    100     0     100   100   100
+oil_density                   2    2     0      -     -       0     0     -
+oil_viscosity                 2    2     0      -     -       0     0     -
+reservoir_pressure            3    3     3    100   100     100   100   100
+reservoir_temperature         0    4     0      -     -       -     0     -
+solution_gor                  4    6     4    100   100     100    67   100
+OVERALL                      15   21     9    100    78      60    43   100

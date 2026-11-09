@@ -1,0 +1,3004 @@
+{
+  "schema_version": "1.0",
+  "report_id": "28_04_7_8_3_Reservoir_Fluid_Study_DST1",
+  "wellbore": "7/8-3",
+  "document_name": "28_04_7_8_3_Reservoir_Fluid_Study_DST1",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "baseline rag (nvidia/nemotron-3.5-super-vl:free)",
+  "created_at": "2026-11-08T12:45:55.722543Z",
+  "notes": "run rag-20261108-062919-0884",
+  "values": [
+    {
+      "property": "bubble_point_pressure",
+      "value": 1274.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 6,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "1. Saturation pressure (bubble-point pressure) ... 1274 ... PSIG @ 310 ... °F.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 7.4e-6,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 8602.0,
+        "unit": "PSI"
+      },
+      "temperature": null,
+      "basis": "From 8602 PSI to 7000 PSI",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 6,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From...8602....PSI to...7000....PSI = .7.40 x 10^-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 8.68e-6,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 7000.0,
+        "unit": "PSI"
+      },
+      "temperature": null,
+      "basis": "From 7000 PSI to 5000 PSI",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 6,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From...7000....PSI to...5000....PSI = .8.68 x 10^-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00001075,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 5000.0,
+        "unit": "PSI"
+      },
+      "temperature": null,
+      "basis": "From 5000 PSI to 3000 PSI",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 6,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From...5000....PSI to...3000....PSI = .10.75 x 10^-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00001294,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3000.0,
+        "unit": "PSI"
+      },
+      "temperature": null,
+      "basis": "From 3000 PSI to 2000 PSI",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 6,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From...3000....PSI to...2000....PSI = .12.94 x 10^-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 0.00001488,
+      "unit_as_printed": "Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 2000.0,
+        "unit": "PSI"
+      },
+      "temperature": null,
+      "basis": "From 2000 PSI to 1274 PSI",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 6,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "From...2000....PSI to...1274....PSI = .14.88 x 10^-6",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_pressure",
+      "value": 8602.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 4,
+        "table_label": "WELL CHARACTERISTICS",
+        "raw_snippet": "Last Reservoir Pressure ... 8602 ... PSIG @ ... Ft.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 310.0,
+      "unit_as_printed": "°F",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 4,
+        "table_label": "WELL CHARACTERISTICS",
+        "raw_snippet": "Reservoir Temperature ... 310 ... °F @ ... Ft.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.88,
+      "unit_as_printed": null,
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 4,
+        "table_label": "SAMPLING CONDITIONS",
+        "raw_snippet": "Gas Gravity (Laboratory) ... 0.880",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 175.0,
+      "unit_as_printed": "SCF/Bbl",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 45.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 56.0,
+        "unit": "°F"
+      },
+      "basis": "primary separator gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 4,
+        "table_label": "SAMPLING CONDITIONS",
+        "raw_snippet": "Primary Separator Gas/...Separator...Liquid Ratio ... 175 ... SCF/Bbl",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 1274.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "1274 Saturation Pressure 1.0000",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9278,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 8602.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "8602 0.9278",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9316,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 8000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "8000 0.9316",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9352,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 7500.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "7500 0.9352",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9388,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 7000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "7000 0.9388",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9472,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 6500.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "6500 0.9427",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9467,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 6000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "6000 0.9467",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9509,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 5500.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "5500 0.9509",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9554,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 5000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "5000 0.9554",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9601,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 4500.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "4500 0.9601",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9651,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 4000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "4000 0.9651",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9705,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3500.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "3500 0.9705",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9764,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 3000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "3000 0.9764",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9828,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 2500.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "2500 0.9828",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9892,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 2000.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "2000 0.9892",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.995,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1600.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "1600 0.9950",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 9.963999999999999,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1500.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "1500 0.9964",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.998,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1400.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "1400 0.9980",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 0.9997,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1300.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "1300 0.9997",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1274.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "1274 Saturation Pressure 1.0000",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0027,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1266.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "1266 1.0027",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.015,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1231.0,
+        "unit": "psia"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "1231 1.0150",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0339,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1182.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "1182 1.0339",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.0631,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1117.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "1117 1.0631",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.1026,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 1043.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "1043 1.1026",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.1618,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 953.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "953 1.1618",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.2389,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 861.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "861 1.2389",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.359,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 758.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "758 1.3590",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.5171,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 660.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "660 1.5171 / Spurious",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "handwritten"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 1.7777,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 574.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "574 1.7777 Spurious Data Point",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "handwritten"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.1067,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 464.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "464 2.1067",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 2.6728,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 369.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "369 2.6728",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "relative_volume",
+      "value": 3.6706,
+      "unit_as_printed": null,
+      "test_type": "CCE",
+      "pressure": {
+        "value": 280.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "V/Vsat is barrels at indicated pressure per barrel at saturation pressure.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 7,
+        "table_label": "Pressure-Volume Relations at ...310.... °F.",
+        "raw_snippet": "280 3.6706",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 310.0,
+      "unit_as_printed": "°F",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 2,
+        "table_label": "Subject: Reservoir Fluid Analysis",
+        "raw_snippet": "thermally expanded to the reservoir temperature of 310°F.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 1274.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 2,
+        "table_label": "Subject: Reservoir Fluid Analysis",
+        "raw_snippet": "fluid was found to have a bubble point pressure of 1274 PSIG.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 1750.0,
+      "unit_as_printed": "cubic feet of gas at 14.696 PSIA and 60°F per barrel of separator oil at 45 PSIG and 56°F",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 45.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 56.0,
+        "unit": "°F"
+      },
+      "basis": "per barrel of separator oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 2,
+        "table_label": "Subject: Reservoir Fluid Analysis",
+        "raw_snippet": "producing gas/oil ratio was calculated to be 175 cubic feet of gas at 14.696 PSIA and 60°F per barrel of separator oil at 45 PSIG and 56°F.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "calculated"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 1274.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 6,
+        "table_label": "VOLUMETRIC DATA OF RESERVOIR FLUID SAMPLE",
+        "raw_snippet": "1. Saturation pressure (bubble-point pressure) 1274 PSIG @ 310 °F.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 434.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1274.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(1) Cubic feet of gas at 14.696 psia and 60 °F. per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "1274 434 1.467 1.467 0.7137",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.467,
+      "unit_as_printed": null,
+      "test_type": "CORRECTED_TO_SEPARATOR",
+      "pressure": {
+        "value": 1274.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(2) Barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "1274 434 1.467 1.467 0.7137",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7137,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1274.0,
+        "unit": "psia"
+      },
+      "temperature": null,
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "1274 434 1.467 1.467 0.7137",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 397.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1100.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(1) Cubic feet of gas at 14.696 psia and 60 °F. per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "1100 397 1.445 1.569 0.7176 0.961 0.01876 1.039",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.445,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1100.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(2) Barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "1100 397 1.445 1.569 0.7176 0.961 0.01876 1.039",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.07176,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 1100.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "1100 397 1.445 1.569 0.7176 0.961 0.01876 1.039",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.0961,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1100.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "1100 397 1.445 1.569 0.7176 0.961 0.01876 1.039",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.01876,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1100.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(4) Cubic feet of gas at indicated pressure and temperature per cubic foot at 14.696 psia and 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "1100 397 1.445 1.569 0.7176 0.961 0.01876 1.039",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.039,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 1100.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "incremental gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "1100 397 1.445 1.569 0.7176 0.961 0.01876 1.039",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 353.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(1) Cubic feet of gas at 14.696 psia and 60 °F. per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "900 353 1.422 1.753 0.7230 0.964 0.02293 1.051",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.422,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(2) Barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "900 353 1.422 1.753 0.7230 0.964 0.02293 1.051",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.723,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "900 353 1.422 1.753 0.7230 0.964 0.02293 1.051",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.964,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "900 353 1.422 1.753 0.7230 0.964 0.02293 1.051",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.02293,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(4) Cubic feet of gas at indicated pressure and temperature per cubic foot at 14.696 psia and 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "900 353 1.422 1.753 0.7230 0.964 0.02293 1.051",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.051,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "incremental gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "900 353 1.422 1.753 0.7230 0.964 0.02293 1.051",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 308.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(1) Cubic feet of gas at 14.696 psia and 60 °F. per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "700 308 1.397 2.058 0.7283 0.967 0.02944 1.101",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.397,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(2) Barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "700 308 1.397 2.058 0.7283 0.967 0.02944 1.101",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7283,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "700 308 1.397 2.058 0.7283 0.967 0.02944 1.101",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.967,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "700 308 1.397 2.058 0.7283 0.967 0.02944 1.101",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.02944,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(4) Cubic feet of gas at indicated pressure and temperature per cubic foot at 14.696 psia and 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "700 308 1.397 2.058 0.7283 0.967 0.02944 1.101",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.101,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "incremental gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "700 308 1.397 2.058 0.7283 0.967 0.02944 1.101",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 259.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(1) Cubic feet of gas at 14.696 psia and 60 °F. per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "500 259 1.367 2.649 0.7347 0.973 0.04114 1.200",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.367,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(2) Barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "500 259 1.367 2.649 0.7347 0.973 0.04114 1.200",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7347,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "500 259 1.367 2.649 0.7347 0.973 0.04114 1.200",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.973,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "500 259 1.367 2.649 0.7347 0.973 0.04114 1.200",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.04114,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(4) Cubic feet of gas at indicated pressure and temperature per cubic foot at 14.696 psia and 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "500 259 1.367 2.649 0.7347 0.973 0.04114 1.200",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.2,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "incremental gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "500 259 1.367 2.649 0.7347 0.973 0.04114 1.200",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 202.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(1) Cubic feet of gas at 14.696 psia and 60 °F. per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "300 202 1.326 4.126 0.7451 0.980 0.06777 1.402",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.326,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(2) Barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "300 202 1.326 4.126 0.7451 0.980 0.06777 1.402",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7451,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "300 202 1.326 4.126 0.7451 0.980 0.06777 1.402",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.98,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "300 202 1.326 4.126 0.7451 0.980 0.06777 1.402",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.06777,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(4) Cubic feet of gas at indicated pressure and temperature per cubic foot at 14.696 psia and 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "300 202 1.326 4.126 0.7451 0.980 0.06777 1.402",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.402,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "incremental gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "300 202 1.326 4.126 0.7451 0.980 0.06777 1.402",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 166.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 200.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(1) Cubic feet of gas at 14.696 psia and 60 °F. per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "200 166 1.297 6.067 0.7520 0.986 0.09994 1.587",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.297,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 200.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(2) Barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "200 166 1.297 6.067 0.7520 0.986 0.09994 1.587",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.752,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 200.0,
+        "unit": "psia"
+      },
+      "temperature": null,
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "200 166 1.297 6.067 0.7520 0.986 0.09994 1.587",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.986,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 200.0,
+        "unit": "psia"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "200 166 1.297 6.067 0.7520 0.986 0.09994 1.587",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.09994,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 200.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(4) Cubic feet of gas at indicated pressure and temperature per cubic foot at 14.696 psia and 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "200 166 1.297 6.067 0.7520 0.986 0.09994 1.587",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.587,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 200.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "incremental gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "200 166 1.297 6.067 0.7520 0.986 0.09994 1.587",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 138.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 141.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(1) Cubic feet of gas at 14.696 psia and 60 °F. per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "141 138 1.272 8.559 0.7574 0.989 0.13823 1.754",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.272,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 141.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(2) Barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "141 138 1.272 8.559 0.7574 0.989 0.13823 1.754",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7574,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 141.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "141 138 1.272 8.559 0.7574 0.989 0.13823 1.754",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.989,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 141.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "141 138 1.272 8.559 0.7574 0.989 0.13823 1.754",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.13823,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 141.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(4) Cubic feet of gas at indicated pressure and temperature per cubic foot at 14.696 psia and 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "141 138 1.272 8.559 0.7574 0.989 0.13823 1.754",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 1.754,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 141.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "incremental gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "141 138 1.272 8.559 0.7574 0.989 0.13823 1.754",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 118.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 105.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(1) Cubic feet of gas at 14.696 psia and 60 °F. per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "105 118 1.251 11.401 0.7624 0.992 0.18035 1.889",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.251,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 105.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(2) Barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "105 118 1.251 11.401 0.7624 0.992 0.18035 1.889",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7624,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 105.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "105 118 1.251 11.401 0.7624 0.992 0.18035 1.889",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_z_factor",
+      "value": 0.992,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 105.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "105 118 1.251 11.401 0.7624 0.992 0.18035 1.889",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_fvf",
+      "value": 0.18035,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 105.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(4) Cubic feet of gas at indicated pressure and temperature per cubic foot at 14.696 psia and 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "105 118 1.251 11.401 0.7624 0.992 0.18035 1.889",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 18.89,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 105.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "incremental gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "105 118 1.251 11.401 0.7624 0.992 0.18035 1.889",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 0.0,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(1) Cubic feet of gas at 14.696 psia and 60 °F. per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "0 0 1.117 0.7894 2.802",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_fvf",
+      "value": 1.117,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "(2) Barrels of oil at indicated pressure and temperature per barrel of residual oil at 60°F.",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "0 0 1.117 0.7894 2.802",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 0.7894,
+      "unit_as_printed": "gm/cc",
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "residual oil",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "0 0 1.117 0.7894 2.802",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 2.802,
+      "unit_as_printed": null,
+      "test_type": "DL",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSIG"
+      },
+      "temperature": null,
+      "basis": "incremental gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 8,
+        "table_label": "Differential Vaporization at 310 °F.",
+        "raw_snippet": "0 0 1.117 0.7894 2.802",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 31.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 62.0,
+        "unit": "°F"
+      },
+      "basis": "room temperature saturation pressure of separator oil samples",
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 2,
+        "table_label": null,
+        "raw_snippet": "room temperature saturation pressures of the separator oil samples were determined to be 31 PSIG at 62°F for both samples.",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.947,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 8602.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "8602 PSIG 0.947 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.908,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 8000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "8000 PSIG 0.908 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.878,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 7500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "7500 PSIG 0.878 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.847,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 7000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "7000 PSIG 0.847 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.816,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 6500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "6500 PSIG 0.816 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.785,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 6000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "6000 PSIG 0.785 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.755,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 5500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "5500 PSIG 0.755 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.725,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 5000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "5000 PSIG 0.725 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.693,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 4500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "4500 PSIG 0.693 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.662,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 4000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "4000 PSIG 0.662 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.633,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 3500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "3500 PSIG 0.633 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.602,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 3000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "3000 PSIG 0.602 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.571,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 2500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "2500 PSIG 0.571 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.54,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 2000.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "2000 PSIG 0.540 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.497,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1274.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "1274 PSIG Saturation Pressure 0.497 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.516,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 1100.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "1100 PSIG 0.516 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.552,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 900.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "900 PSIG 0.552 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.599,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 700.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "700 PSIG 0.599 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.661,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 500.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "500 PSIG 0.661 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.733,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 300.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "300 PSIG 0.733 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.782,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 200.0,
+        "unit": "psia"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "200 PSIG 0.782 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.84,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 141.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "141 PSIG 0.840 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.891,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 105.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "105 PSIG 0.891 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1.163,
+      "unit_as_printed": "Centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 0.0,
+        "unit": "PSIG"
+      },
+      "temperature": {
+        "value": 310.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "28_04_7_8_3_Reservoir_Fluid_Study_DST1.pdf",
+        "page": 9,
+        "table_label": "Viscosity Data at 310 °F.",
+        "raw_snippet": "0 PSIG 1.163 Centipoise",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    }
+  ]
+}

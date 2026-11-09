@@ -1,0 +1,65 @@
+{
+  "run_id": "agent-20261107-235208-0fe0",
+  "report_id": "28_04_7_8_3_Reservoir_Fluid_Study_DST1",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 39,
+  "max_steps": 40,
+  "cost_usd": 0.035179,
+  "agent_cost_usd": 0.035179,
+  "extractor_cost_usd": 0.0,
+  "values": 123,
+  "record_changes": 135,
+  "tool_counts": {
+    "page_index": 2,
+    "read_page_text": 25,
+    "extract_from_page": 20,
+    "add_values": 6,
+    "run_checks": 6,
+    "list_values": 16,
+    "update_value": 12,
+    "skip_page": 4,
+    "search_report": 4,
+    "submit": 1
+  },
+  "rereads": {
+    "4": 3,
+    "5": 2,
+    "6": 2,
+    "7": 2,
+    "8": 1
+  },
+  "pages_extracted": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "pages_skipped": {
+    "2": "transmittal letter; narrative only restates values already captured from p.4/p.6/p.5 tables",
+    "10": "graph of solution GOR vs pressure; data tabulated on p.8",
+    "11": "graph of relative oil volume vs pressure; data tabulated on p.8",
+    "12": "graph of viscosity vs pressure; data tabulated on p.9"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 90594,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/7_8_3/r1"
+}

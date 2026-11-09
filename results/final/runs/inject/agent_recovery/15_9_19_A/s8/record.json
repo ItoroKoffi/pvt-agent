@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "report_id": "3145_15_9_19_A_COMPLETION_REPORT",
+  "wellbore": "15/9-19 A",
+  "document_name": "3145_15_9_19_A_COMPLETION_REPORT",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "pvt-agent (qwen/qwen3.8-flash)",
+  "created_at": "2026-11-08T14:12:25.114953Z",
+  "notes": "run perturb-agent-20261108-080611, status submitted; agent notes: Only one PVT-bearing table in this completion report: Table 3.2 \"Production and fluid data\" for DST tests 2A/2B on p.39 (Hugin, wireline-sampled via MTU). Extracted 13 values: reservoir pressure 336.5 bar, flowing BHPs 210/326.5 bar, BHT/flowing temps 112.3/110.8 °C, bubble points 235.5 bar (BHS) and 226.5 bar (surface PVT set), GORs 90/80 Sm3/Sm3 (DST) and 111.8 Sm3/Sm3 (single flash), oil density 720 kg/m3, gas gravity 0.724 (air=1), oil viscosity 0.79 mPa.s at Pb. All other page_index table pages were skipped (TOC, coring/log programmes, pressure composite figure, hydrocarbon-show and operations narrative, MudCADE drilling-fluid records, Halliburton cementing summary) - no reservoir-fluid PVT tables (no CCE/DL/separator tables exist in the report). run_checks: 0 errors; remaining R1 warnings flagged (report prints 'bar' with no gauge/absolute convention; 226.5 printed without a unit, confirmed by targeted reread).",
+  "values": [
+    {
+      "property": "reservoir_pressure",
+      "value": 336.5,
+      "unit_as_printed": "bar",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "estimated initial",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Estimated initial pressure 336.5 bar +/- 0.5 bar",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "unresolved: report prints pressures in 'bar' only, gauge/absolute convention not stated; values taken as printed"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_pressure",
+      "value": 210.0,
+      "unit_as_printed": "bar",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "bottom hole flowing",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Bottom hole flowing pressure / temperature 210 bar / 112.3 °C",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "unresolved: bar as printed, gauge/absolute not stated in report"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 112.3,
+      "unit_as_printed": "°C",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "bottom hole flowing",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Bottom hole flowing pressure / temperature 210 bar / 112.3 °C",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_pressure",
+      "value": 326.5,
+      "unit_as_printed": "bar",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "bottom hole flowing",
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Bottom hole flowing pressure / temperature 326.5 bar / 110.8 °C",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "unresolved: bar as printed, gauge/absolute not stated in report"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 110.8,
+      "unit_as_printed": "°C",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "bottom hole flowing",
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Bottom hole flowing pressure / temperature 326.5 bar / 110.8 °C",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 90.0,
+      "unit_as_printed": "Sm3/Sm3",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "GOR test 90 Sm3/Sm3",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 80.0,
+      "unit_as_printed": "Sm3/Sm3",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "GOR test 80 Sm3/Sm3",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 111.8,
+      "unit_as_printed": "Sm3/Sm3",
+      "test_type": "FLASH",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "GOR single flash 111.8 Sm3/Sm3",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 235.5,
+      "unit_as_printed": "bar",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "(BHS)",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Bubble point pressure 235.5 bar (BHS)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "unresolved: bar as printed, gauge/absolute not stated in report"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 226.5,
+      "unit_as_printed": null,
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "(surface PVT set)",
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Bubble point pressure 226.5 (surface PVT set)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "ocr_mismatch_checked: reread of p.39 confirms 226.5 printed without an explicit unit (same bar column as 235.5 bar BHS); keep as printed"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 720.0,
+      "unit_as_printed": "kg/m3",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Oil density 720 kg/m3",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.724,
+      "unit_as_printed": "(air = 1)",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Gas gravity 0.724 (air = 1)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.79,
+      "unit_as_printed": "mPa s",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "at Pb",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Viscosity at Pb 0.790 mPa s",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    }
+  ]
+}

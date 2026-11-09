@@ -1,0 +1,15 @@
+OpenRouter balance: $18.67 left of $25.00 ($6.33 used)
+  free-model requests left today: 821
+baseline direct (OCR text only), extractor nvidia/nemotron-3.5-super-vl:free
+direct (OCR text only): 10 values, 45 calls (0 failed, 0 cut off), 0 without a valid page, $0.0000, 246710 + 67283 tokens -> /Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-004332-0eb3
+property                   gold pred match value% unit% recall% prec% page%
+---------------------------------------------------------------------------
+bubble_point_pressure         2    2     0      -     -       0     0     -
+gas_gravity                   2    2     2    100   100     100   100   100
+oil_density                   2    2     0      -     -       0     0     -
+oil_viscosity                 2    2     0      -     -       0     0     -
+reservoir_pressure            3    1     1    100   100      33   100   100
+reservoir_temperature         0    1     0      -     -       -     0     -
+solution_gor                  4    0     0      -     -       0     -     -
+OVERALL                      15   10     3    100   100      20    30   100
+recall: 20.0% overall, 20.0% on completed chunks (15 of 15 labeled values are on them)

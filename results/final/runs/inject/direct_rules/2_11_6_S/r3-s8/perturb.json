@@ -1,0 +1,22 @@
+{
+  "settings": {
+    "report_id": "289_2_11_6_S_PVT_study_DST1_3875-3900m",
+    "seed": 8,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/direct-20261108-064556-7348",
+    "cost_usd": 0.0,
+    "values_offered": 13,
+    "corrupted": 0,
+    "realised_share": 0.0,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/direct_rules/2_11_6_S/r3-s8"
+  },
+  "metrics": {
+    "by_type": {},
+    "clean_values_added": 13,
+    "clean_values_named_by_checks": 3
+  },
+  "corruptions": []
+}

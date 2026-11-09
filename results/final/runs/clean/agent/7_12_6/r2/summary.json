@@ -1,0 +1,73 @@
+{
+  "run_id": "agent-20261108-022602-3ea3",
+  "report_id": "281_7_12_6_Reservoir_fluid_study_DST_NO_1",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.02639,
+  "agent_cost_usd": 0.02639,
+  "extractor_cost_usd": 0.0,
+  "values": 131,
+  "record_changes": 149,
+  "tool_counts": {
+    "page_index": 3,
+    "read_page_text": 25,
+    "extract_from_page": 20,
+    "add_values": 11,
+    "list_values": 7,
+    "skip_page": 7,
+    "run_checks": 1,
+    "update_value": 18,
+    "submit": 1
+  },
+  "rereads": {
+    "6": 2,
+    "11": 1,
+    "14": 1
+  },
+  "pages_extracted": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "pages_skipped": {
+    "14": "Two extraction attempts returned no table values; page appears to be a photograph/diagram of the flash apparatus, no target numeric table",
+    "16": "Plot of viscosity of reservoir fluid vs pressure (no numeric table)",
+    "5": "Hydrocarbon composition analysis (component mol/wt percents); not a target PVT table",
+    "13": "Plot of differential vaporisation relative volume vs pressure; no numeric table",
+    "2": "Cover/transmittal letter (Core Laboratories to BP, 19th Oct 1981); no target PVT table",
+    "21": "Out of steps; remaining appendix pages not extracted",
+    "22": "Out of steps; remaining appendix pages not extracted"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 74272,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/7_12_6/r2"
+}

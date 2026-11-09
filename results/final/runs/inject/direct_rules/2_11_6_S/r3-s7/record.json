@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0",
+  "report_id": "289_2_11_6_S_PVT_study_DST1_3875-3900m",
+  "wellbore": "2/11-6 S",
+  "document_name": "289_2_11_6_S_PVT_study_DST1_3875-3900m",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "baseline direct (OCR text only) (nvidia/nemotron-3.5-super-vl:free)",
+  "created_at": "2026-11-08T13:24:47.877065Z",
+  "notes": "run direct-20261108-064556-7348",
+  "values": [
+    {
+      "property": "reservoir_pressure",
+      "value": 6590.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "initial reservoir conditions",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS",
+        "raw_snippet": "6950 PSIG 225 FP",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 225.0,
+      "unit_as_printed": "F",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": "initial reservoir conditions",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS",
+        "raw_snippet": "225 F",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 3430.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 225.0,
+        "unit": "F"
+      },
+      "basis": "bubble point determined on sample selected for complete P.V.T study",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS",
+        "raw_snippet": "pb: 3430 psig at 225 F",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 14.23,
+      "unit_as_printed": "10^-6 psi^-1",
+      "test_type": "UNKNOWN",
+      "pressure": {
+        "value": 6950.0,
+        "unit": "psig"
+      },
+      "temperature": null,
+      "basis": "6950-6009 psig",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 4,
+        "table_label": "SUMMARY AND MAIN RESULTS",
+        "raw_snippet": "14,23 x 10^-6 psi^-1 (6950-6009 psig)",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 225.0,
+      "unit_as_printed": "F",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 5,
+        "table_label": "TABLE 1",
+        "raw_snippet": "Bottom hole temperature 225 F",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_pressure",
+      "value": 6950.0,
+      "unit_as_printed": "PSIG",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 5,
+        "table_label": "TABLE 1",
+        "raw_snippet": "Static pressure 6950 PSIG",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.72,
+      "unit_as_printed": "(Air=1,00)",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 105.0,
+        "unit": "PSTG"
+      },
+      "temperature": {
+        "value": 56.0,
+        "unit": "F"
+      },
+      "basis": "separator gas",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 5,
+        "table_label": "TABLE 1",
+        "raw_snippet": "Gas gravity 0.720 (Air=1,00)",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 631.1,
+      "unit_as_printed": "PSIG",
+      "test_type": "SEPARATOR",
+      "pressure": {
+        "value": 105.0,
+        "unit": "PSTG"
+      },
+      "temperature": {
+        "value": 56.0,
+        "unit": "F"
+      },
+      "basis": "separator",
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 5,
+        "table_label": "TABLE 1",
+        "raw_snippet": "GeLeR 631.1 Std Cu Ft/bbi",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 2785.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 80.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 6,
+        "table_label": null,
+        "raw_snippet": "Bubble point pressure determination at 80 F is 2785 psig",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 2785.0,
+      "unit_as_printed": "psig",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 80.0,
+        "unit": "F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 7,
+        "table_label": "TABLE 2 BUBBLE POINT PRESSURE DETERMINATION AT 80 F",
+        "raw_snippet": "Pb= 2785",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 3430.0,
+      "unit_as_printed": "psig",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 225.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 13,
+        "table_label": "BUBBLE-POINT PRESSURE DETERMINATION AND CONSTANT-MASS STUDY AT 225 F",
+        "raw_snippet": "3430 psig",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 225.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 16,
+        "table_label": "DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 3430.0,
+      "unit_as_printed": "psig",
+      "test_type": "DL",
+      "pressure": null,
+      "temperature": {
+        "value": 225.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "289_2_11_6_S_PVT_study_DST1_3875-3900m.pdf",
+        "page": 16,
+        "table_label": "DIFFERENTIAL VAPORIZATION OF RESERVOIR FLUID AT 225 F",
+        "raw_snippet": "3430 psig",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    }
+  ]
+}

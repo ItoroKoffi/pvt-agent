@@ -1,0 +1,89 @@
+{
+  "run_id": "direct-20261108-034636-76ab",
+  "system": "direct (OCR text only)",
+  "report_id": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample",
+  "values": 14,
+  "final_mode": true,
+  "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+  "calls": 4,
+  "failed_calls": 2,
+  "no_valid_page": 0,
+  "truncated_calls": 2,
+  "prompt_tokens": 14569,
+  "completion_tokens": 105667,
+  "cost_usd": 0,
+  "models_used": [
+    "nvidia/nemotron-3.5-super-vl:free"
+  ],
+  "chunks": 4,
+  "chunk_pages": 4,
+  "truncated_chunks": 2,
+  "completed_chunks": 2,
+  "duplicates_dropped": 0,
+  "call_log": [
+    {
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "values": 0,
+      "no_valid_page": 0,
+      "error": "empty or cut off at 40000 tokens",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "prompt_tokens": 3196,
+      "completion_tokens": 40000,
+      "finish_reason": "length",
+      "cost": 0
+    },
+    {
+      "pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "values": 0,
+      "no_valid_page": 0,
+      "error": "empty or cut off at 40000 tokens",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "prompt_tokens": 5701,
+      "completion_tokens": 40000,
+      "finish_reason": "length",
+      "cost": 0
+    },
+    {
+      "pages": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "values": 14,
+      "no_valid_page": 0,
+      "error": null,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "prompt_tokens": 3481,
+      "completion_tokens": 24252,
+      "finish_reason": "stop",
+      "cost": 0
+    },
+    {
+      "pages": [
+        13
+      ],
+      "values": 0,
+      "no_valid_page": 0,
+      "error": null,
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "prompt_tokens": 2191,
+      "completion_tokens": 1415,
+      "finish_reason": "stop",
+      "cost": 0
+    }
+  ],
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/direct/34_10_1/r2"
+}

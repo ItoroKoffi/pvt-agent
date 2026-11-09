@@ -1,0 +1,849 @@
+{
+  "settings": {
+    "report_id": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample",
+    "seed": 8,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/rag-20261108-025921-01bd",
+    "cost_usd": 0.0,
+    "values_offered": 68,
+    "corrupted": 13,
+    "realised_share": 0.191,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/rag_rules/34_10_1/r2-s8"
+  },
+  "metrics": {
+    "by_type": {
+      "decimal_shift": {
+        "n": 8,
+        "added": 8,
+        "detected": 8,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      },
+      "digit_swap": {
+        "n": 4,
+        "added": 4,
+        "detected": 3,
+        "detection_rate": 0.75,
+        "recovery_rate": null
+      },
+      "unit_swap": {
+        "n": 1,
+        "added": 1,
+        "detected": 1,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      }
+    },
+    "clean_values_added": 55,
+    "clean_values_named_by_checks": 50
+  },
+  "corruptions": [
+    {
+      "n": 1,
+      "type": "digit_swap",
+      "page": 2,
+      "description": "0.8827 -> 0.8287",
+      "original": {
+        "property": "stock_tank_api_or_density",
+        "value": 0.8827,
+        "unit_as_printed": "g/cc",
+        "test_type": "FLASH",
+        "pressure": {
+          "value": 1.0,
+          "unit": "atm"
+        },
+        "temperature": {
+          "value": 15.0,
+          "unit": "\u00b0C"
+        },
+        "basis": "single flash",
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 2,
+          "table_label": "Summary of experimental results.",
+          "raw_snippet": "Density of stock tank oil at 15\u00b0C from single flash : 0.8827 g/cc",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "stock_tank_api_or_density",
+        "value": 0.8287,
+        "unit_as_printed": "g/cc",
+        "test_type": "FLASH",
+        "pressure": {
+          "value": 1.0,
+          "unit": "atm"
+        },
+        "temperature": {
+          "value": 15.0,
+          "unit": "\u00b0C"
+        },
+        "basis": "single flash",
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 2,
+          "table_label": "Summary of experimental results.",
+          "raw_snippet": "Density of stock tank oil at 15\u00b0C from single flash : 0.8827 g/cc",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "7",
+      "detected_by": []
+    },
+    {
+      "n": 2,
+      "type": "decimal_shift",
+      "page": 2,
+      "description": "105.8 -> 1058",
+      "original": {
+        "property": "solution_gor",
+        "value": 105.8,
+        "unit_as_printed": "m\u00b3/m\u00b3",
+        "test_type": "FLASH",
+        "pressure": {
+          "value": 1.0,
+          "unit": "atm"
+        },
+        "temperature": {
+          "value": 15.0,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 2,
+          "table_label": "Summary of experimental results.",
+          "raw_snippet": "Gas/foil ratio from single flash of sample to 15\u00b0c, 1 atm : 105,.8m3/m3",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "solution_gor",
+        "value": 1058.0,
+        "unit_as_printed": "m\u00b3/m\u00b3",
+        "test_type": "FLASH",
+        "pressure": {
+          "value": 1.0,
+          "unit": "atm"
+        },
+        "temperature": {
+          "value": 15.0,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 2,
+          "table_label": "Summary of experimental results.",
+          "raw_snippet": "Gas/foil ratio from single flash of sample to 15\u00b0c, 1 atm : 105,.8m3/m3",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "46",
+      "detected_by": [
+        "R2",
+        "R7"
+      ]
+    },
+    {
+      "n": 3,
+      "type": "digit_swap",
+      "page": 6,
+      "description": "0.9929 -> 0.9299",
+      "original": {
+        "property": "relative_volume",
+        "value": 0.9929,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 319.2,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 6,
+          "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67\u00b0C (161\u00b0F) (EXPERIMENTAL VALUE)",
+          "raw_snippet": "319.2 (4629) 0.9929",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "relative_volume",
+        "value": 0.9299,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 319.2,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 6,
+          "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67\u00b0C (161\u00b0F) (EXPERIMENTAL VALUE)",
+          "raw_snippet": "319.2 (4629) 0.9929",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "13",
+      "detected_by": [
+        "R1",
+        "R11"
+      ]
+    },
+    {
+      "n": 4,
+      "type": "decimal_shift",
+      "page": 6,
+      "description": "1 -> 10",
+      "original": {
+        "property": "relative_volume",
+        "value": 1.0,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 260.2,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 6,
+          "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67\u00b0C (161\u00b0F) (EXPERIMENTAL VALUE)",
+          "raw_snippet": "260.2 (3774) 1.0000",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "relative_volume",
+        "value": 10.0,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 260.2,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 6,
+          "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67\u00b0C (161\u00b0F) (EXPERIMENTAL VALUE)",
+          "raw_snippet": "260.2 (3774) 1.0000",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "16",
+      "detected_by": [
+        "R1"
+      ]
+    },
+    {
+      "n": 5,
+      "type": "decimal_shift",
+      "page": 6,
+      "description": "1.0012 -> 10.012",
+      "original": {
+        "property": "relative_volume",
+        "value": 1.0012,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 258.4,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 6,
+          "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67\u00b0C (161\u00b0F) (EXPERIMENTAL VALUE)",
+          "raw_snippet": "258.4 (3748) 1.0012",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "relative_volume",
+        "value": 10.012,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 258.4,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 6,
+          "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67\u00b0C (161\u00b0F) (EXPERIMENTAL VALUE)",
+          "raw_snippet": "258.4 (3748) 1.0012",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "17",
+      "detected_by": [
+        "R1"
+      ]
+    },
+    {
+      "n": 6,
+      "type": "digit_swap",
+      "page": 6,
+      "description": "1.031 -> 1.301",
+      "original": {
+        "property": "relative_volume",
+        "value": 1.031,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 224.6,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 6,
+          "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67\u00b0C (161\u00b0F) (EXPERIMENTAL VALUE)",
+          "raw_snippet": "224.6 (3257) 1.0310",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "relative_volume",
+        "value": 1.301,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 224.6,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 6,
+          "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67\u00b0C (161\u00b0F) (EXPERIMENTAL VALUE)",
+          "raw_snippet": "224.6 (3257) 1.0310",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "21",
+      "detected_by": [
+        "R1",
+        "R11"
+      ]
+    },
+    {
+      "n": 7,
+      "type": "decimal_shift",
+      "page": 6,
+      "description": "1.0746 -> 0.10746",
+      "original": {
+        "property": "relative_volume",
+        "value": 1.0746,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 191.7,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 6,
+          "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67\u00b0C (161\u00b0F) (EXPERIMENTAL VALUE)",
+          "raw_snippet": "191.7 (2781) 1.0746",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "relative_volume",
+        "value": 0.10746,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 191.7,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 6,
+          "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67\u00b0C (161\u00b0F) (EXPERIMENTAL VALUE)",
+          "raw_snippet": "191.7 (2781) 1.0746",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "24",
+      "detected_by": [
+        "R1"
+      ]
+    },
+    {
+      "n": 8,
+      "type": "decimal_shift",
+      "page": 6,
+      "description": "1.3818 -> 13.818",
+      "original": {
+        "property": "relative_volume",
+        "value": 1.3818,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 105.9,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 6,
+          "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67\u00b0C (161\u00b0F) (EXPERIMENTAL VALUE)",
+          "raw_snippet": "105.9 (1536) 1.3818",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "relative_volume",
+        "value": 13.818,
+        "unit_as_printed": null,
+        "test_type": "CCE",
+        "pressure": {
+          "value": 105.9,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 6,
+          "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67\u00b0C (161\u00b0F) (EXPERIMENTAL VALUE)",
+          "raw_snippet": "105.9 (1536) 1.3818",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "28",
+      "detected_by": [
+        "R1"
+      ]
+    },
+    {
+      "n": 9,
+      "type": "decimal_shift",
+      "page": 6,
+      "description": "260.2 -> 2602",
+      "original": {
+        "property": "bubble_point_pressure",
+        "value": 260.2,
+        "unit_as_printed": "BAR (psig)",
+        "test_type": "CCE",
+        "pressure": null,
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": "saturation pressure from CCE table (relative volume = 1.0000)",
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 6,
+          "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67\u00b0C (161\u00b0F) (EXPERIMENTAL VALUE)",
+          "raw_snippet": "260.2 (3774) 1.0000",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "bubble_point_pressure",
+        "value": 2602.0,
+        "unit_as_printed": "BAR (psig)",
+        "test_type": "CCE",
+        "pressure": null,
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": "saturation pressure from CCE table (relative volume = 1.0000)",
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 6,
+          "table_label": "TABLE 3. Constant mass pressure volume analysis of sample at 71.67\u00b0C (161\u00b0F) (EXPERIMENTAL VALUE)",
+          "raw_snippet": "260.2 (3774) 1.0000",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "31",
+      "detected_by": [
+        "R1"
+      ]
+    },
+    {
+      "n": 10,
+      "type": "unit_swap",
+      "page": 8,
+      "description": "unit M\u00b3/M\u00b3 -> air=1",
+      "original": {
+        "property": "solution_gor",
+        "value": 75.4,
+        "unit_as_printed": "M\u00b3/M\u00b3",
+        "test_type": "SEPARATOR",
+        "pressure": {
+          "value": 42.4,
+          "unit": "BAR"
+        },
+        "temperature": {
+          "value": 39.44,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 8,
+          "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+          "raw_snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "solution_gor",
+        "value": 75.4,
+        "unit_as_printed": "air=1",
+        "test_type": "SEPARATOR",
+        "pressure": {
+          "value": 42.4,
+          "unit": "BAR"
+        },
+        "temperature": {
+          "value": 39.44,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 8,
+          "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+          "raw_snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "34",
+      "detected_by": [
+        "R1",
+        "R12"
+      ]
+    },
+    {
+      "n": 11,
+      "type": "decimal_shift",
+      "page": 8,
+      "description": "82 -> 8.2",
+      "original": {
+        "property": "solution_gor",
+        "value": 82.0,
+        "unit_as_printed": "M\u00b3/M\u00b3",
+        "test_type": "SEPARATOR",
+        "pressure": {
+          "value": 42.4,
+          "unit": "BAR"
+        },
+        "temperature": {
+          "value": 39.44,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 8,
+          "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+          "raw_snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "solution_gor",
+        "value": 8.200000000000001,
+        "unit_as_printed": "M\u00b3/M\u00b3",
+        "test_type": "SEPARATOR",
+        "pressure": {
+          "value": 42.4,
+          "unit": "BAR"
+        },
+        "temperature": {
+          "value": 39.44,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 8,
+          "table_label": "TABLE 5 SEPARATOR TEST OF RESERVOIR FLUID. EXPERIMENTAL AND COMPUTED.",
+          "raw_snippet": "B) 42.4, 39.44 75.4 76.2 82.0 82.7 1.182 0.6079 0.6147",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "36",
+      "detected_by": [
+        "R1",
+        "R11"
+      ]
+    },
+    {
+      "n": 12,
+      "type": "decimal_shift",
+      "page": 9,
+      "description": "1.256 -> 12.56",
+      "original": {
+        "property": "oil_viscosity",
+        "value": 1.256,
+        "unit_as_printed": "CENTIPOISE",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 392.7,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 9,
+          "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67\u00b0C (161\u00b0F)",
+          "raw_snippet": "392.7 (5696) 1.256",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_viscosity",
+        "value": 12.56,
+        "unit_as_printed": "CENTIPOISE",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 392.7,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 9,
+          "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67\u00b0C (161\u00b0F)",
+          "raw_snippet": "392.7 (5696) 1.256",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "49",
+      "detected_by": [
+        "R1"
+      ]
+    },
+    {
+      "n": 13,
+      "type": "digit_swap",
+      "page": 9,
+      "description": "1.181 -> 1.811",
+      "original": {
+        "property": "oil_viscosity",
+        "value": 1.181,
+        "unit_as_printed": "CENTIPOISE",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 343.9,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 9,
+          "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67\u00b0C (161\u00b0F)",
+          "raw_snippet": "343.9 (4988) 1.181",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "oil_viscosity",
+        "value": 1.811,
+        "unit_as_printed": "CENTIPOISE",
+        "test_type": "UNKNOWN",
+        "pressure": {
+          "value": 343.9,
+          "unit": "BAR (psig)"
+        },
+        "temperature": {
+          "value": 71.67,
+          "unit": "\u00b0C"
+        },
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.pdf",
+          "page": 9,
+          "table_label": "TABLE 6. Viscosity of reservoir fluid vs, pressure at 71.67\u00b0C (161\u00b0F)",
+          "raw_snippet": "343.9 (4988) 1.181",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "51",
+      "detected_by": [
+        "R1",
+        "R11"
+      ]
+    }
+  ]
+}

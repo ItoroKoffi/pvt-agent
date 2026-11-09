@@ -1,0 +1,64 @@
+{
+  "run_id": "perturb-agent-20261108-090543",
+  "report_id": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 39,
+  "max_steps": 40,
+  "cost_usd": 0.047446,
+  "agent_cost_usd": 0.047446,
+  "extractor_cost_usd": 0.0,
+  "values": 115,
+  "record_changes": 157,
+  "tool_counts": {
+    "page_index": 3,
+    "search_report": 2,
+    "extract_from_page": 28,
+    "read_page_text": 15,
+    "add_values": 8,
+    "list_values": 17,
+    "run_checks": 5,
+    "convert_units": 3,
+    "update_value": 42,
+    "submit": 1
+  },
+  "rereads": {
+    "6": 2,
+    "7": 6,
+    "8": 1,
+    "9": 1,
+    "10": 1,
+    "11": 2,
+    "12": 2,
+    "14": 1
+  },
+  "pages_extracted": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "pages_skipped": {},
+  "table_pages_todo": [],
+  "compacted_chars": 82841,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

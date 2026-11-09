@@ -1,0 +1,8 @@
+{"report_id": "3145_15_9_19_A_COMPLETION_REPORT", "seed": 8, "share": 0.1, "system": "baseline", "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/rag-20261108-024349-036d", "cost_usd": 0.0, "values_offered": 19, "corrupted": 1, "realised_share": 0.053}
+corrupted 1 of 19 values offered: realised share 5.3% (nominal 10%, seed 8)
+type                     n added  det  det% score  rec  rec%
+------------------------------------------------------------
+unit_swap                1     1    1   100     0    0     -
+ALL                      1     1    1   100     0    0     -
+clean values named by a check: 6 of 18
+-> /Users/itorokoffi/Desktop/CSC_Project/runs/perturb-rag-20261108-024349-036d-20261108-103841/perturb.json

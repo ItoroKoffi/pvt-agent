@@ -1,0 +1,17 @@
+OpenRouter balance: $17.30 left of $25.00 ($7.70 used)
+  free-model requests left today: 851
+OpenRouter balance: $17.23 left of $25.00 ($7.77 used)
+  free-model requests left today: 808
+{"report_id": "28_04_7_8_3_Reservoir_Fluid_Study_DST1", "seed": 8, "share": 0.1, "system": "agent", "status": "submitted", "steps": 39, "cost_usd": 0.028771, "values_offered": 129, "corrupted": 12, "realised_share": 0.093}
+corrupted 12 of 129 values offered: realised share 9.3% (nominal 10%, seed 8)
+type                     n added  det  det% score  rec  rec%
+------------------------------------------------------------
+decimal_shift            4     3    3   100     4    4   100
+digit_swap               1     0    0     -     1    1   100
+dl_corrected_mixup       1     1    1   100     1    1   100
+gauge_absolute_mixup     5     4    4   100     5    5   100
+unit_swap                1     1    1   100     0    0     -
+ALL                     12     9    9   100    11   11   100
+clean values named by a check: 8 of 116
+false fixes: 0 of 107 correct values (0 of them changed by the agent)
+-> /Users/itorokoffi/Desktop/CSC_Project/runs/perturb-agent-20261108-200059/perturb.json

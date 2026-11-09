@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0",
+  "report_id": "3145_15_9_19_A_COMPLETION_REPORT",
+  "wellbore": "15/9-19 A",
+  "document_name": "3145_15_9_19_A_COMPLETION_REPORT",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "pvt-agent (qwen/qwen3.8-flash)",
+  "created_at": "2026-11-08T14:18:12.741053Z",
+  "notes": "run perturb-norecovery-20261108-081227, status submitted; agent notes: Only one PVT-bearing page in this completion report: p.39, the DST summary table (Production and fluid data) for tests 2A and 2B on the Hugin Formation. Extracted 17 values: reservoir (bottomhole flowing) temperatures 112.3 / 110.8 °C, bottomhole flowing pressures 210 / 326.5 bar, estimated initial pressure 336.5 ±0.5 bar, GOR test values 90 / 80 Sm3/Sm3, lab single-flash GOR 111.8 Sm3/Sm3, oil density 720 / 726 kg/m3, gas gravity, oil viscosity at bubble point 0.79 mPa·s, and bubble point pressures 235.5 bar (BHS) and 226.5 bar (surface PVT set). No CCE, DL, separator or flash tables exist in the report (the PVT sets were sampled but their laboratory tables are not part of this document), so gas FVF, Z-factor, relative volume, compressibility, Bo and stock-tank API have no printed source. All other page_index table pages are drilling/cementing/mud/core/logging tables, plots or narrative and were skipped with reasons.\n\nUnresolved (page rereading was disabled in this run, so flagged instead of corrected):\n- v12/v13 gas_gravity read by the extractor as 0.274 (air=1); the page OCR prints \"Gas gravity 0. 724 air=1 0, 724\", i.e. 0.724, so 0.274 looks like a digit transposition. Value left as read and flagged (R2/R11).\n- v17 bubble point pressure 226.5 has no unit in its own cell (row unit is bar); flagged (R1).\n- v1/v3/v5/v16 pressures printed as plain \"bar\" with no gauge/absolute descriptor; flagged (R1).\n- v8/v9 (single-flash GOR 111.8) vs v6/v7 (DST flow GOR 90/80) are two separately printed lines on p.39; both kept and flagged (R9).\n- v11 corrected to 726 kg/m3 per the page OCR for test 2B.",
+  "values": [
+    {
+      "property": "reservoir_pressure",
+      "value": 210.0,
+      "unit_as_printed": "bar",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "Bottom hole flowing",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "210 bar / 112.3 °C",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "R1: p.39 prints pressures in 'bar' with no gauge/absolute descriptor (report convention); bottomhole flowing / estimated initial reservoir pressures, treated as absolute"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 112.3,
+      "unit_as_printed": "°C",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "Bottom hole flowing",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "210 bar / 112.3 °C",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_pressure",
+      "value": 326.5,
+      "unit_as_printed": "bar",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "Bottom hole flowing",
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "326.5 bar / 110.8 °C",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "R1: p.39 prints pressures in 'bar' with no gauge/absolute descriptor (report convention); bottomhole flowing pressure, treated as absolute"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 110.8,
+      "unit_as_printed": "°C",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "Bottom hole flowing",
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "326.5 bar / 110.8 °C",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_pressure",
+      "value": 336.5,
+      "unit_as_printed": "bar",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "Estimated initial",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "336.5 bar +/- 0.5 bar",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "R1: p.39 prints 'Estimated initial pressure 336.5 bar +/- 0.5 bar' with no gauge/absolute descriptor; treated as absolute"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 90.0,
+      "unit_as_printed": "Sm³/Sm³",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "90 Sm³/Sm³",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 80.0,
+      "unit_as_printed": "Sm³/Sm³",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "80 Sm³/Sm³",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 111.8,
+      "unit_as_printed": "Sm³/Sm³",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "single flash",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "111.8 Sm³/Sm³",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "R9: p.39 prints this line separately as 'GOR single flash' (lab flash, 111.8 Sm3/Sm3) vs the DST flow-period GOR test 90 Sm3/Sm3; both printed, not a duplicate"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "solution_gor",
+      "value": 111.8,
+      "unit_as_printed": "Sm³/Sm³",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "single flash",
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "111.8 Sm³/Sm³",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "R9: p.39 prints this line separately as 'GOR single flash' (lab flash, 111.8 Sm3/Sm3) vs the DST flow-period GOR test 80 Sm3/Sm3 for test 2B; both printed, not a duplicate"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 720.0,
+      "unit_as_printed": "kg/m3",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "720 kg/m3",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 726.0,
+      "unit_as_printed": "kg/m3",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "720 kg/m3",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "OCR of p.39 prints 'Oil density 720 kg/m3 726 kg/m3' for tests 2A and 2B; second column value is 726"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.274,
+      "unit_as_printed": "air = 1",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "0. 724 (air = 1)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "unresolved: R2/R11 - vision read 0.274 is a digit transposition; the OCR text of p.39 prints 'Gas gravity 0. 724 air=1 0, 724', i.e. 0.724. Page reread is disabled in this run so the value cannot be corrected, only flagged."
+      ],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.274,
+      "unit_as_printed": "air = 1",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "0. 724 (air = 1)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "unresolved: R2/R11 - vision read 0.274 is a digit transposition; the OCR text of p.39 prints 'Gas gravity 0. 724 air=1 0, 724', i.e. 0.724. Page reread is disabled in this run so the value cannot be corrected, only flagged."
+      ],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.79,
+      "unit_as_printed": "mPa s",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "at bubble point",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "0.790 mPa s",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.79,
+      "unit_as_printed": "mPa s",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "at bubble point",
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "0.790 mPa s",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 235.5,
+      "unit_as_printed": "bar",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "BHS",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "235.5 bar (BHS)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "R1: printed '235.5 bar (BHS)' - bar with no gauge/absolute descriptor, BHS = bottom hole sample"
+      ],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 226.5,
+      "unit_as_printed": null,
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "surface PVT set",
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "226.5 (surface PVT set)",
+        "extraction_method": "vision",
+        "also_on_pages": []
+      },
+      "flags": [
+        "unresolved: R1 - bubble point row unit is bar (first cell '235.5 bar'); this second cell prints only '226.5 (surface PVT set)' with no unit. Page reread disabled."
+      ],
+      "label_source": null
+    }
+  ]
+}

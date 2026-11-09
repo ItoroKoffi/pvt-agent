@@ -1,0 +1,86 @@
+{
+  "run_id": "agent-20261107-230949-7adf",
+  "report_id": "289_2_11_6_S_PVT_study_DST1_3875-3900m",
+  "status": "step_budget",
+  "submitted": false,
+  "hit_step_budget": true,
+  "forced_submit": true,
+  "forced_submit_result": {
+    "error": "these errors need an 'unresolved: <why>' flag on one of their values (update_value flags) or a fix",
+    "errors": [
+      "R1 on ['v62']: value: unit 'Std cu ft/Std bbl' not recognised, expected a gor unit (solution_gor 453 Std cu ft/Std bbl (DL at 1469 psig",
+      "R1 on ['v63']: value: unit 'cu ft/Std cu ft' not recognised, expected a gas_fvf unit (gas_fvf 1.03 cu ft/Std cu ft (DL at 1469 psig, p.",
+      "R1 on ['v65']: value: unit 'bbl/Std bbl' not recognised, expected a fvf unit (oil_fvf 1.295 bbl/Std bbl (DL at 701 psig, p.15))",
+      "R1 on ['v66']: value: unit 'Std cu ft/Std bbl' not recognised, expected a gor unit (solution_gor 271 Std cu ft/Std bbl (DL at 701 psig,",
+      "R1 on ['v67']: value: unit 'cu ft/Std cu ft' not recognised, expected a gas_fvf unit (gas_fvf 2.22 cu ft/Std cu ft (DL at 701 psig, p.1",
+      "R1 on ['v69']: value: unit 'bbl/Std bbl' not recognised, expected a fvf unit (oil_fvf 1.225 bbl/Std bbl (DL at 209 psig, p.15))",
+      "R1 on ['v70']: value: unit 'Std cu ft/Std bbl' not recognised, expected a gor unit (solution_gor 139 Std cu ft/Std bbl (DL at 209 psig,",
+      "R1 on ['v71']: value: unit 'cu ft/Std cu ft' not recognised, expected a gas_fvf unit (gas_fvf 7.46 cu ft/Std cu ft (DL at 209 psig, p.1",
+      "R1 on ['v73']: value: unit 'bbl/Std bbl' not recognised, expected a fvf unit (oil_fvf 1.077 bbl/Std bbl (DL at 0 psig, p.15))",
+      "R1 on ['v74']: value: unit 'Std cu ft/Std bbl' not recognised, expected a gor unit (solution_gor 0 Std cu ft/Std bbl (DL at 0 psig, p.1",
+      "R6 on ['v48']: largest DL Bo (1.616) is at 3468 psia, not at Pb (3445 psia)"
+    ]
+  },
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.016749,
+  "agent_cost_usd": 0.016749,
+  "extractor_cost_usd": 0.0,
+  "values": 88,
+  "record_changes": 144,
+  "tool_counts": {
+    "page_index": 3,
+    "extract_from_page": 12,
+    "read_page_text": 12,
+    "add_values": 7,
+    "skip_page": 14,
+    "run_checks": 1,
+    "update_value": 56
+  },
+  "rereads": {
+    "12": 1
+  },
+  "pages_extracted": [
+    4,
+    5,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+  ],
+  "pages_skipped": {
+    "10": "Table 4 molecular composition of separator liquid \u2014 not a target property; gas gravity candidate was a misread of molecular weight",
+    "14": "PV curve plot (graphical), no tabulated values",
+    "16": "Differential liberation oil volume factor plot (graphical), no tabulated values",
+    "17": "Differential liberation solution GOR plot (graphical), bubble point 3430 psig already in record",
+    "18": "out of steps",
+    "19": "out of steps",
+    "20": "out of steps",
+    "21": "out of steps",
+    "22": "out of steps",
+    "23": "out of steps",
+    "25": "out of steps",
+    "26": "out of steps",
+    "27": "out of steps",
+    "30": "out of steps"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 28828,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/2_11_6_S/r1"
+}

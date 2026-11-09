@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "report_id": "3145_15_9_19_A_COMPLETION_REPORT",
+  "wellbore": "15/9-19 A",
+  "document_name": "3145_15_9_19_A_COMPLETION_REPORT",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "baseline direct (OCR text only) (nvidia/nemotron-3.5-super-vl:free)",
+  "created_at": "2026-11-08T12:51:04.599897Z",
+  "notes": "run direct-20261108-063830-fda4",
+  "values": []
+}

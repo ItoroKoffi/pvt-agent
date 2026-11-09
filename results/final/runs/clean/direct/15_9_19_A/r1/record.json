@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0",
+  "report_id": "3145_15_9_19_A_COMPLETION_REPORT",
+  "wellbore": "15/9-19 A",
+  "document_name": "3145_15_9_19_A_COMPLETION_REPORT",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "baseline direct (OCR text only) (nvidia/nemotron-3.5-super-vl:free)",
+  "created_at": "2026-11-08T06:51:00.318902Z",
+  "notes": "run direct-20261108-004332-0eb3",
+  "values": [
+    {
+      "property": "reservoir_temperature",
+      "value": 112.3,
+      "unit_as_printed": "°C",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 33,
+        "table_label": null,
+        "raw_snippet": "the temperature in the reservoir of approximately 112.3 °C has been collected from the flowing temperature during the test 2.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 720.0,
+      "unit_as_printed": "kg/m3",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "DST test 2A oil density",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Oil density 720 kg/m3",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_density",
+      "value": 726.0,
+      "unit_as_printed": "kg/m3",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "DST test 2B oil density",
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Oil density 726 kg/m3",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.724,
+      "unit_as_printed": "air = 1",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "DST test 2A gas gravity",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Gas gravity 0.724 (air = 1)",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "gas_gravity",
+      "value": 0.724,
+      "unit_as_printed": "air = 1",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "DST test 2B gas gravity",
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Gas gravity 0.724 (air = 1)",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.79,
+      "unit_as_printed": "mPas",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "at Pb, DST test 2A",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Viscosity at Pb 0.790 mPas",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 9.79,
+      "unit_as_printed": "mPas",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "at Pb, DST test 2B",
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Viscosity at Pb 9.790 mPas",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 235.5,
+      "unit_as_printed": "bar",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "BHS",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Bubble point pressure 235.5 bar (BHS)",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 226.5,
+      "unit_as_printed": "bar",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "surface PVT set",
+      "sample_id": "2B",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Bubble point pressure 226.5 bar (surface PVT set)",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_pressure",
+      "value": 336.5,
+      "unit_as_printed": "bar",
+      "test_type": "DST",
+      "pressure": null,
+      "temperature": null,
+      "basis": "estimated initial pressure (+/- 0.5 bar)",
+      "sample_id": "2A",
+      "provenance": {
+        "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+        "page": 39,
+        "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+        "raw_snippet": "Estimated initial pressure 336.5 bar +/- 0.5 bar",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    }
+  ]
+}

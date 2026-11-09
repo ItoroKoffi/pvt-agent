@@ -1,0 +1,66 @@
+{
+  "run_id": "agent-20261108-042455-30f0",
+  "report_id": "97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.032139,
+  "agent_cost_usd": 0.032139,
+  "extractor_cost_usd": 0.0,
+  "values": 143,
+  "record_changes": 178,
+  "tool_counts": {
+    "page_index": 4,
+    "extract_from_page": 19,
+    "read_page_text": 18,
+    "add_values": 9,
+    "list_values": 12,
+    "run_checks": 5,
+    "skip_page": 2,
+    "convert_units": 9,
+    "update_value": 35,
+    "submit": 1
+  },
+  "rereads": {
+    "5": 1,
+    "7": 3,
+    "8": 1,
+    "9": 2
+  },
+  "pages_extracted": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "pages_skipped": {
+    "13": "plot page: DL gas liberated and relative liquid volume curves, no tabulated values",
+    "14": "viscosity vs pressure plot page, no tabulated values"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 108882,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/2_4_3/r3"
+}

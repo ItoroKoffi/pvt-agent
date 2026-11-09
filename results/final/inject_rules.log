@@ -1,0 +1,203 @@
+inject: 96 jobs, 0 already done, 96 to run
+OK       3145_15_9_19_A_COMPLETION_REPORT.json (15 values)
+OK       289_2_11_6_S_PVT_study_DST1_3875-3900m.json (137 values)
+OK       97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.json (140 values)
+OK       177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.json (135 values)
+OK       424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.json (148 values)
+OK       426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.json (145 values)
+OK       281_7_12_6_Reservoir_fluid_study_DST_NO_1.json (222 values)
+OK       28_04_7_8_3_Reservoir_Fluid_Study_DST1.json (124 values)
+commit 5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8, protocol final-2026-11-07, workers 2
+start   inject/rag_rules/15_9_19_A/r1-s7
+start   inject/rag_rules/15_9_19_A/r1-s8
+done    inject/rag_rules/15_9_19_A/r1-s7 -> perturb-rag-20261108-000609-383d-20261108-103832
+done    inject/rag_rules/15_9_19_A/r1-s8 -> perturb-rag-20261108-000609-383d-20261108-103834
+start   inject/rag_rules/15_9_19_A/r2-s7
+start   inject/rag_rules/15_9_19_A/r2-s8
+done    inject/rag_rules/15_9_19_A/r2-s7 -> perturb-rag-20261108-024349-036d-20261108-103839
+done    inject/rag_rules/15_9_19_A/r2-s8 -> perturb-rag-20261108-024349-036d-20261108-103841
+start   inject/rag_rules/15_9_19_A/r3-s7
+start   inject/rag_rules/15_9_19_A/r3-s8
+done    inject/rag_rules/15_9_19_A/r3-s7 -> perturb-rag-20261108-053208-9d0c-20261108-103846
+done    inject/rag_rules/15_9_19_A/r3-s8 -> perturb-rag-20261108-053208-9d0c-20261108-103848
+start   inject/direct_rules/15_9_19_A/r1-s7
+start   inject/direct_rules/15_9_19_A/r1-s8
+done    inject/direct_rules/15_9_19_A/r1-s7 -> perturb-direct-20261108-004332-0eb3-20261108-103853
+done    inject/direct_rules/15_9_19_A/r1-s8 -> perturb-direct-20261108-004332-0eb3-20261108-103855
+start   inject/direct_rules/15_9_19_A/r2-s7
+start   inject/direct_rules/15_9_19_A/r2-s8
+done    inject/direct_rules/15_9_19_A/r2-s7 -> perturb-direct-20261108-031833-f977-20261108-103900
+done    inject/direct_rules/15_9_19_A/r2-s8 -> perturb-direct-20261108-031833-f977-20261108-103902
+start   inject/direct_rules/15_9_19_A/r3-s7
+start   inject/direct_rules/15_9_19_A/r3-s8
+done    inject/direct_rules/15_9_19_A/r3-s7 -> perturb-direct-20261108-063830-fda4-20261108-103907
+done    inject/direct_rules/15_9_19_A/r3-s8 -> perturb-direct-20261108-063830-fda4-20261108-103909
+start   inject/rag_rules/2_11_6_S/r1-s7
+start   inject/rag_rules/2_11_6_S/r1-s8
+done    inject/rag_rules/2_11_6_S/r1-s7 -> perturb-rag-20261108-001055-7e52-20261108-103914
+done    inject/rag_rules/2_11_6_S/r1-s8 -> perturb-rag-20261108-001055-7e52-20261108-103916
+start   inject/rag_rules/2_11_6_S/r2-s7
+start   inject/rag_rules/2_11_6_S/r2-s8
+done    inject/rag_rules/2_11_6_S/r2-s7 -> perturb-rag-20261108-024409-885f-20261108-103921
+done    inject/rag_rules/2_11_6_S/r2-s8 -> perturb-rag-20261108-024409-885f-20261108-103923
+start   inject/rag_rules/2_11_6_S/r3-s7
+start   inject/rag_rules/2_11_6_S/r3-s8
+done    inject/rag_rules/2_11_6_S/r3-s7 -> perturb-rag-20261108-053838-a4eb-20261108-103928
+done    inject/rag_rules/2_11_6_S/r3-s8 -> perturb-rag-20261108-053838-a4eb-20261108-103930
+start   inject/direct_rules/2_11_6_S/r1-s7
+start   inject/direct_rules/2_11_6_S/r1-s8
+done    inject/direct_rules/2_11_6_S/r1-s7 -> perturb-direct-20261108-004518-6d2f-20261108-103935
+done    inject/direct_rules/2_11_6_S/r1-s8 -> perturb-direct-20261108-004518-6d2f-20261108-103937
+start   inject/direct_rules/2_11_6_S/r2-s7
+start   inject/direct_rules/2_11_6_S/r2-s8
+done    inject/direct_rules/2_11_6_S/r2-s7 -> perturb-direct-20261108-032659-eae6-20261108-103942
+done    inject/direct_rules/2_11_6_S/r2-s8 -> perturb-direct-20261108-032659-eae6-20261108-103944
+start   inject/direct_rules/2_11_6_S/r3-s7
+start   inject/direct_rules/2_11_6_S/r3-s8
+done    inject/direct_rules/2_11_6_S/r3-s7 -> perturb-direct-20261108-064556-7348-20261108-103949
+done    inject/direct_rules/2_11_6_S/r3-s8 -> perturb-direct-20261108-064556-7348-20261108-103951
+start   inject/rag_rules/2_4_3/r1-s7
+start   inject/rag_rules/2_4_3/r1-s8
+done    inject/rag_rules/2_4_3/r1-s7 -> perturb-rag-20261108-001150-3b0a-20261108-103956
+done    inject/rag_rules/2_4_3/r1-s8 -> perturb-rag-20261108-001150-3b0a-20261108-103958
+start   inject/rag_rules/2_4_3/r2-s7
+start   inject/rag_rules/2_4_3/r2-s8
+done    inject/rag_rules/2_4_3/r2-s7 -> perturb-rag-20261108-024840-dcc1-20261108-104003
+done    inject/rag_rules/2_4_3/r2-s8 -> perturb-rag-20261108-024840-dcc1-20261108-104005
+start   inject/rag_rules/2_4_3/r3-s7
+start   inject/rag_rules/2_4_3/r3-s8
+done    inject/rag_rules/2_4_3/r3-s7 -> perturb-rag-20261108-054840-1d17-20261108-104010
+done    inject/rag_rules/2_4_3/r3-s8 -> perturb-rag-20261108-054840-1d17-20261108-104012
+start   inject/direct_rules/2_4_3/r1-s7
+start   inject/direct_rules/2_4_3/r1-s8
+done    inject/direct_rules/2_4_3/r1-s7 -> perturb-direct-20261108-005103-7456-20261108-104017
+done    inject/direct_rules/2_4_3/r1-s8 -> perturb-direct-20261108-005103-7456-20261108-104019
+start   inject/direct_rules/2_4_3/r2-s7
+start   inject/direct_rules/2_4_3/r2-s8
+done    inject/direct_rules/2_4_3/r2-s7 -> perturb-direct-20261108-032709-f155-20261108-104024
+done    inject/direct_rules/2_4_3/r2-s8 -> perturb-direct-20261108-032709-f155-20261108-104026
+start   inject/direct_rules/2_4_3/r3-s7
+start   inject/direct_rules/2_4_3/r3-s8
+done    inject/direct_rules/2_4_3/r3-s7 -> perturb-direct-20261108-065107-f96c-20261108-104032
+done    inject/direct_rules/2_4_3/r3-s8 -> perturb-direct-20261108-065107-f96c-20261108-104034
+start   inject/rag_rules/2_4_5/r1-s7
+start   inject/rag_rules/2_4_5/r1-s8
+done    inject/rag_rules/2_4_5/r1-s7 -> perturb-rag-20261108-001645-994d-20261108-104039
+done    inject/rag_rules/2_4_5/r1-s8 -> perturb-rag-20261108-001645-994d-20261108-104041
+start   inject/rag_rules/2_4_5/r2-s7
+start   inject/rag_rules/2_4_5/r2-s8
+done    inject/rag_rules/2_4_5/r2-s7 -> perturb-rag-20261108-025155-3d52-20261108-104046
+done    inject/rag_rules/2_4_5/r2-s8 -> perturb-rag-20261108-025155-3d52-20261108-104048
+start   inject/rag_rules/2_4_5/r3-s7
+start   inject/rag_rules/2_4_5/r3-s8
+done    inject/rag_rules/2_4_5/r3-s7 -> perturb-rag-20261108-055345-3a44-20261108-104053
+done    inject/rag_rules/2_4_5/r3-s8 -> perturb-rag-20261108-055345-3a44-20261108-104055
+start   inject/direct_rules/2_4_5/r1-s7
+start   inject/direct_rules/2_4_5/r1-s8
+done    inject/direct_rules/2_4_5/r1-s7 -> perturb-direct-20261108-010224-8ca2-20261108-104100
+done    inject/direct_rules/2_4_5/r1-s8 -> perturb-direct-20261108-010224-8ca2-20261108-104102
+start   inject/direct_rules/2_4_5/r2-s7
+start   inject/direct_rules/2_4_5/r2-s8
+done    inject/direct_rules/2_4_5/r2-s7 -> perturb-direct-20261108-033900-48a9-20261108-104107
+done    inject/direct_rules/2_4_5/r2-s8 -> perturb-direct-20261108-033900-48a9-20261108-104109
+start   inject/direct_rules/2_4_5/r3-s7
+start   inject/direct_rules/2_4_5/r3-s8
+done    inject/direct_rules/2_4_5/r3-s7 -> perturb-direct-20261108-070558-bb6a-20261108-104114
+done    inject/direct_rules/2_4_5/r3-s8 -> perturb-direct-20261108-070558-bb6a-20261108-104116
+start   inject/rag_rules/34_10_1/r1-s7
+start   inject/rag_rules/34_10_1/r1-s8
+done    inject/rag_rules/34_10_1/r1-s7 -> perturb-rag-20261108-002030-f939-20261108-104121
+done    inject/rag_rules/34_10_1/r1-s8 -> perturb-rag-20261108-002030-f939-20261108-104123
+start   inject/rag_rules/34_10_1/r2-s7
+start   inject/rag_rules/34_10_1/r2-s8
+done    inject/rag_rules/34_10_1/r2-s7 -> perturb-rag-20261108-025921-01bd-20261108-104128
+done    inject/rag_rules/34_10_1/r2-s8 -> perturb-rag-20261108-025921-01bd-20261108-104130
+start   inject/rag_rules/34_10_1/r3-s7
+start   inject/rag_rules/34_10_1/r3-s8
+done    inject/rag_rules/34_10_1/r3-s7 -> perturb-rag-20261108-055811-e97b-20261108-104135
+done    inject/rag_rules/34_10_1/r3-s8 -> perturb-rag-20261108-055811-e97b-20261108-104137
+start   inject/direct_rules/34_10_1/r1-s7
+start   inject/direct_rules/34_10_1/r1-s8
+done    inject/direct_rules/34_10_1/r1-s7 -> perturb-direct-20261108-010354-88ac-20261108-104142
+done    inject/direct_rules/34_10_1/r1-s8 -> perturb-direct-20261108-010354-88ac-20261108-104144
+start   inject/direct_rules/34_10_1/r2-s7
+start   inject/direct_rules/34_10_1/r2-s8
+done    inject/direct_rules/34_10_1/r2-s7 -> perturb-direct-20261108-034636-76ab-20261108-104149
+done    inject/direct_rules/34_10_1/r2-s8 -> perturb-direct-20261108-034636-76ab-20261108-104151
+start   inject/direct_rules/34_10_1/r3-s7
+start   inject/direct_rules/34_10_1/r3-s8
+done    inject/direct_rules/34_10_1/r3-s7 -> perturb-direct-20261108-072441-6ee8-20261108-104156
+done    inject/direct_rules/34_10_1/r3-s8 -> perturb-direct-20261108-072441-6ee8-20261108-104158
+start   inject/rag_rules/34_10_3/r1-s7
+start   inject/rag_rules/34_10_3/r1-s8
+FAILED  inject/rag_rules/34_10_3/r1-s7 (exit 1); see /Users/itorokoffi/Desktop/CSC_Project/results/final/logs/inject__rag_rules__34_10_3__r1-s7.log
+done    inject/rag_rules/34_10_3/r1-s8 -> perturb-rag-20261108-002736-67fe-20261108-104205
+start   inject/rag_rules/34_10_3/r2-s7
+start   inject/rag_rules/34_10_3/r2-s8
+FAILED  inject/rag_rules/34_10_3/r2-s7 (exit 1); see /Users/itorokoffi/Desktop/CSC_Project/results/final/logs/inject__rag_rules__34_10_3__r2-s7.log
+done    inject/rag_rules/34_10_3/r2-s8 -> perturb-rag-20261108-030937-4dbd-20261108-104212
+start   inject/rag_rules/34_10_3/r3-s7
+start   inject/rag_rules/34_10_3/r3-s8
+FAILED  inject/rag_rules/34_10_3/r3-s7 (exit 1); see /Users/itorokoffi/Desktop/CSC_Project/results/final/logs/inject__rag_rules__34_10_3__r3-s7.log
+done    inject/rag_rules/34_10_3/r3-s8 -> perturb-rag-20261108-061227-1725-20261108-104219
+start   inject/direct_rules/34_10_3/r1-s7
+start   inject/direct_rules/34_10_3/r1-s8
+done    inject/direct_rules/34_10_3/r1-s7 -> perturb-direct-20261108-011431-a270-20261108-104224
+done    inject/direct_rules/34_10_3/r1-s8 -> perturb-direct-20261108-011431-a270-20261108-104226
+start   inject/direct_rules/34_10_3/r2-s7
+start   inject/direct_rules/34_10_3/r2-s8
+done    inject/direct_rules/34_10_3/r2-s7 -> perturb-direct-20261108-035051-822c-20261108-104231
+done    inject/direct_rules/34_10_3/r2-s8 -> perturb-direct-20261108-035051-822c-20261108-104233
+start   inject/direct_rules/34_10_3/r3-s7
+start   inject/direct_rules/34_10_3/r3-s8
+done    inject/direct_rules/34_10_3/r3-s7 -> perturb-direct-20261108-072450-a375-20261108-104238
+done    inject/direct_rules/34_10_3/r3-s8 -> perturb-direct-20261108-072450-a375-20261108-104240
+start   inject/rag_rules/7_12_6/r1-s7
+start   inject/rag_rules/7_12_6/r1-s8
+done    inject/rag_rules/7_12_6/r1-s7 -> perturb-rag-20261108-003422-84d3-20261108-104245
+done    inject/rag_rules/7_12_6/r1-s8 -> perturb-rag-20261108-003422-84d3-20261108-104247
+start   inject/rag_rules/7_12_6/r2-s7
+start   inject/rag_rules/7_12_6/r2-s8
+done    inject/rag_rules/7_12_6/r2-s7 -> perturb-rag-20261108-031047-123d-20261108-104252
+done    inject/rag_rules/7_12_6/r2-s8 -> perturb-rag-20261108-031047-123d-20261108-104254
+start   inject/rag_rules/7_12_6/r3-s7
+start   inject/rag_rules/7_12_6/r3-s8
+done    inject/rag_rules/7_12_6/r3-s7 -> perturb-rag-20261108-062514-9985-20261108-104300
+done    inject/rag_rules/7_12_6/r3-s8 -> perturb-rag-20261108-062514-9985-20261108-104302
+start   inject/direct_rules/7_12_6/r1-s7
+start   inject/direct_rules/7_12_6/r1-s8
+done    inject/direct_rules/7_12_6/r1-s7 -> perturb-direct-20261108-011606-6623-20261108-104307
+done    inject/direct_rules/7_12_6/r1-s8 -> perturb-direct-20261108-011606-6623-20261108-104309
+start   inject/direct_rules/7_12_6/r2-s7
+start   inject/direct_rules/7_12_6/r2-s8
+done    inject/direct_rules/7_12_6/r2-s7 -> perturb-direct-20261108-040128-0d7a-20261108-104314
+done    inject/direct_rules/7_12_6/r2-s8 -> perturb-direct-20261108-040128-0d7a-20261108-104316
+start   inject/direct_rules/7_12_6/r3-s7
+start   inject/direct_rules/7_12_6/r3-s8
+done    inject/direct_rules/7_12_6/r3-s7 -> perturb-direct-20261108-074222-f983-20261108-104321
+done    inject/direct_rules/7_12_6/r3-s8 -> perturb-direct-20261108-074222-f983-20261108-104323
+start   inject/rag_rules/7_8_3/r1-s7
+start   inject/rag_rules/7_8_3/r1-s8
+done    inject/rag_rules/7_8_3/r1-s7 -> perturb-rag-20261108-003717-ac0a-20261108-104328
+done    inject/rag_rules/7_8_3/r1-s8 -> perturb-rag-20261108-003717-ac0a-20261108-104330
+start   inject/rag_rules/7_8_3/r2-s7
+start   inject/rag_rules/7_8_3/r2-s8
+done    inject/rag_rules/7_8_3/r2-s7 -> perturb-rag-20261108-031828-7556-20261108-104335
+done    inject/rag_rules/7_8_3/r2-s8 -> perturb-rag-20261108-031828-7556-20261108-104337
+start   inject/rag_rules/7_8_3/r3-s7
+start   inject/rag_rules/7_8_3/r3-s8
+done    inject/rag_rules/7_8_3/r3-s7 -> perturb-rag-20261108-062919-0884-20261108-104342
+done    inject/rag_rules/7_8_3/r3-s8 -> perturb-rag-20261108-062919-0884-20261108-104344
+start   inject/direct_rules/7_8_3/r1-s7
+start   inject/direct_rules/7_8_3/r1-s8
+done    inject/direct_rules/7_8_3/r1-s7 -> perturb-direct-20261108-012837-32d7-20261108-104349
+done    inject/direct_rules/7_8_3/r1-s8 -> perturb-direct-20261108-012837-32d7-20261108-104351
+start   inject/direct_rules/7_8_3/r2-s7
+start   inject/direct_rules/7_8_3/r2-s8
+done    inject/direct_rules/7_8_3/r2-s7 -> perturb-direct-20261108-040303-9228-20261108-104356
+done    inject/direct_rules/7_8_3/r2-s8 -> perturb-direct-20261108-040303-9228-20261108-104358
+start   inject/direct_rules/7_8_3/r3-s7
+start   inject/direct_rules/7_8_3/r3-s8
+done    inject/direct_rules/7_8_3/r3-s7 -> perturb-direct-20261108-074257-96da-20261108-104403
+done    inject/direct_rules/7_8_3/r3-s8 -> perturb-direct-20261108-074257-96da-20261108-104405
+finished: 93 of 96 jobs have a summary; 3 failed or not started

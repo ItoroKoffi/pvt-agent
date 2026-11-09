@@ -1,0 +1,42 @@
+inject: 120 jobs, 0 already done, 120 to run
+OK       3145_15_9_19_A_COMPLETION_REPORT.json (15 values)
+OK       289_2_11_6_S_PVT_study_DST1_3875-3900m.json (137 values)
+OK       97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.json (140 values)
+OK       177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.json (135 values)
+OK       424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.json (148 values)
+OK       426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.json (145 values)
+OK       281_7_12_6_Reservoir_fluid_study_DST_NO_1.json (222 values)
+OK       28_04_7_8_3_Reservoir_Fluid_Study_DST1.json (124 values)
+commit 5278f88d3fcdca87120a9287b6e14b8c7d26fbe2, protocol final-2026-11-07, workers 2
+start   inject/agent_recovery/15_9_19_A/s7
+start   inject/agent_recovery/15_9_19_A/s8
+done    inject/agent_recovery/15_9_19_A/s8 -> perturb-agent-20261108-080611
+start   inject/agent_norecovery/15_9_19_A/s7
+done    inject/agent_recovery/15_9_19_A/s7 -> perturb-agent-20261108-080609
+start   inject/agent_recovery/2_11_6_S/s7
+done    inject/agent_norecovery/15_9_19_A/s7 -> perturb-norecovery-20261108-081227
+start   inject/agent_recovery/2_11_6_S/s8
+done    inject/agent_recovery/2_11_6_S/s8 -> perturb-agent-20261108-081818
+start   inject/agent_norecovery/2_11_6_S/s7
+done    inject/agent_recovery/2_11_6_S/s7 -> perturb-agent-20261108-081417
+start   inject/agent_recovery/2_4_3/s7
+done    inject/agent_norecovery/2_11_6_S/s7 -> perturb-norecovery-20261108-084056
+start   inject/agent_recovery/2_4_3/s8
+done    inject/agent_recovery/2_4_3/s7 -> perturb-agent-20261108-085212
+start   inject/agent_norecovery/2_4_3/s7
+done    inject/agent_norecovery/2_4_3/s7 -> perturb-norecovery-20261108-091745
+start   inject/agent_recovery/2_4_5/s7
+done    inject/agent_recovery/2_4_3/s8 -> perturb-agent-20261108-090543
+start   inject/agent_recovery/2_4_5/s8
+done    inject/agent_recovery/2_4_5/s7 -> perturb-agent-20261108-093957
+start   inject/agent_norecovery/2_4_5/s7
+done    inject/agent_recovery/2_4_5/s8 -> perturb-agent-20261108-094012
+start   inject/agent_recovery/34_10_1/s7
+done    inject/agent_norecovery/2_4_5/s7 -> perturb-norecovery-20261108-100215
+start   inject/agent_recovery/34_10_1/s8
+done    inject/agent_recovery/34_10_1/s7 -> perturb-agent-20261108-100840  [5 calls lost to 429]
+rate limit: running the rest of the queue one job at a time
+done    inject/agent_recovery/34_10_1/s8 -> perturb-agent-20261108-101831  [8 calls lost to 429]
+rate limit: more than half the extractor calls failed; stopping the queue (the free model's quota is probably used up)
+stopped with 106 jobs not started
+finished: 14 of 120 jobs have a summary; 106 failed or not started

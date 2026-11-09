@@ -1,0 +1,70 @@
+{
+  "run_id": "agent-20261107-233511-b6e6",
+  "report_id": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 39,
+  "max_steps": 40,
+  "cost_usd": 0.024531,
+  "agent_cost_usd": 0.024531,
+  "extractor_cost_usd": 0.0,
+  "values": 132,
+  "record_changes": 133,
+  "tool_counts": {
+    "page_index": 4,
+    "extract_from_page": 19,
+    "read_page_text": 11,
+    "add_values": 10,
+    "list_values": 12,
+    "skip_page": 6,
+    "run_checks": 5,
+    "search_report": 4,
+    "update_value": 1,
+    "submit": 1
+  },
+  "rereads": {
+    "5": 2,
+    "12": 2
+  },
+  "pages_extracted": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    17,
+    21,
+    22
+  ],
+  "pages_skipped": {
+    "14": "Figure 2 plot of experimental DL gas solubility and relative oil volume vs pressure; no tabulated values",
+    "17": "Statoil cover letter requesting analyses; no PVT table values",
+    "19": "SINTEF letter commenting on chromatographic analysis; no PVT table values",
+    "21": "Figures 6 and 7: graphical plots of Bo and Rs vs pressure; no tabulated values",
+    "22": "Figure 8: graphical plot of oil viscosity vs pressure; no tabulated values",
+    "12": "Table 9 analysis of separator streams (compositions); extractor found no target values and page cannot be reread further"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 92107,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/34_10_3/r1"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "report_id": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample",
+  "wellbore": "34/10-1",
+  "document_name": "424_34_10_1_Reservoir_fluid_study_bottom_hole_sample",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "baseline direct (OCR text only) (nvidia/nemotron-3.5-super-vl:free)",
+  "created_at": "2026-11-08T13:42:19.358719Z",
+  "notes": "run direct-20261108-072441-6ee8",
+  "values": []
+}

@@ -1,0 +1,155 @@
+clean: 72 jobs, 0 already done, 72 to run
+OK       3145_15_9_19_A_COMPLETION_REPORT.json (15 values)
+OK       289_2_11_6_S_PVT_study_DST1_3875-3900m.json (137 values)
+OK       97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.json (140 values)
+OK       177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.json (135 values)
+OK       424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.json (148 values)
+OK       426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.json (145 values)
+OK       281_7_12_6_Reservoir_fluid_study_DST_NO_1.json (222 values)
+OK       28_04_7_8_3_Reservoir_Fluid_Study_DST1.json (124 values)
+commit dc53bebf46b56b412435de0273c461e292d198d0, protocol final-2026-11-07, workers 2
+start   clean/agent/15_9_19_A/r1
+start   clean/agent/2_11_6_S/r1
+done    clean/agent/15_9_19_A/r1 -> agent-20261107-230947-3d0a
+start   clean/agent/2_4_3/r1
+done    clean/agent/2_11_6_S/r1 -> agent-20261107-230949-7adf
+start   clean/agent/2_4_5/r1
+done    clean/agent/2_4_3/r1 -> agent-20261107-231400-8544
+start   clean/agent/34_10_1/r1
+done    clean/agent/2_4_5/r1 -> agent-20261107-232115-3a0f
+start   clean/agent/34_10_3/r1
+done    clean/agent/34_10_3/r1 -> agent-20261107-233511-b6e6
+start   clean/agent/7_12_6/r1
+done    clean/agent/34_10_1/r1 -> agent-20261107-233156-f39a
+start   clean/agent/7_8_3/r1
+done    clean/agent/7_8_3/r1 -> agent-20261107-235208-0fe0
+start   clean/rag/15_9_19_A/r1
+done    clean/rag/15_9_19_A/r1 -> rag-20261108-000609-383d
+start   clean/rag/2_11_6_S/r1
+done    clean/agent/7_12_6/r1 -> agent-20261107-234837-db20
+start   clean/rag/2_4_3/r1
+done    clean/rag/2_11_6_S/r1 -> rag-20261108-001055-7e52
+start   clean/rag/2_4_5/r1
+done    clean/rag/2_4_3/r1 -> rag-20261108-001150-3b0a
+start   clean/rag/34_10_1/r1
+done    clean/rag/2_4_5/r1 -> rag-20261108-001645-994d
+start   clean/rag/34_10_3/r1
+done    clean/rag/34_10_1/r1 -> rag-20261108-002030-f939
+start   clean/rag/7_12_6/r1
+done    clean/rag/34_10_3/r1 -> rag-20261108-002736-67fe
+start   clean/rag/7_8_3/r1
+done    clean/rag/7_12_6/r1 -> rag-20261108-003422-84d3
+start   clean/direct/15_9_19_A/r1
+done    clean/rag/7_8_3/r1 -> rag-20261108-003717-ac0a
+start   clean/direct/2_11_6_S/r1
+done    clean/direct/15_9_19_A/r1 -> direct-20261108-004332-0eb3
+start   clean/direct/2_4_3/r1
+done    clean/direct/2_4_3/r1 -> direct-20261108-005103-7456
+start   clean/direct/2_4_5/r1
+done    clean/direct/2_11_6_S/r1 -> direct-20261108-004518-6d2f
+start   clean/direct/34_10_1/r1
+done    clean/direct/2_4_5/r1 -> direct-20261108-010224-8ca2
+start   clean/direct/34_10_3/r1
+done    clean/direct/34_10_1/r1 -> direct-20261108-010354-88ac
+start   clean/direct/7_12_6/r1
+done    clean/direct/34_10_3/r1 -> direct-20261108-011431-a270
+start   clean/direct/7_8_3/r1
+done    clean/direct/7_12_6/r1 -> direct-20261108-011606-6623
+start   clean/agent/15_9_19_A/r2
+done    clean/direct/7_8_3/r1 -> direct-20261108-012837-32d7
+start   clean/agent/2_11_6_S/r2
+done    clean/agent/15_9_19_A/r2 -> agent-20261108-013347-d090
+start   clean/agent/2_4_3/r2
+done    clean/agent/2_11_6_S/r2 -> agent-20261108-013843-d6d9
+start   clean/agent/2_4_5/r2
+done    clean/agent/2_4_3/r2 -> agent-20261108-014348-7681
+start   clean/agent/34_10_1/r2
+done    clean/agent/2_4_5/r2 -> agent-20261108-015545-e353
+start   clean/agent/34_10_3/r2
+done    clean/agent/34_10_1/r2 -> agent-20261108-015845-cc0d
+start   clean/agent/7_12_6/r2
+done    clean/agent/34_10_3/r2 -> agent-20261108-021512-f2f7
+start   clean/agent/7_8_3/r2
+done    clean/agent/7_8_3/r2 -> agent-20261108-023018-6cfb
+start   clean/rag/15_9_19_A/r2
+done    clean/agent/7_12_6/r2 -> agent-20261108-022602-3ea3
+start   clean/rag/2_11_6_S/r2
+done    clean/rag/15_9_19_A/r2 -> rag-20261108-024349-036d
+start   clean/rag/2_4_3/r2
+done    clean/rag/2_11_6_S/r2 -> rag-20261108-024409-885f
+start   clean/rag/2_4_5/r2
+done    clean/rag/2_4_5/r2 -> rag-20261108-025155-3d52
+start   clean/rag/34_10_1/r2
+done    clean/rag/2_4_3/r2 -> rag-20261108-024840-dcc1
+start   clean/rag/34_10_3/r2
+done    clean/rag/34_10_1/r2 -> rag-20261108-025921-01bd
+start   clean/rag/7_12_6/r2
+done    clean/rag/34_10_3/r2 -> rag-20261108-030937-4dbd
+start   clean/rag/7_8_3/r2
+done    clean/rag/7_12_6/r2 -> rag-20261108-031047-123d
+start   clean/direct/15_9_19_A/r2
+done    clean/rag/7_8_3/r2 -> rag-20261108-031828-7556
+start   clean/direct/2_11_6_S/r2
+done    clean/direct/15_9_19_A/r2 -> direct-20261108-031833-f977
+start   clean/direct/2_4_3/r2
+done    clean/direct/2_4_3/r2 -> direct-20261108-032709-f155
+start   clean/direct/2_4_5/r2
+done    clean/direct/2_11_6_S/r2 -> direct-20261108-032659-eae6
+start   clean/direct/34_10_1/r2
+done    clean/direct/2_4_5/r2 -> direct-20261108-033900-48a9
+start   clean/direct/34_10_3/r2
+done    clean/direct/34_10_1/r2 -> direct-20261108-034636-76ab
+start   clean/direct/7_12_6/r2
+done    clean/direct/34_10_3/r2 -> direct-20261108-035051-822c
+start   clean/direct/7_8_3/r2
+done    clean/direct/7_8_3/r2 -> direct-20261108-040303-9228
+start   clean/agent/15_9_19_A/r3
+done    clean/agent/15_9_19_A/r3 -> agent-20261108-041449-5178
+start   clean/agent/2_11_6_S/r3
+done    clean/direct/7_12_6/r2 -> direct-20261108-040128-0d7a
+start   clean/agent/2_4_3/r3
+done    clean/agent/2_11_6_S/r3 -> agent-20261108-042125-932d
+start   clean/agent/2_4_5/r3
+done    clean/agent/2_4_3/r3 -> agent-20261108-042455-30f0
+start   clean/agent/34_10_1/r3
+done    clean/agent/2_4_5/r3 -> agent-20261108-044037-f379
+start   clean/agent/34_10_3/r3
+done    clean/agent/34_10_3/r3 -> agent-20261108-045644-0105
+start   clean/agent/7_12_6/r3
+done    clean/agent/34_10_1/r3 -> agent-20261108-045228-7ad6
+start   clean/agent/7_8_3/r3
+done    clean/agent/7_8_3/r3 -> agent-20261108-051556-5999
+start   clean/rag/15_9_19_A/r3
+done    clean/rag/15_9_19_A/r3 -> rag-20261108-053208-9d0c
+start   clean/rag/2_11_6_S/r3
+done    clean/rag/2_11_6_S/r3 -> rag-20261108-053838-a4eb
+start   clean/rag/2_4_3/r3
+done    clean/agent/7_12_6/r3 -> agent-20261108-051536-c94e
+start   clean/rag/2_4_5/r3
+done    clean/rag/2_4_3/r3 -> rag-20261108-054840-1d17
+start   clean/rag/34_10_1/r3
+done    clean/rag/34_10_1/r3 -> rag-20261108-055811-e97b
+start   clean/rag/34_10_3/r3
+done    clean/rag/2_4_5/r3 -> rag-20261108-055345-3a44
+start   clean/rag/7_12_6/r3
+done    clean/rag/34_10_3/r3 -> rag-20261108-061227-1725
+start   clean/rag/7_8_3/r3
+done    clean/rag/7_12_6/r3 -> rag-20261108-062514-9985
+start   clean/direct/15_9_19_A/r3
+done    clean/rag/7_8_3/r3 -> rag-20261108-062919-0884
+start   clean/direct/2_11_6_S/r3
+done    clean/direct/15_9_19_A/r3 -> direct-20261108-063830-fda4
+start   clean/direct/2_4_3/r3
+done    clean/direct/2_4_3/r3 -> direct-20261108-065107-f96c
+start   clean/direct/2_4_5/r3
+done    clean/direct/2_4_5/r3 -> direct-20261108-070558-bb6a
+start   clean/direct/34_10_1/r3
+done    clean/direct/2_11_6_S/r3 -> direct-20261108-064556-7348
+start   clean/direct/34_10_3/r3
+done    clean/direct/34_10_1/r3 -> direct-20261108-072441-6ee8
+start   clean/direct/7_12_6/r3
+done    clean/direct/34_10_3/r3 -> direct-20261108-072450-a375
+start   clean/direct/7_8_3/r3
+done    clean/direct/7_8_3/r3 -> direct-20261108-074257-96da
+done    clean/direct/7_12_6/r3 -> direct-20261108-074222-f983
+finished: 72 of 72 jobs have a summary; 0 failed or not started

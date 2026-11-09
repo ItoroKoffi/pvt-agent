@@ -1,0 +1,133 @@
+{
+  "settings": {
+    "report_id": "3145_15_9_19_A_COMPLETION_REPORT",
+    "seed": 7,
+    "share": 0.1,
+    "system": "baseline",
+    "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/rag-20261108-000609-383d",
+    "cost_usd": 0.0,
+    "values_offered": 21,
+    "corrupted": 2,
+    "realised_share": 0.095,
+    "commit": "5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8",
+    "protocol": "final-2026-11-07",
+    "job": "inject/rag_rules/15_9_19_A/r1-s7"
+  },
+  "metrics": {
+    "by_type": {
+      "digit_swap": {
+        "n": 2,
+        "added": 2,
+        "detected": 2,
+        "detection_rate": 1.0,
+        "recovery_rate": null
+      }
+    },
+    "clean_values_added": 19,
+    "clean_values_named_by_checks": 13
+  },
+  "corruptions": [
+    {
+      "n": 1,
+      "type": "digit_swap",
+      "page": 39,
+      "description": "0.724 -> 0.274",
+      "original": {
+        "property": "gas_gravity",
+        "value": 0.724,
+        "unit_as_printed": "(air = 1)",
+        "test_type": "DST",
+        "pressure": null,
+        "temperature": null,
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+          "page": 39,
+          "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+          "raw_snippet": "0.724 (air = 1)",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "gas_gravity",
+        "value": 0.274,
+        "unit_as_printed": "(air = 1)",
+        "test_type": "DST",
+        "pressure": null,
+        "temperature": null,
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+          "page": 39,
+          "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+          "raw_snippet": "0.724 (air = 1)",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "9",
+      "detected_by": [
+        "R2",
+        "R11"
+      ]
+    },
+    {
+      "n": 2,
+      "type": "digit_swap",
+      "page": 39,
+      "description": "0.724 -> 0.274",
+      "original": {
+        "property": "gas_gravity",
+        "value": 0.724,
+        "unit_as_printed": "(air = 1)",
+        "test_type": "DST",
+        "pressure": null,
+        "temperature": null,
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+          "page": 39,
+          "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+          "raw_snippet": "0.724 (air = 1)",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "corrupted": {
+        "property": "gas_gravity",
+        "value": 0.274,
+        "unit_as_printed": "(air = 1)",
+        "test_type": "DST",
+        "pressure": null,
+        "temperature": null,
+        "basis": null,
+        "sample_id": null,
+        "provenance": {
+          "file": "3145_15_9_19_A_COMPLETION_REPORT.pdf",
+          "page": 39,
+          "table_label": "Table 3.2 Summary of measured values from test 2A&2B",
+          "raw_snippet": "0.724 (air = 1)",
+          "extraction_method": "vision",
+          "also_on_pages": []
+        },
+        "flags": [],
+        "label_source": null
+      },
+      "candidate": "10",
+      "detected_by": [
+        "R2",
+        "R11"
+      ]
+    }
+  ]
+}

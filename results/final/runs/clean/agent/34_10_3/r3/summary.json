@@ -1,0 +1,76 @@
+{
+  "run_id": "agent-20261108-045644-0105",
+  "report_id": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": true,
+  "forced_submit": true,
+  "forced_submit_result": {
+    "submitted": true,
+    "values": 135,
+    "warnings_left": 131
+  },
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.028901,
+  "agent_cost_usd": 0.028901,
+  "extractor_cost_usd": 0.0,
+  "values": 135,
+  "record_changes": 140,
+  "tool_counts": {
+    "page_index": 4,
+    "extract_from_page": 19,
+    "read_page_text": 18,
+    "add_values": 10,
+    "list_values": 18,
+    "remove_value": 1,
+    "skip_page": 6,
+    "run_checks": 5,
+    "search_report": 8,
+    "update_value": 3
+  },
+  "rereads": {
+    "4": 1,
+    "5": 2,
+    "6": 1
+  },
+  "pages_extracted": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    17,
+    19,
+    21,
+    22
+  ],
+  "pages_skipped": {
+    "12": "Table 9: separator stream compositions (mole fractions) - not a target property",
+    "14": "Figure 2 plot of DL gas solubility and relative oil volume vs pressure - no tabular values",
+    "17": "Statoil transmittal letter requesting analyses - correspondence, no PVT table values",
+    "19": "SINTEF comment letter on chromatographic analysis - correspondence, no target PVT table values",
+    "21": "SINTEF cover letter transmitting corrected Table 9 - correspondence, no target values",
+    "22": "Corrected Table 9: separator stream mole-fraction compositions (C11+ MW/SG are fraction properties, not target PVT values)"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 108193,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/34_10_3/r3"
+}

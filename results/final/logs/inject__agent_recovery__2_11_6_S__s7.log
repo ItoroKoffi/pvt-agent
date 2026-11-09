@@ -1,0 +1,17 @@
+OpenRouter balance: $18.09 left of $25.00 ($6.91 used)
+  free-model requests left today: 210
+OpenRouter balance: $17.98 left of $25.00 ($7.02 used)
+  free-model requests left today: 141
+{"report_id": "289_2_11_6_S_PVT_study_DST1_3875-3900m", "seed": 7, "share": 0.1, "system": "agent", "status": "step_budget", "steps": 40, "cost_usd": 0.044238, "values_offered": 145, "corrupted": 14, "realised_share": 0.097}
+corrupted 14 of 145 values offered: realised share 9.7% (nominal 10%, seed 7)
+type                     n added  det  det% score  rec  rec%
+------------------------------------------------------------
+decimal_shift            1     1    1   100     1    0     0
+digit_swap               5     1    1   100     3    2    67
+dl_corrected_mixup       4     0    0     -     4    3    75
+gauge_absolute_mixup     2     1    1   100     2    1    50
+unit_swap                2     0    0     -     1    0     0
+ALL                     14     3    3   100    11    6    55
+clean values named by a check: 87 of 129
+false fixes: 63 of 114 correct values (77 of them changed by the agent)
+-> /Users/itorokoffi/Desktop/CSC_Project/runs/perturb-agent-20261108-081417/perturb.json

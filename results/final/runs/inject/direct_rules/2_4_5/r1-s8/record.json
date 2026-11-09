@@ -1,0 +1,238 @@
+{
+  "schema_version": "1.0",
+  "report_id": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4",
+  "wellbore": "2/4-5",
+  "document_name": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4",
+  "lab": null,
+  "report_date": null,
+  "fluid_type": null,
+  "created_by": "baseline direct (OCR text only) (nvidia/nemotron-3.5-super-vl:free)",
+  "created_at": "2026-11-08T07:14:25.827717Z",
+  "notes": "run direct-20261108-010224-8ca2",
+  "values": [
+    {
+      "property": "reservoir_temperature",
+      "value": 258.0,
+      "unit_as_printed": "°F",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 1,
+        "table_label": null,
+        "raw_snippet": "At the reservoir temperature of 258° F.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 5534.0,
+      "unit_as_printed": "psig",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 1,
+        "table_label": null,
+        "raw_snippet": "bubble point pressure of 5534 psig",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 0.203,
+      "unit_as_printed": "centipoise",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "at saturation pressure",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 1,
+        "table_label": null,
+        "raw_snippet": "minimum of 0.203 centipoise at the saturation pressure",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_viscosity",
+      "value": 1211.0,
+      "unit_as_printed": "centipoises",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": "at atmospheric pressure",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 1,
+        "table_label": null,
+        "raw_snippet": "maximum of 1,211 centipoises at atmospheric pressure",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "reservoir_temperature",
+      "value": 258.0,
+      "unit_as_printed": "°F",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": null,
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 3,
+        "table_label": null,
+        "raw_snippet": "Reservoir Temperature 258 °F @ 10035 Ft.",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "stock_tank_api_or_density",
+      "value": 37.5,
+      "unit_as_printed": "°API",
+      "test_type": "UNKNOWN",
+      "pressure": null,
+      "temperature": {
+        "value": 60.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 3,
+        "table_label": null,
+        "raw_snippet": "Oil Gravity at 60° F. 37.5 °API",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "bubble_point_pressure",
+      "value": 5534.0,
+      "unit_as_printed": "psig",
+      "test_type": "CCE",
+      "pressure": null,
+      "temperature": {
+        "value": 258.0,
+        "unit": "°F"
+      },
+      "basis": null,
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 4,
+        "table_label": "VOLUMETRIC DATA OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "Saturation pressure (bubble-point pressure) 5534 PSIG @ 258 oF",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 20.0,
+      "unit_as_printed": "x 10^-6 Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 7000.0,
+        "unit": "PSI"
+      },
+      "temperature": null,
+      "basis": "from 7000 to 6500 PSI",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 4,
+        "table_label": "VOLUMETRIC DATA OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "From 7000 PSI to 6500 PSI = 20.00 x 10-6",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 23.15,
+      "unit_as_printed": "x 10^-6 Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 6500.0,
+        "unit": "PSI"
+      },
+      "temperature": null,
+      "basis": "from 6500 to 6000 PSI",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 4,
+        "table_label": "VOLUMETRIC DATA OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "From 6500 PSI to 6000 Psi = 23.15 x 10-6",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    },
+    {
+      "property": "oil_compressibility",
+      "value": 25.99,
+      "unit_as_printed": "x 10^-6 Vol/Vol/PSI",
+      "test_type": "CCE",
+      "pressure": {
+        "value": 6000.0,
+        "unit": "PSI"
+      },
+      "temperature": null,
+      "basis": "from 6000 to 5534 PSI",
+      "sample_id": null,
+      "provenance": {
+        "file": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.pdf",
+        "page": 4,
+        "table_label": "VOLUMETRIC DATA OF Reservoir Fluid SAMPLE",
+        "raw_snippet": "From 6000 PSI to 5534 PSI = 25.99 x 10-6",
+        "extraction_method": "ocr_text",
+        "also_on_pages": []
+      },
+      "flags": [],
+      "label_source": null
+    }
+  ]
+}

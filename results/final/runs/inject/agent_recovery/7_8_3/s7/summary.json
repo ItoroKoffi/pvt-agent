@@ -1,0 +1,65 @@
+{
+  "run_id": "perturb-agent-20261108-194802",
+  "report_id": "28_04_7_8_3_Reservoir_Fluid_Study_DST1",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.028744,
+  "agent_cost_usd": 0.028744,
+  "extractor_cost_usd": 0.0,
+  "values": 118,
+  "record_changes": 134,
+  "tool_counts": {
+    "page_index": 2,
+    "read_page_text": 29,
+    "extract_from_page": 25,
+    "search_report": 1,
+    "add_values": 6,
+    "list_values": 4,
+    "skip_page": 4,
+    "run_checks": 3,
+    "update_value": 16,
+    "submit": 1
+  },
+  "rereads": {
+    "4": 2,
+    "5": 3,
+    "6": 1,
+    "7": 3,
+    "8": 5,
+    "9": 1
+  },
+  "pages_extracted": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "pages_skipped": {
+    "2": "Cover letter narrative; its numbers (310\u00b0F, Pb 1274 psig, 175 SCF/bbl) repeat the data tables on pp.4,6,7,8 - not new values",
+    "10": "Figure/plot: Solution Gas-Oil Ratio vs pressure (graph of p.8 DL data), no new tabulated values",
+    "11": "Figure/plot: Relative Oil Volume V/Vr vs pressure (graph of p.7-8 data), no new tabulated values",
+    "12": "Figure/plot: Viscosity vs pressure (graph of p.9 data), no new tabulated values"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 74228,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

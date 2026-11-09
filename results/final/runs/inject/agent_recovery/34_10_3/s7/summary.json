@@ -1,0 +1,67 @@
+{
+  "run_id": "perturb-agent-20261108-184443",
+  "report_id": "426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": true,
+  "forced_submit": true,
+  "forced_submit_result": {
+    "submitted": true,
+    "values": 116,
+    "warnings_left": 116
+  },
+  "steps": 40,
+  "max_steps": 40,
+  "cost_usd": 0.035921,
+  "agent_cost_usd": 0.035921,
+  "extractor_cost_usd": 0.0,
+  "values": 116,
+  "record_changes": 131,
+  "tool_counts": {
+    "page_index": 4,
+    "read_page_text": 8,
+    "extract_from_page": 14,
+    "search_report": 7,
+    "add_values": 9,
+    "list_values": 15,
+    "run_checks": 5,
+    "update_value": 13,
+    "remove_value": 1,
+    "skip_page": 8
+  },
+  "rereads": {
+    "4": 2,
+    "5": 1,
+    "10": 3
+  },
+  "pages_extracted": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11
+  ],
+  "pages_skipped": {
+    "3": "introduction prose; no new table values",
+    "9": "out of steps: not extracted",
+    "12": "out of steps: not extracted",
+    "14": "out of steps: not extracted",
+    "17": "out of steps: not extracted",
+    "19": "out of steps: not extracted",
+    "21": "out of steps: not extracted",
+    "22": "out of steps: not extracted"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 81093,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  }
+}

@@ -1,0 +1,41 @@
+inject: 120 jobs, 105 already done, 15 to run
+OK       3145_15_9_19_A_COMPLETION_REPORT.json (15 values)
+OK       289_2_11_6_S_PVT_study_DST1_3875-3900m.json (137 values)
+OK       97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6.json (140 values)
+OK       177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4.json (135 values)
+OK       424_34_10_1_Reservoir_fluid_study_bottom_hole_sample.json (148 values)
+OK       426_34_10_3_PVT_STUDY_OF_BOTTOM_HOLE_SAMPLE.json (145 values)
+OK       281_7_12_6_Reservoir_fluid_study_DST_NO_1.json (222 values)
+OK       28_04_7_8_3_Reservoir_Fluid_Study_DST1.json (124 values)
+commit 5048d9bb4d78b2fa67aabd8668fc05c8f2fb76b8, protocol final-2026-11-07, workers 2
+start   inject/agent_recovery/34_10_1/s7
+start   inject/agent_recovery/34_10_1/s8
+done    inject/agent_recovery/34_10_1/s8 -> perturb-agent-20261108-181503
+start   inject/agent_norecovery/34_10_1/s7
+done    inject/agent_recovery/34_10_1/s7 -> perturb-agent-20261108-181501
+start   inject/agent_recovery/34_10_3/s7
+done    inject/agent_recovery/34_10_3/s7 -> perturb-agent-20261108-184443
+start   inject/agent_recovery/34_10_3/s8
+done    inject/agent_norecovery/34_10_1/s7 -> perturb-norecovery-20261108-184332
+start   inject/agent_norecovery/34_10_3/s7
+done    inject/agent_recovery/34_10_3/s8 -> perturb-agent-20261108-190441
+start   inject/agent_recovery/7_12_6/s7
+done    inject/agent_norecovery/34_10_3/s7 -> perturb-norecovery-20261108-190816
+start   inject/agent_recovery/7_12_6/s8
+done    inject/agent_recovery/7_12_6/s8 -> perturb-agent-20261108-192018
+start   inject/agent_norecovery/7_12_6/s7
+done    inject/agent_recovery/7_12_6/s7 -> perturb-agent-20261108-191953
+start   inject/agent_recovery/7_8_3/s7
+done    inject/agent_norecovery/7_12_6/s7 -> perturb-norecovery-20261108-194056
+start   inject/agent_recovery/7_8_3/s8
+done    inject/agent_recovery/7_8_3/s7 -> perturb-agent-20261108-194802
+start   inject/agent_norecovery/7_8_3/s7
+done    inject/agent_norecovery/7_8_3/s7 -> perturb-norecovery-20261108-200845
+start   inject/rag_rules/34_10_3/r1-s7
+FAILED  inject/rag_rules/34_10_3/r1-s7 (exit 1); see /Users/itorokoffi/Desktop/CSC_Project/results/final/logs/inject__rag_rules__34_10_3__r1-s7.log
+start   inject/rag_rules/34_10_3/r2-s7
+FAILED  inject/rag_rules/34_10_3/r2-s7 (exit 1); see /Users/itorokoffi/Desktop/CSC_Project/results/final/logs/inject__rag_rules__34_10_3__r2-s7.log
+start   inject/rag_rules/34_10_3/r3-s7
+FAILED  inject/rag_rules/34_10_3/r3-s7 (exit 1); see /Users/itorokoffi/Desktop/CSC_Project/results/final/logs/inject__rag_rules__34_10_3__r3-s7.log
+done    inject/agent_recovery/7_8_3/s8 -> perturb-agent-20261108-200059
+finished: 117 of 120 jobs have a summary; 3 failed or not started

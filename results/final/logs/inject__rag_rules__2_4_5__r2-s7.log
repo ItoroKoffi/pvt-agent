@@ -1,0 +1,11 @@
+{"report_id": "177_05_2_4_5(4AX)_Reservoir_Fluid_Studies_DST_No_4", "seed": 7, "share": 0.1, "system": "baseline", "baseline_run": "/Users/itorokoffi/Desktop/CSC_Project/runs/rag-20261108-025155-3d52", "cost_usd": 0.0, "values_offered": 84, "corrupted": 10, "realised_share": 0.119}
+corrupted 10 of 84 values offered: realised share 11.9% (nominal 10%, seed 7)
+type                     n added  det  det% score  rec  rec%
+------------------------------------------------------------
+decimal_shift            3     3    3   100     0    0     -
+digit_swap               4     4    4   100     0    0     -
+dl_corrected_mixup       2     2    2   100     0    0     -
+gauge_absolute_mixup     1     1    1   100     0    0     -
+ALL                     10    10   10   100     0    0     -
+clean values named by a check: 34 of 74
+-> /Users/itorokoffi/Desktop/CSC_Project/runs/perturb-rag-20261108-025155-3d52-20261108-104046/perturb.json
