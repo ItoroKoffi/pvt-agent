@@ -259,3 +259,22 @@ def test_r12_catches_a_row_pressure_gauge_corruption(clean) -> None:
     i = _dl(clean, P.OIL_DENSITY)[2]
     bad, _ = perturb.corrupt_gauge_absolute_mixup(clean.values[i], random.Random(0), [])
     assert [f.values for f in r12(with_value(clean, i, pressure=bad.pressure))] == [(i,)]
+
+
+# -- crash fix after the freeze (docs/findings.md) -----------------------------
+
+
+@pytest.mark.parametrize("prop,test_type,value", [
+    (P.BUBBLE_POINT_PRESSURE, TT.CCE, -2500.0),          # Standing Rs: complex
+    (P.SOLUTION_GOR, TT.SEPARATOR, -620.0),              # Standing / VB Pb: complex
+    (P.GAS_GRAVITY, TT.SEPARATOR, -0.8),                 # Standing Bo: math.sqrt domain error
+    (P.OIL_FVF, TT.SEPARATOR, 0.0),                      # R7 message: ratio 0
+    (P.STOCK_TANK_API_OR_DENSITY, TT.SEPARATOR, 3.5e7),  # 10**x overflow
+])
+def test_correlation_rules_survive_impossible_inputs(clean, prop: P, test_type: TT,
+                                                     value: float) -> None:
+    # A corrupted or misread value used to crash R7/R8 instead of being
+    # flagged; the estimates it spoils are now left out.
+    rec = with_value(clean, first(clean, prop, test_type), value=value)
+    report = run_checks(rec)
+    assert report.results  # the checks ran to the end

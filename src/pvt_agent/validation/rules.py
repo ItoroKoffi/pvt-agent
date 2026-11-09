@@ -659,7 +659,32 @@ def _shift_in_series(ctx: _Ctx, rows: list[int], check_low_end: bool = True) -> 
 
 def _ratio_text(x: float, ref: float) -> str:
     r = x / ref
-    return f"{r:.1f}x" if r >= 1 else f"1/{1 / r:.1f} of"
+    # r == 0 (a value read as 0) has no "1/n of" form; it crashed here before
+    # (crash fix after the freeze, docs/findings.md).
+    return f"{r:.1f}x" if r >= 1 or r == 0 else f"1/{1 / r:.1f} of"
+
+
+def _real_estimates(*makers: Callable[[], corr.Estimate]) -> list[corr.Estimate]:
+    """The estimates that could be computed and are real numbers.
+
+    A negative input (a misread or corrupted GOR, Pb or gas gravity) makes
+    a correlation raise a domain error (math.sqrt), an absurd one an
+    overflow (10**x), or, through a negative
+    base to a fractional power, return a complex number, which crashed the
+    `e.value > 0` comparison of R7 and R8. Such an estimate says nothing
+    about the value, so it is left out, as a non-positive one already was.
+    Inputs that never crashed give the same estimates as before. Crash fix
+    after the freeze (docs/findings.md, "Bug fixes after the freeze").
+    """
+    out = []
+    for make in makers:
+        try:
+            e = make()
+        except (ValueError, ZeroDivisionError, OverflowError, TypeError):
+            continue  # TypeError: a complex input compared with a data range
+        if isinstance(e.value, (int, float)):
+            out.append(e)
+    return out
 
 
 def _correlation_estimates(ctx: _Ctx) -> dict[int, list[corr.Estimate]]:
@@ -668,17 +693,23 @@ def _correlation_estimates(ctx: _Ctx) -> dict[int, list[corr.Estimate]]:
     if ci["missing"]:
         return {}
     api, gas, temp, rs = ci["api"], ci["gas_sg"], ci["temp_f"], ci["rs_stb"]
-    gas_vb = ctx.vb_gas_sg()
+    try:
+        gas_vb = ctx.vb_gas_sg()
+    except (ValueError, ZeroDivisionError, OverflowError, TypeError):
+        gas_vb = None  # its VB estimates are left out below (crash fix, _real_estimates)
     est: dict[int, list[corr.Estimate]] = {}
     for i in ctx.reservoir_pb():
-        est[i] = [corr.standing_pb(rs, gas, api, temp), corr.vb_pb(rs, gas_vb, api, temp)]
+        est[i] = _real_estimates(lambda: corr.standing_pb(rs, gas, api, temp),
+                                 lambda: corr.vb_pb(rs, gas_vb, api, temp))
     for i in ctx.idx(P.OIL_FVF, TT.SEPARATOR, TT.FLASH):
         if ctx.val(i) is not None:
-            est[i] = [corr.standing_bo(rs, gas, api, temp), corr.vb_bo_saturated(rs, gas_vb, api, temp)]
+            est[i] = _real_estimates(lambda: corr.standing_bo(rs, gas, api, temp),
+                                     lambda: corr.vb_bo_saturated(rs, gas_vb, api, temp))
     pbs = ctx.reservoir_pb()
     if pbs and ci["rs_index"] is not None:
         pb = ctx.val(pbs[0])
-        est[ci["rs_index"]] = [corr.standing_rs(pb, gas, api, temp), corr.vb_rs(pb, gas_vb, api, temp)]
+        est[ci["rs_index"]] = _real_estimates(lambda: corr.standing_rs(pb, gas, api, temp),
+                                              lambda: corr.vb_rs(pb, gas_vb, api, temp))
     return est
 
 

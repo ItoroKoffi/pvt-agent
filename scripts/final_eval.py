@@ -39,6 +39,12 @@ run stays in the manifest and its folder in runs/. Rule added on
 injection phase (two agent runs on 34/10-1), before their results were
 looked at; no clean run had lost a call.
 
+Crash fixes. After a documented crash fix (docs/findings.md, "Bug fixes
+after the freeze"), every run it affects is run again: a run that crashed
+has no summary, and a finished run that hit the bug is marked with
+--invalidate KEY --reason TEXT, which appends an "invalidated" record to
+the manifest. The run's folder and earlier record stay for the audit.
+
 --systems runs only the named systems (e.g. rag_rules,direct_rules, which
 make no LLM calls and can run while the quota is used up).
 
@@ -164,7 +170,9 @@ def load_done() -> dict[str, dict]:
     if MANIFEST.exists():
         for line in MANIFEST.read_text().splitlines():
             rec = json.loads(line)
-            if rec.get("summary_ok") and not rec.get("rate_limited_calls"):
+            if rec.get("invalidated"):
+                done.pop(rec["key"], None)  # a crash fix marked this run as affected
+            elif rec.get("summary_ok") and not rec.get("rate_limited_calls"):
                 done[rec["key"]] = rec  # a later record of the same key wins
     return {k: r for k, r in done.items() if (Path(r["run_dir"]) / r["summary_file"]).exists()}
 
@@ -321,7 +329,20 @@ def main() -> int:
     p.add_argument("--workers", type=int, default=2, help="jobs at once (default 2)")
     p.add_argument("--dry-run", action="store_true", help="list the jobs, run nothing")
     p.add_argument("--systems", help="comma-separated systems to run (default: all of the phase)")
+    p.add_argument("--invalidate", metavar="KEY", help="mark a finished job as affected by a crash fix")
+    p.add_argument("--reason", help="why --invalidate (the findings entry)")
     args = p.parse_args()
+
+    if args.invalidate:
+        if not args.reason:
+            raise SystemExit("--invalidate needs --reason")
+        if args.invalidate not in load_done():
+            raise SystemExit(f"{args.invalidate} is not a finished job")
+        append_manifest({"key": args.invalidate, "invalidated": args.reason,
+                         "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                         "commit": git_commit()})
+        print(f"invalidated {args.invalidate}; the next start runs it again")
+        return 0
 
     jobs = jobs_for(args.phase)
     if args.systems:

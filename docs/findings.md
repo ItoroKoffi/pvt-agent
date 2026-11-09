@@ -99,6 +99,34 @@ a value (it sorts values by page). It now leaves those values out: there
 is no page text to compare them with. Agent records always have pages, so
 R11 gives the same results on them as before; no threshold changed.
 
+**2026-11-09: R7/R8 skip correlation estimates that can't be computed
+(crash fix, tag `agent-freeze-v2-fix1`).** Found in the final
+evaluation: three rules-only injection jobs on the RAG records of 34/10-3
+(seed 7) crashed in R7 with "'>' not supported between instances of
+'complex' and 'int'". A corrupted value made a correlation input
+negative, and a negative base to a fractional power is a complex number
+in Python. The same error reached one agent run
+(`inject/agent_norecovery/34_10_3/s7`), where the tool loop caught it: one
+`run_checks` call at step 38 returned the error instead of the checks.
+A sweep of the synthetic record (each value negated, set to 0, scaled by
+10^±6 and 10^12) found four more ways to crash the same code: a negative
+gas gravity (math.sqrt domain error), a value of 0 (division by zero in
+R7's "1/n of" message) and an absurd API (overflow in 10^x).
+What changed (`validation/rules.py` only): `_correlation_estimates` leaves
+out an estimate that raises or isn't a real number (`_real_estimates`), as
+it already left out non-positive ones, and `_ratio_text` writes a ratio of
+0 as "0.0x". No threshold, rule or message changed otherwise. On every
+input that didn't crash before, the rules give identical results: 607
+cases compared against `agent-freeze-v2`, 220 of them real records (the
+dev and test labels and every final-run record) and 387 synthetic.
+`labeling.check_frozen` now accepts this tag and only `rules.py` changing
+up to it (`CRASH_FIX_TAGS`). Affected runs, rerun at the fix: the three
+rules-only jobs and the agent run above; the agent run's first attempt is
+marked invalid in `results/final/manifest.jsonl`. A search of all 50
+agent traces of the final evaluation found no other run that hit any of
+these errors; every other run took no crashing path, so the fix leaves
+its results unchanged.
+
 ## Baseline changes (after the first dev runs)
 
 These fix how the baselines were built, not their scores. Both were found

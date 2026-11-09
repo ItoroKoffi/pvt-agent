@@ -53,7 +53,7 @@ round on dev only followed ("Agent v2: why and what changed" in
 at tag **`agent-freeze-v2`**, the final agent. From this tag on, the
 agent, its prompts, validation rules, thresholds and labeling conventions
 **don't change**. The only exceptions are documented crash fixes, and each
-one is listed in `docs/findings.md` under "Bug fixes after the freeze".
+one is listed in `docs/findings.md` under "Bug fixes after the freeze"; a fix to a frozen file is tagged `agent-freeze-v2-fixN` and listed in `labeling.CRASH_FIX_TAGS`.
 The baselines are built against the frozen setup: the same extractor
 model, extraction prompt and scorer.
 

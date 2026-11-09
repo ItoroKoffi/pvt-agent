@@ -74,6 +74,12 @@ from pvt_agent.validation.rules import Severity, run_checks
 
 
 FREEZE_TAG = "agent-freeze-v2"
+# Documented crash fixes after the freeze (docs/findings.md, "Bug fixes after
+# the freeze"), in order: the tag on each fix commit and the frozen files the
+# fix may change. Nothing else under FROZEN_PATHS may differ between tags.
+CRASH_FIX_TAGS: list[tuple[str, tuple[str, ...]]] = [
+    ("agent-freeze-v2-fix1", ("src/pvt_agent/validation/rules.py",)),
+]
 # What must not change while test reports are labeled: the agent, its
 # validation rules and the labeling conventions (CLAUDE.md, the freeze rule).
 FROZEN_PATHS = ["src/pvt_agent/agent", "src/pvt_agent/validation",
@@ -81,11 +87,14 @@ FROZEN_PATHS = ["src/pvt_agent/agent", "src/pvt_agent/validation",
 
 
 def check_frozen() -> None:
-    """Refuse test labeling unless FREEZE_TAG exists and FROZEN_PATHS are
-    unchanged since it (committed or not).
+    """Refuse test labeling (and the final evaluation) unless FREEZE_TAG
+    exists and FROZEN_PATHS are unchanged since it (committed or not),
+    apart from the documented crash fixes.
 
     Test labels are made only after the system is frozen, so that what
-    Reader A sees on the test pages can't flow back into the agent.
+    Reader A sees on the test pages can't flow back into the agent. A crash
+    fix in CRASH_FIX_TAGS may change only the files listed with its tag;
+    after the last tag nothing may change.
     """
     import subprocess  # only needed here
 
@@ -95,8 +104,18 @@ def check_frozen() -> None:
     if git("rev-parse", "-q", "--verify", f"refs/tags/{FREEZE_TAG}") != 0:
         raise SplitViolationError(f"tag {FREEZE_TAG} not found: test reports are labeled "
                                   "only after the agent is frozen")
-    if git("diff", "--quiet", FREEZE_TAG, "--", *FROZEN_PATHS) != 0:
-        raise SplitViolationError(f"{', '.join(FROZEN_PATHS)} changed since {FREEZE_TAG}; "
+    base = FREEZE_TAG
+    for tag, allowed in CRASH_FIX_TAGS:
+        if git("rev-parse", "-q", "--verify", f"refs/tags/{tag}") != 0:
+            raise SplitViolationError(f"crash-fix tag {tag} not found")
+        changed = subprocess.run(["git", "diff", "--name-only", base, tag, "--", *FROZEN_PATHS],
+                                 cwd=PROJECT_ROOT, capture_output=True, text=True).stdout.split()
+        if set(changed) - set(allowed):
+            raise SplitViolationError(f"{tag} changes frozen files beyond its crash fix: "
+                                      f"{sorted(set(changed) - set(allowed))}")
+        base = tag
+    if git("diff", "--quiet", base, "--", *FROZEN_PATHS) != 0:
+        raise SplitViolationError(f"{', '.join(FROZEN_PATHS)} changed since {base}; "
                                   "test labeling needs the frozen agent and conventions")
 
 
