@@ -21,12 +21,15 @@ completeness, provenance accuracy, anomaly detection and recovery success.
 The approved proposal is `Itoro_Koffi_Proposal_CSC_7700.pdf`. It planned to
 use Volve and NLOG reports; the data source is now Sodir FactPages.
 
-Status: the data pipeline, the core package scaffold, the validation
-layer, the dev labels (double read), the scorer, the agent (frozen at
-`agent-freeze-v2`) and the two baselines (direct LLM extraction,
-conventional RAG) and the error-injection evaluation are built. The test
-reports are double-read (Reader A and B) and their review sheets wait for
-Itoro; the final test-set evaluation has not run yet.
+Status: complete.
+- **Built:** the data pipeline, the validation layer, the scorer, the
+  agent (frozen at `agent-freeze-v2`, one crash fix `agent-freeze-v2-fix1`),
+  the two baselines and the error-injection evaluation.
+- **Labels:** the test labels are final (1,066 values).
+- **Final evaluation:** done (`results/final/`), with a post-hoc error
+  analysis (`docs/error_analysis.md`).
+- **Presentation:** a demo (`demo/`) and slides (`docs/slides/`).
+- **Overview for graders:** `README.md` and `docs/CODE_TOUR.md`.
 
 ## THE SPLIT RULE (read this first)
 
