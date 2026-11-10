@@ -22,3 +22,7 @@ __pycache__/
 .venv/
 *.egg-info/
 .pytest_cache/
+
+# Office lock files and macOS folder metadata
+~$*
+.DS_Store
