@@ -1,0 +1,25 @@
+/Users/itorokoffi/Desktop/CSC_Project/src/pvt_agent/agent/tools.py:298: UserWarning: nvidia/nemotron-3.5-super-vl:free: hit max_tokens=40000 before writing an answer (40000 reasoning tokens); raise max_tokens.
+  result = self.chat_fn([llm.image_message(png, prompt)], model=None,
+OpenRouter balance: $17.19 left of $25.00 ($7.81 used)
+  free-model requests left today: 1000
+agent qwen/qwen3.8-flash, extractor nvidia/nemotron-3.5-super-vl:free
+submitted after 40 steps, $0.0496, 149 values -> /Users/itorokoffi/Desktop/CSC_Project/runs/agent-20261109-225757-e39f
+property                   gold pred match value% unit% recall% prec% page%
+---------------------------------------------------------------------------
+bubble_point_pressure         9    7     7     71   100      78   100    57
+gas_fvf                      10    0     0      -     -       0     -     -
+gas_gravity                  18    8     6    100   100      33    75   100
+gas_z_factor                 10    0     0      -     -       0     -     -
+oil_compressibility          11    4     4    100   100      36   100   100
+oil_density                  13    0     0      -     -       0     -     -
+oil_fvf                      16    4     2    100   100      12    50   100
+oil_viscosity                20   20    20    100   100     100   100   100
+relative_volume              81   81    81    100   100     100   100   100
+reservoir_pressure            1    1     1    100   100     100   100   100
+reservoir_temperature         2    2     2    100   100     100   100    50
+solution_gor                 28   16    14    100   100      50    88   100
+stock_tank_api_or_density     3    3     2    100   100      67    67   100
+OVERALL                     222  146   139     99   100      63    95    97
+OpenRouter balance: $17.15 left of $25.00 ($7.85 used)
+  free-model requests left today: 974
+exit 0

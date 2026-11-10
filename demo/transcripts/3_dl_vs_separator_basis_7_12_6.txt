@@ -1,0 +1,37 @@
+Run agent-20261108-051536-c94e  (clean run)
+  report   281_7_12_6_Reservoir_fluid_study_DST_NO_1
+  models   agent qwen/qwen3.8-flash, extractor nvidia/nemotron-3.5-super-vl:free
+  ended    submitted after 40 of 40 steps, 227 values, $0.041
+
+── step 26 ────────────────────────────────────────────────────────────
+  add_values 67 values → v126–v192
+      reason: Differential liberation table at 300°F
+  add_values 11 values → v193–v203
+      reason: Second separator/flash test table
+  add_values 3 values → v204–v206
+      reason: Gas gravities of separator gas samples (page 18 of report)
+    + v126 solution_gor 744 DL p=1602 PSIG (p.12)  basis "Cubic feet of gas at 14.73 psia and 60°F. per barrel of residual oil at 60°F."
+    + v127 oil_fvf 1.734 DL p=1602 PSIG (p.12)  basis "Barrels of oil at indicated pressure and temperature of residual oil at 60°F."
+    + v128 oil_density 0.6372 [gm/cc] DL p=1602 PSIG (p.12)
+    + v129 gas_z_factor 0.904 DL p=1602 PSIG (p.12)
+    + … 77 more values added
+── step 27 ────────────────────────────────────────────────────────────
+  run_checks → 8 errors, 7 warnings
+      R1 value: unit 'Air=1.000' not recognised, expected a dimensionless unit (gas_gravity 0.994 Air=1.000 (SEPARATOR at 520 PS… ['v204']
+      R1 value: unit 'Air=1.000' not recognised, expected a dimensionless unit (gas_gravity 1.042 Air=1.000 (SEPARATOR at 125 PS… ['v205']
+      R1 value: unit 'Air=1.000' not recognised, expected a dimensionless unit (gas_gravity 1.362 Air=1.000 (SEPARATOR at 0 PSIG… ['v206']
+      … 12 more findings shown to the agent
+── step 29 ────────────────────────────────────────────────────────────
+  add_values 4 values → v207–v210
+      reason: Single-stage flash / separator results page 14
+  add_values 1 value → v211
+      reason: Separator gas gravity page 15
+  add_values 13 values → v212–v224
+      reason: Separator test table page 16
+  add_values 3 values → v225–v227
+      reason: Separator gas gravities page 17
+    + v207 solution_gor 487 SEPARATOR p=0 PSI Gauge (p.17)  basis "Separator and Stock Tank Gas/Oil Ratio in cubic feet of gas at 14.73 psia and 60°F per barrel of st…"
+    + v208 stock_tank_api_or_density 41.5 [°API] SEPARATOR p=0 PSI Gauge (p.17)
+    + v209 oil_fvf 1.448 SEPARATOR p=0 PSI Gauge (p.17)  basis "Formation Volume Factor: Vsat/Vr is barrels of saturated oil at 1602 psig and 300°F per barrel of s…"
+    + v210 gas_gravity 1.107 SEPARATOR p=0 PSI Gauge (p.17)
+    + … 17 more values added

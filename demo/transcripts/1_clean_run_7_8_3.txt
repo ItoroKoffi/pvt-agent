@@ -1,0 +1,46 @@
+Run agent-20261108-051556-5999  (clean run)
+  report   28_04_7_8_3_Reservoir_Fluid_Study_DST1
+  models   agent qwen/qwen3.8-flash, extractor nvidia/nemotron-3.5-super-vl:free
+  ended    submitted after 39 of 40 steps, 128 values, $0.036
+
+── step 36 ────────────────────────────────────────────────────────────
+  run_checks → 1 error, 8 warnings
+      R1 value: unit 'cubic feet of gas at 14.696 PSIA and 60°F per barrel of separator oil at 45 PSIG and 56°F' not recognised,… ['v128']
+      R1 pressure condition: 'PSI' does not say gauge or absolute; look for the report's convention (oil_compressibility 7.4e-06… ['v2']
+      R1 pressure condition: 'PSI' does not say gauge or absolute; look for the report's convention (oil_compressibility 8.68e-0… ['v3']
+      … 6 more findings shown to the agent
+── step 37 ────────────────────────────────────────────────────────────
+  extract_from_page p.2  targeted reread of v128  focus: the 175 SCF/STB line: read exactly the unit printed with the number (…
+      page image: data/pages/28_04_7_8_3_Reservoir_Fluid_Study_DST1/page_2.png
+      1 candidate: c139 solution_gor 175 [cubic feet of gas at 14.696 PSIA and 60°F per barrel of separator oil] SEPARATOR p=45 PSIG T=56 °F p.2 basis="per ba…
+── step 38 ────────────────────────────────────────────────────────────
+  update_value v128
+      reason: R1: replace the long descriptive unit wording with the report's GOR unit; the printed definition is kept in basis
+  run_checks → 0 errors, 8 warnings
+      R1 pressure condition: 'PSI' does not say gauge or absolute; look for the report's convention (oil_compressibility 7.4e-06… ['v2']
+      R1 pressure condition: 'PSI' does not say gauge or absolute; look for the report's convention (oil_compressibility 8.68e-0… ['v3']
+      R1 pressure condition: 'PSI' does not say gauge or absolute; look for the report's convention (oil_compressibility 1.075e-… ['v4']
+      … 5 more findings shown to the agent
+    ~ v128 unit_as_printed: cubic feet of gas at 14.696 PSIA and 60… → SCF/Bbl; basis: per barrel of separator oil at 45 PSIG … → letter text: cubic feet of gas at 14.696 PSIA and 60 F per …
+── step 39 ────────────────────────────────────────────────────────────
+  submit → submitted 128 values, 8 warnings left
+
+Submitted record: 128 values
+
+    #  property                        value  unit           test       pressure       page  label
+    1  bubble_point_pressure            1274  PSIG           CCE                       p.6  ✓
+    2  oil_compressibility           7.4e-06  Vol/Vol/PSI    CCE        8602 PSI       p.6  ✓
+    3  oil_compressibility          8.68e-06  Vol/Vol/PSI    CCE        7000 PSI       p.6  ✓
+    4  oil_compressibility         1.075e-05  Vol/Vol/PSI    CCE        5000 PSI       p.6  ✓
+    5  oil_compressibility         1.294e-05  Vol/Vol/PSI    CCE        3000 PSI       p.6  ✓
+    6  oil_compressibility         1.488e-05  Vol/Vol/PSI    CCE        2000 PSI       p.6  ✓
+    7  bubble_point_pressure            1274  PSIG           CCE                       p.7  ✓
+    8  relative_volume                0.9278                 CCE        8602 PSIG      p.7  ✓
+    9  relative_volume                0.9316                 CCE        8000 PSIG      p.7  ✓
+   10  relative_volume                0.9352                 CCE        7500 PSIG      p.7  ✓
+   11  relative_volume                0.9388                 CCE        7000 PSIG      p.7  ✓
+   12  relative_volume                0.9427                 CCE        6500 PSIG      p.7  ✓
+  … 116 more (use --max-values)
+
+  values per source page: p.2: 3, p.4: 5, p.5: 2, p.6: 6, p.7: 33, p.8: 55, p.9: 24
+  against the labels: recall 97.6%, precision 95.3%, value 100.0%, unit 100.0%, page 100.0%

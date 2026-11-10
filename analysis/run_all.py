@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 SCRIPTS = ["false_fixes", "no_recovery_paths", "false_alarms", "unit_errors", "non_submits",
-           "extras_15_9_19A", "escalations", "demo_values", "dev_vs_test"]
+           "extras_15_9_19A", "escalations", "demo_values", "dev_vs_test", "sensitivity_15_9_19A"]
 
 if __name__ == "__main__":
     for name in SCRIPTS:

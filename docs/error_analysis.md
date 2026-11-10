@@ -312,6 +312,9 @@ SEPARATOR. That turned two correct values into extras.
    same cells are not labeled. That asymmetry costs 6–10 extras on this
    report.
 
+The page images settle all three: see "Label issues found after
+evaluation" below.
+
 ## 7. Escalation: findings that suggest asking the user
 
 Only one finding suggests `ask_user`: R9's warning on two conflicting
@@ -445,6 +448,98 @@ reports.
    (133 against 142 labels). But the steps that went into units left
    some runs short (2/11-6 S, and the recovery run on 7/12-6 that ran out
    of steps before p.15).
+
+## Label issues found after evaluation
+
+The three 15/9-19 A questions from section 6 were checked on the page
+images (`data/pages/3145_15_9_19_A_COMPLETION_REPORT/page_39.png` and
+`page_33.png`) on 2026-11-09, after the evaluation. **The official labels
+and results are not changed.** The corrections are applied only in a
+separate sensitivity rescore (`analysis/sensitivity_15_9_19A.py`).
+
+1. **Oil density, test 2B: the page prints 720, and the label is right.**
+   - Table 3.2 on p.39 reads "720 kg/m3" in both the 2A and the 2B
+     column; a zoomed crop leaves no doubt.
+   - The 726 that each system read once is a misread. The likely source
+     is the gas gravity "0. 724 (air = 1)" printed in the row below.
+   - So the three 726 extras in section 6 (class c) are real errors.
+     No correction is needed.
+2. **p.33 states a reservoir temperature, and the labels have none.**
+   - Section 3.2 "Temperature Analysis" says that, because the log
+     temperatures could not be extrapolated, "the temperature in the
+     reservoir of approximately 112.3 °C" was taken from the flowing
+     temperature of test 2.
+   - The report thus adopts 112.3 °C as its reservoir temperature.
+   - The convention `reservoir_temperature_explicit` asks for the words
+     "reservoir temperature". The page doesn't use that literal phrase,
+     but it says the same thing.
+   - Direct's two p.33 extras (section 6, class a) are therefore correct
+     values the labels miss.
+3. **The flowing pressure and temperature are labeled asymmetrically.**
+   - p.39 prints one cell per test: "Bottom hole flowing pressure /
+     temperature: 210 bar / 112.3 °C" (2A) and "326.5 bar / 110.8 °C"
+     (2B).
+   - The labels keep both pressures as `reservoir_pressure` (decision
+     D2) and neither temperature (`reservoir_temperature_explicit`).
+   - Nothing on the page calls either half a reservoir value. The table
+     gives the reservoir pressure separately: "Estimated initial
+     pressure 336.5 bar". The next row shows the flowing pressures are
+     drawn down: "approx. 120 bar" for 2A and "approx. 8.2 bar" for 2B.
+   - Physically, then, the flowing pressures are not reservoir pressure.
+     Either both halves of the cell should be labeled, or neither.
+
+**Sensitivity rescore.** All systems' clean records are scored with the
+frozen scorer against three in-memory variants of the 15/9-19 A labels:
+- **minimal:** add the p.33 reservoir temperature 112.3 °C (UNKNOWN, p.33);
+- **strict:** minimal, and drop the two flowing pressures (neither half
+  of the cell is labeled);
+- **inclusive:** keep the flowing pressures and add the flowing
+  temperatures 112.3 and 110.8 °C as `reservoir_temperature` (both
+  halves labeled), with p.33 as an `also_on_pages` restatement of 2A's
+  112.3.
+
+Scores on 15/9-19 A, 3 runs pooled:
+
+| system | labels | labeled values | recall | precision |
+|---|---|---|---|---|
+| Agent (v2) | official | 15 | 48.9 | 46.8 |
+| | minimal | 16 | 50.0 | 51.1 |
+| | strict | 14 | 42.9 | 38.3 |
+| | inclusive | 17 | 51.0 | 55.3 |
+| Conventional RAG | official | 15 | 57.8 | 45.6 |
+| | minimal | 16 | 60.4 | 50.9 |
+| | strict | 14 | 57.1 | 42.9 |
+| | inclusive | 17 | 62.7 | 56.1 |
+| Direct LLM | official | 15 | 6.7 | 27.3 |
+| | minimal | 16 | 10.4 | 45.5 |
+| | strict | 14 | 11.9 | 45.5 |
+| | inclusive | 17 | 9.8 | 45.5 |
+
+All 8 test reports, micro-averaged (only 15/9-19 A differs):
+
+| system | official recall / precision | minimal | strict | inclusive |
+|---|---|---|---|---|
+| Agent (v2) | 79.6 / 89.9 | 79.6 / 90.0 | 79.5 / 89.8 | 79.6 / 90.1 |
+| Conventional RAG | 58.8 / 83.3 | 58.8 / 83.5 | 58.7 / 83.3 | 58.8 / 83.6 |
+| Direct LLM | 20.5 / 86.1 | 20.6 / 86.4 | 20.6 / 86.4 | 20.5 / 86.4 |
+
+**What the rescore shows.**
+- Overall, no variant moves any system by more than 0.3 points, and the
+  ranking (agent, then RAG, then direct) is the same in every variant.
+- On 15/9-19 A the label choice matters a lot, because the report has
+  only 15 labels. The agent's precision there ranges from 38% to 55%.
+- The strict reading lowers the agent's and RAG's precision, because both
+  read the flowing pressures as reservoir pressure. The inclusive reading
+  raises it, because both also read the flowing temperatures.
+- The p.33 temperature helps every system a little. Direct found it in
+  the text. The agent and RAG got credit for the same number from p.39,
+  at the wrong page.
+
+If Itoro wants to correct the labels, one of these variants could be
+applied in a documented label revision. That would be a change to the
+official test labels after the evaluation, so it would need its own note
+and a rescore of all systems. The numbers above show what it would
+change.
 
 ## Summary
 

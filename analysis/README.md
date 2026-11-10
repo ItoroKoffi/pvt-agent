@@ -30,3 +30,4 @@ python analysis/false_fixes.py        # or one at a time
 | `escalations.py` | 7. findings that suggest ask_user, and what the agent did |
 | `demo_values.py` | 8. 2.0664, the N-4A header and the "spurious" point |
 | `dev_vs_test.py` | 9. agent metrics on dev and test |
+| `sensitivity_15_9_19A.py` | 15/9-19 A rescored against corrected labels (in memory only; the label file is unchanged) |

@@ -1,0 +1,18 @@
+Run perturb-agent-20261108-085212  (error-injection run)
+  report   97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6
+  models   agent qwen/qwen3.8-flash, extractor nvidia/nemotron-3.5-super-vl:free
+  ended    submitted after 39 of 40 steps, 115 values, $0.027
+  injected 12 errors into first readings (seed 7, share 0.1)
+
+── step 20 ────────────────────────────────────────────────────────────
+  run_checks → 37 errors, 25 warnings
+      R7 relative_volume 0.10095 V/Vsat (CCE at 5780 PSI GAUGE, p.7) is about 1/10.0 of its neighbours: possible decimal shift o… ['v30']
+      R7 bubble_point_pressure 59900 PSI GAUGE (CCE, p.7) is about 11.5x the correlation estimate (5.22e+03): possible decimal s… ['v10']
+      … 38 more findings shown to the agent; 22 more not shown; fix these first
+── step 23 ────────────────────────────────────────────────────────────
+  extract_from_page p.7  targeted reread of v10  focus: the viscosity column header unit text and the gas-oil ratio column he…
+      page image: data/pages/97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6/page_7.png
+      1 candidate: c118 bubble_point_pressure 5990 [PSI GAUGE] CCE p.7
+  extract_from_page p.7  targeted reread of v30
+      page image: data/pages/97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6/page_7.png
+      1 candidate: c119 relative_volume 1.0095 [None] CCE p=5780 PSI GAUGE T=268 °F p.7

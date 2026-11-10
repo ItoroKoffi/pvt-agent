@@ -1,0 +1,45 @@
+Run perturb-agent-20261108-200059  (error-injection run)
+  report   28_04_7_8_3_Reservoir_Fluid_Study_DST1
+  models   agent qwen/qwen3.8-flash, extractor nvidia/nemotron-3.5-super-vl:free
+  ended    submitted after 39 of 40 steps, 125 values, $0.029
+  injected 12 errors into first readings (seed 8, share 0.1)
+
+── step 18 ────────────────────────────────────────────────────────────
+  run_checks → 9 errors, 13 warnings
+      R2 oil_density 0.07176 gm/cc (DL at 1100 PSIG, p.8) = 0.07176 g/cm3 is outside the plausible range 0.5-1 ['v36']
+      R2 gas_gravity 18.89 (DL at 105 PSIG, p.8) = 18.89 is outside the plausible range 0.55-3 ['v81']
+      R3 DL oil_density should rise as pressure drops below Pb, but goes 0.7137 -> 0.07176 (oil_density 0.7137 gm/cc (DL at 1274… ['v33', 'v36']
+      R7 oil_density 0.07176 gm/cc (DL at 1100 PSIG, p.8) is about 1/9.9 of its neighbours: possible decimal shift or misread di… ['v36']
+      R7 gas_z_factor 0.0961 (DL at 1100 PSIG, p.8) is about 1/10.0 of its neighbours: possible decimal shift or misread digit ['v37']
+      … 17 more findings shown to the agent
+── step 19 ────────────────────────────────────────────────────────────
+  extract_from_page p.8  targeted reread of v36  focus: oil density at 1100 PSIG row
+      page image: data/pages/28_04_7_8_3_Reservoir_Fluid_Study_DST1/page_8.png
+      1 candidate: c159 oil_density 0.7176 [gm/cc] DL p=1100 PSIG T=310 °F p.8 basis="residual oil"
+  extract_from_page p.8  targeted reread of v81  focus: gas gravity at 105 PSIG row
+      page image: data/pages/28_04_7_8_3_Reservoir_Fluid_Study_DST1/page_8.png
+      1 candidate: c160 gas_gravity 1.889 [None] DL p=105 PSIG T=310 °F p.8
+  extract_from_page p.8  targeted reread of v35  focus: relative oil volume at 1100 PSIG row
+      page image: data/pages/28_04_7_8_3_Reservoir_Fluid_Study_DST1/page_8.png
+      1 candidate: c161 oil_fvf 1.445 [None] DL p=1100 PSIG T=310 °F p.8 basis="per barrel of residual oil at 60°F"
+  extract_from_page p.8  targeted reread of v37  focus: gas Z factor at 1100 PSIG row
+      page image: data/pages/28_04_7_8_3_Reservoir_Fluid_Study_DST1/page_8.png
+      1 candidate: c162 gas_z_factor 0.961 [None] DL p=1100 PSIG T=310 °F p.8
+  extract_from_page p.6  targeted reread of v4  focus: compressibility from 5000 to 3000 PSI: value and unit
+      page image: data/pages/28_04_7_8_3_Reservoir_Fluid_Study_DST1/page_6.png
+── step 21 ────────────────────────────────────────────────────────────
+  update_value v36
+      reason: Reread of p.8 shows 0.7176 gm/cc; 0.07176 was a decimal-shift misread (R2/R3/R7)
+  update_value v37
+      reason: Reread of p.8 shows Z=0.961; 0.0961 was a decimal-shift misread (R7)
+  update_value v81
+      reason: Reread of p.8 shows gas gravity 1.889 at 105 psig; 18.89 was a digit/decimal misread (R2)
+  update_value v32
+      reason: Row belongs to the Differential Vaporization table (basis: bbl of oil per bbl of residual oil); not a separator-correct…
+  update_value v35
+      reason: R11: reread of p.8 gives the same 1.445 at 1100 psig; keep as printed
+    ~ v36 value: 0.07176 → 0.7176
+    ~ v37 value: 0.0961 → 0.961
+    ~ v81 value: 18.89 → 1.889
+    ~ v32 test_type: CORRECTED_TO_SEPARATOR → DL
+    ~ v35 flags: [] → ['ocr_mismatch_checked']
