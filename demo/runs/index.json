@@ -1,0 +1,8 @@
+{
+  "agent-20261108-051556-5999": "(1) clean run, 7/8-3 r3: recall 97.6%, precision 95.3%, value/unit/page 100%, submitted in 39 steps",
+  "perturb-agent-20261108-200059": "(2) 7/8-3 s8: checks at step 18 name injected decimal shifts (R2/R3/R7), targeted rereads at step 19, fixed at step 21; also an R10 DL basis swap put back",
+  "perturb-agent-20261108-192018": "(2b) 7/12-6 s8: the agent spots an injected 9.982 itself, rereads the row (step 16), R4/R7 confirm (step 18), fixed (step 19)",
+  "agent-20261108-051536-c94e": "(3) DL and separator Rs/Bo on their own basis, 7/12-6 r3: DL 24 of 25, separator 16 of 16 correct (extracted steps 23-25, added with basis steps 26-29)",
+  "perturb-agent-20261108-085212": "(4) correlation check: R7 says Pb 59900 is 11.5x the Standing/VB estimate (step 20); reread step 23, fixed step 32 (2/4-3 s7)",
+  "agent-20261109-225757-e39f": "(c) interactive-mode test on 7/12-6 (2026-11-09, not part of the evaluation): 0 ask_user calls; 14 R9 conflicts suggested asking"
+}

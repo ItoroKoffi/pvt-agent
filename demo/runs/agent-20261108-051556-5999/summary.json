@@ -1,0 +1,63 @@
+{
+  "run_id": "agent-20261108-051556-5999",
+  "report_id": "28_04_7_8_3_Reservoir_Fluid_Study_DST1",
+  "status": "submitted",
+  "submitted": true,
+  "hit_step_budget": false,
+  "forced_submit": false,
+  "forced_submit_result": null,
+  "steps": 39,
+  "max_steps": 40,
+  "cost_usd": 0.035859,
+  "agent_cost_usd": 0.035859,
+  "extractor_cost_usd": 0.0,
+  "values": 128,
+  "record_changes": 141,
+  "tool_counts": {
+    "page_index": 2,
+    "read_page_text": 19,
+    "extract_from_page": 15,
+    "add_values": 7,
+    "list_values": 13,
+    "run_checks": 7,
+    "update_value": 14,
+    "skip_page": 3,
+    "search_report": 4,
+    "submit": 1
+  },
+  "rereads": {
+    "2": 1,
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "8": 1
+  },
+  "pages_extracted": [
+    2,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "pages_skipped": {
+    "10": "Graph of Solution Gas-Oil Ratio vs pressure (plot of p.8 DL data), no new tabular values",
+    "11": "Graph of Relative Oil Volume vs pressure (plot of p.7 CCE data), no new tabular values",
+    "12": "Graph of Viscosity vs pressure (plot of p.9 data), no new tabular values"
+  },
+  "table_pages_todo": [],
+  "compacted_chars": 79844,
+  "escalations": [],
+  "models": {
+    "agent": "qwen/qwen3.8-flash",
+    "extractor_configured": "nvidia/nemotron-3.5-super-vl:free",
+    "extractor_used": [
+      "nvidia/nemotron-3.5-super-vl:free"
+    ],
+    "final_mode": true
+  },
+  "commit": "dc53bebf46b56b412435de0273c461e292d198d0",
+  "protocol": "final-2026-11-07",
+  "job": "clean/agent/7_8_3/r3"
+}

@@ -13,6 +13,8 @@ data/pages/
 runs/
 # ...but the final evaluation's copies of each run's summary, score and record are kept
 !results/final/runs/
+# ...and the demo's copies of the chosen runs (demo/replay.py)
+!demo/runs/
 
 # Python
 __pycache__/
