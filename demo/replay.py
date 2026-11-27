@@ -99,6 +99,10 @@ def diff(before: dict[str, Any], after: dict[str, Any]) -> str:
             if f in ("pressure", "temperature"):
                 a = f"{a['value']:g} {a.get('unit') or ''}" if a else None
                 b = f"{b['value']:g} {b.get('unit') or ''}" if b else None
+            elif isinstance(a, float) or isinstance(b, float):
+                # A corrupted value carries float noise (0.10095000000000001);
+                # show the number as it would be printed.
+                a, b = (f"{x:g}" if isinstance(x, float) else x for x in (a, b))
             parts.append(f"{f}: {short(a, 40)} → {short(b, 60)}")
     if (before.get("provenance") or {}).get("page") != (after.get("provenance") or {}).get("page"):
         parts.append(f"page: {before['provenance']['page']} → {after['provenance']['page']}")

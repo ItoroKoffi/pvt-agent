@@ -10,7 +10,7 @@ gitignored `runs/` folder.
 
 ```bash
 cd ~/Desktop/CSC_Project && source .venv/bin/activate
-python demo/replay.py --list                     # the five demo runs are there
+python demo/replay.py --list                     # the six demo runs are there
 ```
 
 - Make the terminal font large, about 110 columns wide, dark background.
@@ -20,6 +20,73 @@ python demo/replay.py --list                     # the five demo runs are there
 
 Each segment below gives the command and what to say. `--pause` waits
 for Enter between steps; press `q` to skip to the end of a segment.
+
+---
+
+## TA video (5–7 minutes)
+
+One script runs the whole recorded demo:
+
+```bash
+cd ~/Desktop/CSC_Project
+bash demo/run_demo.sh
+```
+
+- **How it advances:** it prints a section title, then the page image to
+  open beside the terminal, then the replay. It waits for Enter before
+  the next section; `q` quits.
+- **Options:**
+  - `--step-pause` also pauses between the agent's steps inside a replay;
+  - `--open` opens each page image in Preview for you;
+  - `--no-pause` runs straight through, to check that everything works.
+- **Before recording:** make the terminal font large (about 110 columns
+  wide), and have the three code files below open in your editor.
+
+| # | Section | Page image to open | Say |
+|---|---|---|---|
+| — | Intro (no terminal, ~30 s) | — | "PVT-Agent extracts fluid-property data from scanned 1968–1998 lab reports, checks each value against reservoir-engineering rules, and goes back to the page when a check fails. Everything you'll see is a replay of saved test runs, so no model is called." |
+| 1 | Check → reread → fix (~1 min) | `data/pages/28_04_7_8_3_Reservoir_Fluid_Study_DST1/page_8.png` | "I corrupted about 10% of the extractor's first readings on purpose. At step 18 three checks flag an oil density of 0.07 g/cc: out of range, against the trend, and a tenth of its neighbours. The agent rereads exactly that row and fixes it to 0.7176 at step 21." |
+| 2 | Correlation check (~1 min) | `data/pages/97_05_2_4_3(2X)_Reservoir_Fluid_Study_DST_6/page_7.png` | "Here the bubble point was corrupted to 59,900 psi. Rule R7 compares it with the Standing and Vasquez-Beggs correlations (about 5,200) and calls it a decimal shift. The reread gives 5,990, fixed at step 32, next to some unit respellings, the weakness I'll mention at the end." |
+| 3 | A clean test run (~45 s) | `data/pages/28_04_7_8_3_Reservoir_Fluid_Study_DST1/page_7.png` | "This is the agent on a test report it never saw during development. Every value has its unit as printed, the test, the pressure and the source page. Against the labels it found 97.6%, with every number, unit and page right." |
+| — | Code tour (~2 min, at the pause after section 3) | — | See below. |
+| 4 | Official results (~45 s) | — | "On 8 test reports, 3 runs each, the agent finds 79.6% of labeled values, against 58.8% for RAG and 20.5% for direct extraction, with the best precision (89.9%). With recovery, 42.5% of injected errors end fixed, against 21.8% without." |
+| 5 | Tests (~15 s) | — | "Finally the test suite: 338 tests of the units, rules, scorer, labeling and agent tools, all passing." |
+
+**Code tour.** Open these files during the pause after section 3, one
+minute or less each.
+
+- `src/pvt_agent/agent/harness.py`, the agent loop:
+  - `run_agent` (line 105);
+  - the loop `while steps < cfg.max_steps` (line 160), with the cost-cap
+    check right below it (line 161);
+  - one model call per step (line 174);
+  - each tool call run by the toolbox (line 194);
+  - the forced submit at the step budget (line 224).
+
+  Say: "There is no framework. It's one readable loop: call the model,
+  run its tool calls, log everything to a trace, and stop at submit, the
+  step budget or the cost cap."
+- `src/pvt_agent/validation/rules.py`, the checks:
+  - `r12_table_consistency` (line 927): read its docstring aloud;
+  - the list of all twelve rules, `ALL_RULES` (line 976);
+  - `run_checks` (line 983).
+
+  Say: "R12 compares each value with the rest of its table. One printed
+  column has one unit and one basis, so a single row in psia when the
+  table is psig, or a unit borrowed from the next column, gets flagged."
+- `src/pvt_agent/eval/score.py`, the scorer:
+  - `score` (line 261);
+  - `can_match` (line 243), which pairs by property, test type and
+    pressure;
+  - `value_matches` (line 221), within 0.5% after unit conversion;
+  - `score_unit_text` (line 160), which compares units up to typography.
+
+  Say: "All three systems are scored by this same code: recall, precision,
+  value, unit and page accuracy."
+
+If anything fails while recording, the plain-text output of every replay
+is in `demo/transcripts/`, and "If something fails" below lists the
+fallbacks.
 
 ---
 
